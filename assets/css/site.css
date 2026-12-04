@@ -2,8 +2,8 @@
 :root{
   /* eXp Realty brand palette (Brand Guidelines, Jan 2026) */
   --navy:#0C0F24; --navy-2:#31303F; --black:#000; --white:#fff; --cream:#EEEEEE;
-  --gold:#91A3C9;      /* Frosted Blue: accents on dark, thin rules */
-  --gold-dk:#506CAA;   /* Slate Blue: accents and buttons on light */
+  --gold:#A3B8EB;      /* Frosted Blue, brightened: accents on dark, thin rules */
+  --gold-dk:#4A73D1;   /* Slate Blue, brightened: accents and buttons on light */
   --ink:#111111; --muted:#686672; --line:#DCDCE0;
   --serif:"Manrope",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;   /* headlines: Manrope ExtraBold & Light */
   --sans:"Roboto",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;     /* body copy: Roboto Regular & Light */
@@ -351,3 +351,8 @@ figure.review{margin:0}
   .site-header.light{background:#fff}
 }
 @media (max-width:680px){.lockup .exp{height:42px}}
+.lockup .brand-name,.nav a{white-space:nowrap}
+@media (max-width:1520px){.nav{gap:1.3rem}.nav-phone{display:none!important}}
+.lockup{margin-right:36px}
+@media (max-width:1240px){.lockup .agent,.lockup .sep{display:none}}
+@media (max-width:1020px){.nav-phone{display:block!important}}

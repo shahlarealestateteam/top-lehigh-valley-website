@@ -82,7 +82,6 @@ Building lots & land · First-time buyers · Relocation to the Lehigh Valley
 
 ## Still needed from Shahla
 - Full text of Zillow/Google reviews (only short excerpts are on the site)
-- Confirm Willow Street number: 2326 (per Shahla) vs 2623 (Zillow and her graphic)
 - Easton community photo
 - YouTube links for video tours / market updates
 - GA4 measurement ID; Follow Up Boss API key (entered on the server, not sent in chat)

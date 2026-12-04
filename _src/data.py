@@ -64,8 +64,8 @@ MARKET = {
 
 # Properties. status: "active", "under-contract" or "sold".
 LISTINGS = [
-    {"status": "sold", "price": "Sold · $471,000", "street": "2326 Willow Street", "city": "Coplay, PA 18037", "side": "Represented the seller",
-     "img": "sold-willow-street-coplay-pa.webp", "alt": "Brick ranch home with two-car garage at 2326 Willow Street in Coplay, PA"},
+    {"status": "sold", "price": "Sold · $471,000", "street": "2623 Willow Street", "city": "Coplay, PA 18037", "side": "Represented the seller",
+     "img": "sold-willow-street-coplay-pa.webp", "alt": "Brick ranch home with two-car garage at 2623 Willow Street in Coplay, PA"},
     {"status": "sold", "price": "Sold · $465,000", "street": "5728 Pheasant Road", "city": "Bethlehem, PA 18017", "side": "Represented the buyer",
      "img": "sold-5728-pheasant-road.webp", "pos": "50% 92%", "alt": "Ranch home on Pheasant Road in Bethlehem, PA"},
     {"status": "sold", "price": "Sold · $300,000", "street": "1806 West Chew Street", "city": "Allentown, PA 18104", "side": "Represented the buyer",

@@ -18,7 +18,11 @@ AGENT = {
     "exp_site": "https://shahladavies.exprealty.com/",
     "google_profile": "https://share.google/T0n7nGEnEhdpYwefN",
     "google_review": "https://g.page/r/CYZmOkEJjnH7EBM/review",
+    "zillow": "https://www.zillow.com/profile/ShahlaDavies",
 }
+
+# From Shahla's Zillow profile (Dec 2026)
+RATING = {"score": "5.0", "count": 4, "sales": 80, "last12": 9, "range": "$225K to $1.2M", "avg": 494}
 
 # Google Analytics 4 measurement ID, e.g. "G-ABC123XYZ". Leave "" until you have one.
 GA4_ID = ""
@@ -27,15 +31,18 @@ SEARCH_CONSOLE = ""
 
 # Results bar. Set a number to show it; leave None to hide that stat until you have it.
 STATS = [
-    {"label": "Homes Sold", "value": None, "prefix": "", "suffix": "+"},
-    {"label": "Sales Volume", "value": None, "prefix": "$", "suffix": "M+"},
+    {"label": "Homes Sold", "value": 80, "prefix": "", "suffix": ""},
+    {"label": "Average Sale Price", "value": 494, "prefix": "$", "suffix": "K"},
+    {"label": "Star Rating on Zillow", "value": 5.0, "prefix": "", "suffix": "★", "decimals": 1},
     {"label": "Years in Finance & Tech", "value": 22, "prefix": "", "suffix": ""},
-    {"label": "Google Star Rating", "value": None, "prefix": "", "suffix": "★", "decimals": 1},
 ]
 
 # Featured Google reviews. Copy real reviews from Google only.
 # Example: {"text": "...", "name": "Jane D.", "where": "Sold in Nazareth"}
-REVIEWS = []
+REVIEWS = [
+    {"text": "Shahla is knowledgeable, friendly and easy to work with.", "name": "Cynthia M.", "where": "Bought a townhouse in Allentown", "source": "Zillow review, Nov 2026"},
+    {"text": "…very easy to work with and would certainly call upon her services in the future.", "name": "Dean A.", "where": "Rental", "source": "Zillow review, Aug 2026"},
+]
 
 # YouTube video IDs (the part after v= in the link). Empty id shows a "coming soon" card.
 VIDEOS = [
@@ -57,16 +64,16 @@ MARKET = {
 
 # Properties. status: "active", "under-contract" or "sold".
 LISTINGS = [
-    {"status": "under-contract", "price": "$471,000", "street": "2326 Willow Street", "city": "Coplay, PA",
-     "img": "under-contract-willow-street-coplay-pa.webp", "alt": "Brick ranch home with two-car garage at 2326 Willow Street in Coplay, PA"},
-    {"status": "under-contract", "price": "$465,000", "street": "5728 Pheasant Road", "city": "Lehigh Valley, PA",
-     "img": "under-contract-5728-pheasant-road.webp", "pos": "50% 92%", "alt": "Ranch home on Pheasant Road under contract"},
-    {"status": "under-contract", "price": "$300,000", "street": "1806 West Chew Street", "city": "Lehigh Valley, PA",
-     "img": "under-contract-1806-west-chew-street.webp", "alt": "Brick twin home with front porch on West Chew Street"},
-    {"status": "sold", "price": "Listed at $374,900", "street": "5229 Garden View Lane", "city": "Macungie, PA 18062",
-     "img": "sold-5229-garden-view-lane-macungie-pa.webp", "alt": "Sold twin home with two-car garage on Garden View Lane in Macungie, PA"},
-    {"status": "sold", "price": "Listed at $339,900", "street": "435 Levee Run", "city": "Northampton, PA 18067",
-     "img": "sold-435-levee-run-northampton-pa.webp", "alt": "Sold townhome on Levee Run in Northampton, PA"},
+    {"status": "sold", "price": "Sold · $471,000", "street": "2326 Willow Street", "city": "Coplay, PA 18037", "side": "Represented the seller",
+     "img": "sold-willow-street-coplay-pa.webp", "alt": "Brick ranch home with two-car garage at 2326 Willow Street in Coplay, PA"},
+    {"status": "sold", "price": "Sold · $465,000", "street": "5728 Pheasant Road", "city": "Bethlehem, PA 18017", "side": "Represented the buyer",
+     "img": "sold-5728-pheasant-road.webp", "pos": "50% 92%", "alt": "Ranch home on Pheasant Road in Bethlehem, PA"},
+    {"status": "sold", "price": "Sold · $300,000", "street": "1806 West Chew Street", "city": "Allentown, PA 18104", "side": "Represented the buyer",
+     "img": "sold-1806-west-chew-street.webp", "alt": "Brick twin home with front porch on West Chew Street in Allentown, PA"},
+    {"status": "sold", "price": "Sold · $374,900", "street": "5229 Garden View Lane", "city": "Macungie, PA 18062", "side": "Represented the buyer",
+     "img": "sold-5229-garden-view-lane-macungie-pa.webp", "alt": "Twin home with two-car garage on Garden View Lane in Macungie, PA"},
+    {"status": "sold", "price": "Sold · $339,900", "street": "435 Levee Run", "city": "Northampton, PA 18067", "side": "Represented the buyer",
+     "img": "sold-435-levee-run-northampton-pa.webp", "alt": "Townhome on Levee Run in Northampton, PA"},
 ]
 
 SPECIALTIES = [
@@ -129,7 +136,7 @@ SPECIALTIES = [
 ]
 
 COMMUNITIES = [
-    {"slug": "nazareth", "name": "Nazareth", "county": "Northampton County",
+    {"slug": "nazareth", "photo": {"url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/be/Gray_Cottage%2C_Nazareth_PA_01.JPG/1280px-Gray_Cottage%2C_Nazareth_PA_01.JPG", "alt": "The 1740 Gray Cottage in Nazareth, PA", "author": "Shuvaev", "license": "CC BY-SA 3.0", "link": "https://commons.wikimedia.org/wiki/File:Gray_Cottage,_Nazareth_PA_01.JPG"}, "name": "Nazareth", "county": "Northampton County",
      "tag": "Home base · Upper Nazareth Township",
      "intro": "Nazareth is where I live and work. It pairs a classic small-town center with easy access to Route 33 and the rest of the Lehigh Valley.",
      "sections": [
@@ -149,7 +156,7 @@ COMMUNITIES = [
         ("Education and culture", "Lafayette College on College Hill adds lectures, sports and arts events to the city's calendar."),
      ],
      "facts": [("Northampton County", "County"), ("Route 22 & I-78", "Commuter access"), ("Lafayette College", "Campus")]},
-    {"slug": "allentown", "name": "Allentown", "county": "Lehigh County",
+    {"slug": "allentown", "photo": {"url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c2/Allentown.jpg/1280px-Allentown.jpg", "alt": "The city of Allentown, PA seen from the east side", "author": "Paul Leiby", "license": "see license on Wikimedia Commons", "link": "https://commons.wikimedia.org/wiki/File:Allentown.jpg"}, "name": "Allentown", "county": "Lehigh County",
      "tag": "The Lehigh Valley's largest city",
      "intro": "Allentown is the Lehigh Valley's largest city and one of Pennsylvania's biggest, with a revitalized downtown, parks and a wide range of home prices.",
      "sections": [
@@ -159,7 +166,7 @@ COMMUNITIES = [
         ("Parks", "The city's park system, including Trexler Park and Cedar Creek Parkway, gives Allentown a surprising amount of green space."),
      ],
      "facts": [("Lehigh County", "County"), ("I-78 & Route 22", "Highway access"), ("LVIA nearby", "Airport")]},
-    {"slug": "bethlehem", "name": "Bethlehem", "county": "Lehigh & Northampton Counties",
+    {"slug": "bethlehem", "photo": {"url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/91/Bethlehem_Pennsylvania_Main_Street.jpg/1280px-Bethlehem_Pennsylvania_Main_Street.jpg", "alt": "Main Street in downtown Bethlehem, PA", "author": "Tim Kiser", "license": "CC BY-SA 2.5", "link": "https://commons.wikimedia.org/wiki/File:Bethlehem_Pennsylvania_Main_Street.jpg"}, "name": "Bethlehem", "county": "Lehigh & Northampton Counties",
      "tag": "Christmas City, USA",
      "intro": "Bethlehem blends deep history with an active arts and music scene, from its Moravian historic district to the former Bethlehem Steel site.",
      "sections": [

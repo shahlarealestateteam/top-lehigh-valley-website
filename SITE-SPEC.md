@@ -59,13 +59,16 @@ Building lots & land · First-time buyers · Relocation to the Lehigh Valley
 - Resources: market updates, blog, video tours
 - Contact, Thank-you, Privacy, 404
 
-## Brand
-- Navy/white with gold used sparingly (matches eXp navy and the Top Lehigh Valley Homes gold):
-  #0C0F24 dark navy (header, footer, hero overlays), #FFFFFF, #F5F3EF warm off-white (alternating sections),
-  #C9A54C muted gold (buttons, stat numbers, thin dividers, icons), text #1A1A1A / #5F6170
-- Headings: Cormorant Garamond; body and UI: Manrope (Shahla's brand font)
-- Generous white space, thin gold lines, subtle fade-in on scroll, square-ish corners
-- Logo: serif "SHAHLA DAVIES" wordmark with gold rule; "Top Lehigh Valley Homes" and eXp logos to be added as files
+## Brand (follows eXp Realty Brand Guidelines, Jan 2026)
+- Primary colors: Black #000000, Dark Navy #0C0F24, Light Grey #EEEEEE, White #FFFFFF.
+  Secondary: Charcoal Blue #31303F, Moss Grey #686672 (muted text), Slate Blue #506CAA (buttons, accents on light),
+  Frosted Blue #91A3C9 (accents on dark, thin rules). No gold.
+- Type: Manrope ExtraBold (800) and Light (300) for headlines only; Roboto Regular/Light for body copy only.
+- Logo: official eXp Realty logo, white on dark and black on light, never altered (no gradient, stroke, shadow, rotation).
+  Header/footer use the agent co-brand lockup: "SHAHLA DAVIES / MBA, REALTOR®" first, a 0.5x gap with a centered 1px rule,
+  then the eXp logo; the agent mark is never taller than the eXp logo.
+- The Eric T. Neith Team logo appears in the credentials strip (home and about), separate from the lockup.
+- The eXp "X" is used as a faint watermark behind hero sections.
 
 ## Functionality
 - Lead forms (contact, home valuation) post to `forms/submit.php`, which emails
@@ -78,10 +81,9 @@ Building lots & land · First-time buyers · Relocation to the Lehigh Valley
 - Fully responsive, fast, accessible (alt text, contrast, keyboard focus, reduced-motion support).
 
 ## Still needed from Shahla
-- Homes sold, sales volume, Google rating and review count
-- 3–6 Google reviews she wants featured (copied from Google, with first name + initial)
-- Logo files (Top Lehigh Valley Homes badge, eXp, Eric T. Neith Team, signature logo)
+- Full text of Zillow/Google reviews (only short excerpts are on the site)
+- Confirm Willow Street number: 2326 (per Shahla) vs 2623 (Zillow and her graphic)
+- Easton community photo
 - YouTube links for video tours / market updates
 - GA4 measurement ID; Follow Up Boss API key (entered on the server, not sent in chat)
-- Community photos, or approval for Claude to use free Wikimedia Commons photos
 - Final domain choice and when to move it off BoldTrail

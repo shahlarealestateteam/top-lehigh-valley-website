@@ -45,16 +45,26 @@ NAV = [("About", "/about.html"), ("Buy", "/buy.html"), ("Sell", "/sell.html"),
        ("Specialties", "/specialties.html"), ("Properties", "/properties.html"),
        ("Communities", "/communities.html"), ("Resources", "/resources.html")]
 
+def lockup():
+    # eXp co-branding (agent logo first, 0.5x gap with centered 1px rule, then the unaltered eXp logo)
+    return ('<a class="brand lockup" href="/" aria-label="Shahla Davies, eXp Realty, home">'
+            '<span class="agent"><span class="brand-name">Shahla Davies</span><span class="brand-sub">MBA, REALTOR®</span></span>'
+            '<span class="sep" aria-hidden="true"></span>'
+            '<img class="exp" src="/assets/img/logos/exp-realty-white.png" alt="eXp Realty" width="600" height="312"></a>')
+
+XMARK = ('<svg class="x-mark" viewBox="0 0 100 100" aria-hidden="true">'
+         '<path d="M74 0h26L30 100H4z"/><path d="M14 16h24l12 16-12 16z"/><path d="M54 70l12-16 34 46H72z"/></svg>')
+
+LOGO_ROW = ('<div class="logo-row reveal"><img src="/assets/img/logos/exp-realty-black.png" alt="eXp Realty" width="600" height="312" loading="lazy">'
+            '<img class="team" src="/assets/img/logos/eric-t-neith-team.webp" alt="The Eric T. Neith Team" width="640" height="415" loading="lazy"></div>')
+
 def header(active, transparent):
     links = "".join(
         f'<a href="{u}"{" aria-current=\"page\"" if u == active else ""}>{t}</a>' for t, u in NAV)
     return f'''<a class="skip" href="#main">Skip to content</a>
 <header class="site-header{'' if transparent else ' always'}">
   <div class="wrap">
-    <a class="brand" href="/" aria-label="Shahla Davies, Top Lehigh Valley Homes, home">
-      <span class="brand-name">Shahla Davies</span><span class="brand-rule"></span>
-      <span class="brand-sub">Top Lehigh Valley Homes · eXp Realty</span>
-    </a>
+    {lockup()}
     <button class="menu-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
     <nav class="nav" id="site-nav" aria-label="Main">
       {links}
@@ -71,8 +81,7 @@ def footer():
   <div class="wrap">
     <div class="foot-grid">
       <div class="foot-brand">
-        <a class="brand" href="/"><span class="brand-name">Shahla Davies</span><span class="brand-rule"></span>
-        <span class="brand-sub">{A["title"]}</span></a>
+        {lockup()}
         <p>Lehigh Valley native, MBA, and REALTOR® helping buyers and sellers across Nazareth, Easton, Allentown, Bethlehem and beyond.</p>
       </div>
       <div><h4>Communities</h4><ul>{comm}<li><a href="/communities.html">All areas</a></li></ul></div>
@@ -82,6 +91,7 @@ def footer():
         <li><a href="tel:+1{A["office"].replace("-","")}">Office: {A["office"]}</a></li>
         <li><a href="mailto:{A["email"]}">{A["email"]}</a></li>
         <li>{A["street"]}<br>{A["city"]}, {A["state"]} {A["zip"]}</li>
+        <li><a href="{A["zillow"]}" target="_blank" rel="noopener">Reviews on Zillow</a></li>
         <li><a href="{A["google_review"]}" target="_blank" rel="noopener">Leave a Google review</a></li>
       </ul></div>
     </div>
@@ -89,7 +99,7 @@ def footer():
       {EHO}
       <div>
         <p><strong>{A["name"]}, {A["title"]}</strong> · {A["team"]} · <strong>{A["brokerage"]}</strong> · Brokerage office {A["office"]}. {A["street"]}, {A["city"]}, {A["state"]} {A["zip"]}.</p>
-        <p>Equal Housing Opportunity. REALTOR® is a registered collective membership mark of the National Association of REALTORS®. Information on this website is deemed reliable but not guaranteed and should be independently verified. Listing photos and details shown for marketing of homes Shahla represented; sold and under-contract status as of the date posted.</p>
+        <p>Equal Housing Opportunity. REALTOR® is a registered collective membership mark of the National Association of REALTORS®. Information on this website is deemed reliable but not guaranteed and should be independently verified. Listing photos and details shown for marketing of homes Shahla represented; sales data from public records and Zillow.</p>
         <p>© <span data-year>{date.today().year}</span> {A["name"]} · <a href="/privacy.html">Privacy</a> · <a href="/sitemap.xml">Sitemap</a></p>
       </div>
     </div>
@@ -108,7 +118,7 @@ def schema_agent():
         "areaServed": [{"@type": "City", "name": f"{c['name']}, PA"} for c in COMMUNITIES] +
                       [{"@type": "Place", "name": "Lehigh Valley, PA"}],
         "parentOrganization": {"@type": "RealEstateAgent", "name": A["brokerage"], "telephone": "+1-" + A["office"]},
-        "sameAs": [A["exp_site"], A["google_profile"]],
+        "sameAs": [A["exp_site"], A["google_profile"], A["zillow"]],
         "knowsAbout": [s["title"] for s in SPECIALTIES],
     }
 
@@ -137,7 +147,7 @@ def page(path, title, desc, body, active="", transparent=False, schema=None, img
 <meta name="theme-color" content="#0C0F24">
 <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,500&family=Manrope:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;600;700;800&family=Roboto:wght@300;400;500&display=swap">
 <link rel="stylesheet" href="{depth_css}">
 {gsc}{ga}{ld}
 </head>
@@ -160,8 +170,8 @@ def page(path, title, desc, body, active="", transparent=False, schema=None, img
 
 # ---------------------------------------------------------------- shared blocks
 def page_hero(crumb, title, sub, bg=None):
-    bgdiv = f'<div class="bg" style="background-image:url({bg})"></div>' if bg else ""
-    return f'''<section class="page-hero{' has-img' if bg else ''}">{bgdiv}<div class="wrap">
+    bgdiv = f'<img class="bg" src="{bg}" alt="" onerror="this.remove()">' if bg else ""
+    return f'''<section class="page-hero{' has-img' if bg else ''}">{bgdiv}{XMARK}<div class="wrap">
 <div class="crumbs"><a href="/">Home</a> / {crumb}</div>
 <h1>{title}</h1><p>{sub}</p></div></section>'''
 
@@ -172,7 +182,7 @@ def listing_card(l):
   <img src="/assets/img/{l["img"]}" alt="{e(l["alt"])}" loading="lazy" width="900" height="600"{' style="object-position:'+l["pos"]+'"' if l.get("pos") else ''}></div>
   <div class="listing-body"><div class="listing-price">{l["price"]}</div>
   <div class="listing-addr">{e(l["street"])}</div><div class="listing-city">{e(l["city"])}</div>
-  <div class="listing-note">Represented by Shahla Davies</div></div></article>'''
+  <div class="listing-note">{l.get("side","Represented by Shahla Davies")}</div></div></article>'''
 
 def spec_cards(items, link=True):
     out = []
@@ -181,9 +191,29 @@ def spec_cards(items, link=True):
 <h3>{s["title"]}</h3><p>{s["short"]}</p><span class="textlink">Learn more</span></a>''')
     return "".join(out)
 
-def comm_card(c):
+def comm_photo(c):
     rel = f"/assets/img/communities/{c['slug']}.webp"
-    im = f'<img src="{rel}" alt="{c["name"]}, Pennsylvania" loading="lazy">' if img_exists(rel) else f'<span class="comm-mono" aria-hidden="true">{c["name"][0]}</span>'
+    if img_exists(rel):
+        return rel, f"{c['name']}, Pennsylvania"
+    if c.get("photo"):
+        return c["photo"]["url"], c["photo"]["alt"]
+    return None, None
+
+def photo_credit(c):
+    p = c.get("photo")
+    if not p or img_exists(f"/assets/img/communities/{c['slug']}.webp"):
+        return ""
+    return f'{c["name"]} photo: <a href="{p["link"]}" target="_blank" rel="noopener">{e(p["author"])}, via Wikimedia Commons</a> ({e(p["license"])})'
+
+def credits_block():
+    items = [photo_credit(c) for c in COMMUNITIES if photo_credit(c)]
+    return ('<p class="photo-credit">' + " · ".join(items) + '</p>') if items else ""
+
+def comm_card(c):
+    im = f'<span class="comm-mono" aria-hidden="true">{c["name"][0]}</span>'
+    src, alt = comm_photo(c)
+    if src:
+        im += f'<img src="{src}" alt="{e(alt)}" loading="lazy" onerror="this.remove()">'
     return f'''<a class="comm reveal" href="/communities/{c["slug"]}.html">{im}<span class="comm-frame"></span>
 <div class="comm-body"><span>{c["county"]}</span><h3>{c["name"]}</h3><hr class="rule"><span>Explore</span></div></a>'''
 
@@ -195,9 +225,6 @@ def stats_bar():
         d = s.get("decimals", 0)
         start = f'{s["prefix"]}0{s["suffix"]}'
         tiles.append(f'<div class="stat"><span class="stat-num" data-count="{s["value"]}" data-prefix="{s["prefix"]}" data-suffix="{s["suffix"]}" data-decimals="{d}">{s["prefix"]}{s["value"]}{s["suffix"]}</span><span class="stat-label">{s["label"]}</span></div>')
-    tiles.append('<div class="stat"><span class="stat-num">MBA</span><span class="stat-label">William &amp; Mary</span></div>')
-    tiles.append('<div class="stat"><span class="stat-num">Native</span><span class="stat-label">Born &amp; raised in the Lehigh Valley</span></div>')
-    tiles.append(f'<div class="stat"><span class="stat-num" data-count="{len(SPECIALTIES)}">{len(SPECIALTIES)}</span><span class="stat-label">Specialty services</span></div>')
     return f'<section class="stats" aria-label="Results"><div class="wrap"><div class="stats-grid">{"".join(tiles)}</div></div></section>'
 
 def video_block(dark=False):
@@ -211,15 +238,13 @@ def video_block(dark=False):
     return f'<div class="grid g3">{"".join(cards)}</div>'
 
 def reviews_block():
-    if REVIEWS:
-        items = "".join(f'''<figure class="review reveal"><div class="stars" aria-label="5 stars">★★★★★</div>
-<blockquote>“{e(r["text"])}”</blockquote><figcaption><cite>{e(r["name"])} · {e(r.get("where",""))}</cite></figcaption></figure>''' for r in REVIEWS)
-        extra = f'<div class="grid g3">{items}</div><div class="center" style="margin-top:40px"><a class="btn btn-outline" href="{A["google_profile"]}" target="_blank" rel="noopener">Read all reviews on Google</a></div>'
-        return extra
-    return f'''<div class="review-cta reveal"><div class="stars" aria-hidden="true">★★★★★</div>
-<p class="big">See what Lehigh Valley buyers and sellers say about working with Shahla.</p>
-<div class="btns" style="justify-content:center"><a class="btn btn-dark" href="{A["google_profile"]}" target="_blank" rel="noopener">Read reviews on Google</a>
-<a class="btn btn-outline" href="{A["google_review"]}" target="_blank" rel="noopener">Leave a review</a></div></div>'''
+    cards = "".join(f'''<figure class="review reveal"><div class="stars" aria-label="5 stars">★★★★★</div>
+<blockquote>“{e(r["text"])}”</blockquote><figcaption><cite>{e(r["name"])} · {e(r.get("where",""))}</cite><span class="src">{e(r.get("source",""))}</span></figcaption></figure>''' for r in REVIEWS)
+    cta = f'''<div class="review-cta reveal"><div class="stars" aria-hidden="true">★★★★★</div>
+<p class="big"><strong>{RATING["score"]}</strong> stars on Zillow</p><p style="color:var(--muted);margin:0">From verified buyers, sellers and renters.</p>
+<div class="btns" style="justify-content:center"><a class="btn btn-dark" href="{A["zillow"]}" target="_blank" rel="noopener">Read reviews on Zillow</a>
+<a class="btn btn-outline" href="{A["google_review"]}" target="_blank" rel="noopener">Leave a Google review</a></div></div>'''
+    return f'<div class="grid g3">{cards}{cta}</div>'
 
 def market_block():
     M = MARKET
@@ -287,6 +312,7 @@ def build_home():
     sold = "".join(listing_card(l) for l in LISTINGS[:3])
     body = f'''
 <section class="hero">
+  {XMARK}
   <div class="hero-grid">
     <div class="reveal">
       <p class="eyebrow">Nazareth · Easton · Allentown · Bethlehem</p>
@@ -311,7 +337,7 @@ def build_home():
 
 <section class="sec-cream"><div class="wrap">
   <div class="sec-head reveal" style="display:flex;justify-content:space-between;align-items:end;max-width:none;gap:2rem;flex-wrap:wrap">
-    <div><p class="eyebrow">Recent results</p><h2>Under contract &amp; recently sold.</h2></div>
+    <div><p class="eyebrow">Recent results</p><h2>Recently <strong>sold.</strong></h2></div>
     <a class="textlink" href="/properties.html">View all properties</a></div>
   <div class="grid g3">{sold}</div>
 </div></section>
@@ -322,9 +348,7 @@ def build_home():
   {video_block(True)}
 </div></section>
 
-<div class="creds"><div class="wrap"><div class="creds-row reveal">
-  <div class="cred"><strong>eXp Realty</strong><span>Brokerage</span></div>
-  <div class="cred"><strong>The Eric T. Neith Team</strong><span>Team member</span></div>
+<div class="creds"><div class="wrap">{LOGO_ROW}<div class="creds-row reveal" style="margin-top:34px">
   <div class="cred"><strong>MBA</strong><span>William &amp; Mary</span></div>
   <div class="cred"><strong>University of Pittsburgh</strong><span>Graduate</span></div>
   <div class="cred"><strong>22 Years</strong><span>Finance &amp; tech</span></div>
@@ -354,6 +378,7 @@ def build_home():
     <a class="textlink" href="/communities.html">All communities</a></div>
   <div class="grid g4">{"".join(comm_card(c) for c in COMMUNITIES)}</div>
   <p class="reveal" style="margin-top:28px;color:var(--muted)">Also serving {ALSO_SERVE}.</p>
+  {credits_block()}
 </div></section>
 
 <section class="sec-cream"><div class="wrap narrow">
@@ -383,9 +408,7 @@ def build_about():
 <div class="reveal"><div class="framed"><img src="/assets/img/shahla-davies-realtor-portrait.webp" alt="Portrait of Shahla Davies, MBA, REALTOR" width="1066" height="1600" style="aspect-ratio:4/5"></div></div>
 </div></div></section>
 
-<div class="creds"><div class="wrap"><div class="creds-row">
-  <div class="cred"><strong>eXp Realty</strong><span>Brokerage</span></div>
-  <div class="cred"><strong>The Eric T. Neith Team</strong><span>Team</span></div>
+<div class="creds"><div class="wrap">{LOGO_ROW}<div class="creds-row" style="margin-top:34px">
   <div class="cred"><strong>MBA</strong><span>William &amp; Mary</span></div>
   <div class="cred"><strong>Pitt</strong><span>University of Pittsburgh</span></div>
 </div></div></div>
@@ -491,7 +514,7 @@ def build_specialties():
          "Lehigh Valley REALTOR® for probate and estate sales, downsizing and 55+ moves, divorce real estate, VA buyers, land and building lots, first-time buyers and relocation.", body, active="/specialties.html")
 
 def build_properties():
-    groups = [("active", "For sale"), ("under-contract", "Under contract"), ("sold", "Sold portfolio")]
+    groups = [("active", "For sale"), ("under-contract", "Under contract"), ("sold", "Recently sold")]
     secs = []
     for key, title in groups:
         items = [l for l in LISTINGS if l["status"] == key]
@@ -505,21 +528,20 @@ def build_properties():
             continue
         cls = "sec-cream" if key == "under-contract" else ""
         secs.append(f'<section class="{cls}" id="{key}"><div class="wrap"><div class="sec-head reveal"><p class="eyebrow">{title}</p><h2>{title}</h2></div><div class="grid g3">{"".join(listing_card(l) for l in items)}</div></div></section>')
-    body = page_hero("Properties", "Properties", "Homes I'm currently marketing, homes under contract, and recent sales.") + "".join(secs) + cta_band("Want results like these?", "Find out what your home could sell for in today's market.")
+    body = page_hero("Properties", "Properties", f"Recent sales and homes I'm marketing. {RATING['sales']} homes sold to date, from {RATING['range']}.") + "".join(secs) + cta_band("Want results like these?", "Find out what your home could sell for in today's market.")
     page("properties.html", "Lehigh Valley Homes for Sale & Recently Sold | Shahla Davies, eXp Realty",
          "See Shahla Davies' active listings, homes under contract and recent sales across the Lehigh Valley, PA.", body, active="/properties.html")
 
 def build_communities():
     body = page_hero("Communities", "Lehigh Valley communities", f"Get to know the towns I serve every day. Also serving {ALSO_SERVE}.") + f'''
-<section><div class="wrap"><div class="grid g4">{"".join(comm_card(c) for c in COMMUNITIES)}</div></div></section>
+<section><div class="wrap"><div class="grid g4">{"".join(comm_card(c) for c in COMMUNITIES)}</div>{credits_block()}</div></section>
 <section class="sec-cream"><div class="wrap narrow center reveal"><p class="eyebrow">Beyond the Lehigh Valley</p><h2>Also serving the Poconos, Berks and Bucks.</h2>
 <p class="lead">Looking for a mountain getaway, more land, or a commute-friendly spot closer to Philadelphia? I help buyers and sellers in the Poconos and in Berks and Bucks counties too.</p>
 <a class="btn btn-dark" href="/contact.html">Ask about an area</a></div></section>'''
     page("communities.html", "Lehigh Valley Communities | Nazareth, Easton, Allentown, Bethlehem | Shahla Davies",
          "Explore Nazareth, Easton, Allentown and Bethlehem, PA: neighborhoods, lifestyle and homes for sale with Lehigh Valley REALTOR® Shahla Davies.", body, active="/communities.html")
     for c in COMMUNITIES:
-        rel = f"/assets/img/communities/{c['slug']}.webp"
-        bg = rel if img_exists(rel) else None
+        bg, _alt = comm_photo(c)
         secs = "".join(f"<h2>{h}</h2><p>{t}</p>" for h, t in c["sections"])
         facts = "".join(f"<div><strong>{a}</strong><span>{b}</span></div>" for a, b in c["facts"])
         others = "".join(f'<li><a href="/communities/{o["slug"]}.html">{o["name"]}</a></li>' for o in COMMUNITIES if o is not c)
@@ -533,7 +555,7 @@ def build_communities():
 <h2>Common questions</h2>{faq_block(faq)}</div>
 <aside class="reveal" style="position:sticky;top:110px"><div class="contact-box">{contact_form("contact", "Ask about " + c["name"], "Send")}</div>
 <h4 style="margin-top:2.4rem">Other communities</h4><ul class="checks">{others}</ul></aside>
-</div></div></section>{cta_band()}'''
+</div>{('<p class="photo-credit">' + photo_credit(c) + '</p>') if photo_credit(c) else ''}</div></section>{cta_band()}'''
         page(f"communities/{c['slug']}.html", f"{c['name']}, PA Real Estate & Homes for Sale | Shahla Davies, REALTOR®",
              f"Thinking about {c['name']}, PA? Neighborhoods, lifestyle and homes for sale in {c['name']} with local REALTOR® Shahla Davies of eXp Realty.",
              body, active="/communities.html", schema=[faq_schema(faq)])

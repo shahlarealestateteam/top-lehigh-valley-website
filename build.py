@@ -311,7 +311,6 @@ def build_home():
     <div class="reveal">
       <p class="eyebrow">Nazareth · Easton · Allentown · Bethlehem</p>
       <h1>Your Lehigh Valley home, <em>handled with strategy and heart.</em></h1>
-      <p class="lead">I'm Shahla Davies, a Lehigh Valley native with an MBA and 22 years in finance and tech. I help buyers and sellers make confident moves, including the complicated ones.</p>
       <div class="btns"><a class="btn btn-gold" href="/buy.html#search">Search Homes</a><a class="btn btn-line" href="/sell.html#valuation">What's My Home Worth?</a></div>
       <div class="hero-meta"><span>{A["title"]}</span><span>eXp Realty</span><span>{A["team"]}</span></div>
     </div>

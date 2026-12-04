@@ -356,3 +356,4 @@ figure.review{margin:0}
 .lockup{margin-right:36px}
 @media (max-width:1240px){.lockup .agent,.lockup .sep{display:none}}
 @media (max-width:1020px){.nav-phone{display:block!important}}
+.hero h1{margin-bottom:.9em}

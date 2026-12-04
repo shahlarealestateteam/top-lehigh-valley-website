@@ -57,8 +57,8 @@ MARKET = {
 
 # Properties. status: "active", "under-contract" or "sold".
 LISTINGS = [
-    {"status": "under-contract", "price": "$471,000", "street": "Willow Street", "city": "Coplay, PA",
-     "img": "under-contract-willow-street-coplay-pa.webp", "alt": "Brick ranch home with two-car garage on Willow Street in Coplay, PA"},
+    {"status": "under-contract", "price": "$471,000", "street": "2326 Willow Street", "city": "Coplay, PA",
+     "img": "under-contract-willow-street-coplay-pa.webp", "alt": "Brick ranch home with two-car garage at 2326 Willow Street in Coplay, PA"},
     {"status": "under-contract", "price": "$465,000", "street": "5728 Pheasant Road", "city": "Lehigh Valley, PA",
      "img": "under-contract-5728-pheasant-road.webp", "pos": "50% 92%", "alt": "Ranch home on Pheasant Road under contract"},
     {"status": "under-contract", "price": "$300,000", "street": "1806 West Chew Street", "city": "Lehigh Valley, PA",

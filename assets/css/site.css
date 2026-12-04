@@ -325,25 +325,29 @@ img.bg{width:100%;height:100%;object-fit:cover;opacity:.3}
 .photo-credit{font-size:.72rem;color:var(--muted);margin-top:18px;line-height:1.5}
 .photo-credit a{color:inherit}
 
-/* ---- eXp co-branded lockup (agent logo | 1px rule | eXp logo) ---- */
-.lockup{display:flex;align-items:center;text-decoration:none;color:#fff}
-.lockup .agent{display:flex;flex-direction:column;justify-content:center;max-height:44px}
-.lockup .agent .brand-name{line-height:1.1}
-.lockup .agent .brand-sub{margin-top:.35rem}
-.lockup .sep{display:block;width:40px;height:44px;position:relative;flex:none}  /* 0.5x the eXp logo width */
-.lockup .sep::after{content:"";position:absolute;left:50%;top:0;bottom:0;width:1px;background:rgba(255,255,255,.85)}
-.lockup .exp{height:44px;width:auto;flex:none}  /* eXp logo, never altered */
-.site-footer .lockup .exp{height:52px}.site-footer .lockup .sep{width:48px;height:52px}
-.brand-rule{display:none}
-.logo-row{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:28px 64px}
-.logo-row img{height:64px;width:auto}
-.logo-row img.team{height:84px}
-/* eXp "X" watermark */
-.x-mark{position:absolute;right:-6%;top:50%;transform:translateY(-50%);width:min(62vw,820px);height:auto;fill:rgba(255,255,255,.035);pointer-events:none;z-index:0}
-.hero .hero-grid,.page-hero .wrap{position:relative;z-index:1}
-.page-hero .x-mark{width:min(50vw,560px);right:-4%}
-.review cite{font-family:var(--serif)}
-.review .src{display:block;margin-top:.4rem;font-size:.7rem;color:var(--muted)}
-@media (max-width:680px){.lockup .exp{height:34px}.lockup .sep{width:30px;height:34px}.lockup .agent{max-height:34px}.brand-name{font-size:.92rem;letter-spacing:.16em}.logo-row img{height:48px}.logo-row img.team{height:64px}}
 .lockup{flex-direction:row}
 figure.review{margin:0}
+
+/* ---- Header: white bar with name + eXp / Eric T. Neith Team logo ---- */
+.site-header.light{background:#fff;box-shadow:0 1px 0 var(--line)}
+.site-header.light.solid{box-shadow:0 6px 24px rgba(12,15,36,.08)}
+.site-header.light .nav a{color:var(--navy)}
+.site-header.light .nav a:hover,.site-header.light .nav a[aria-current="page"]{border-color:var(--gold-dk);color:var(--navy)}
+.site-header.light .nav .btn{color:#fff}
+.site-header.light .nav-phone{color:var(--gold-dk)!important}
+.site-header.light .menu-toggle{color:var(--navy);border-color:var(--line)}
+.lockup{display:flex;flex-direction:row;align-items:center;text-decoration:none;color:var(--navy)}
+.lockup .agent{display:flex;flex-direction:column;justify-content:center}
+.lockup .brand-name{color:var(--navy);font-size:1rem;line-height:1.1}
+.lockup .brand-sub{color:var(--muted);margin-top:.3rem;font-size:.58rem}
+.lockup .sep{display:block;width:1px;height:38px;background:var(--line);margin:0 18px;flex:none}
+.lockup .exp{height:50px;width:auto;flex:none}
+.foot-brand .brand-sub{display:block;margin-top:.6rem;line-height:1.6;color:rgba(255,255,255,.65);letter-spacing:.14em}
+.brand-rule{display:none}
+@media (max-width:1180px){.lockup .agent{display:none}.lockup .sep{display:none}}
+@media (max-width:1020px){
+  .site-header.light .nav{background:#fff;border-top:1px solid var(--line)}
+  .site-header.light .nav a{border-bottom-color:var(--line)}
+  .site-header.light{background:#fff}
+}
+@media (max-width:680px){.lockup .exp{height:42px}}

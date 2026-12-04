@@ -13,6 +13,8 @@ A = AGENT
 e = html.escape
 TODAY = date.today().isoformat()
 PAGES = []  # for sitemap
+import hashlib
+VERSION = hashlib.md5((open(os.path.join(ROOT, "assets/css/site.css"), "rb").read() + open(os.path.join(ROOT, "assets/js/site.js"), "rb").read())).hexdigest()[:8]
 
 def img_exists(rel):
     return os.path.isfile(os.path.join(ROOT, rel.lstrip("/")))
@@ -46,23 +48,16 @@ NAV = [("About", "/about.html"), ("Buy", "/buy.html"), ("Sell", "/sell.html"),
        ("Communities", "/communities.html"), ("Resources", "/resources.html")]
 
 def lockup():
-    # eXp co-branding (agent logo first, 0.5x gap with centered 1px rule, then the unaltered eXp logo)
-    return ('<a class="brand lockup" href="/" aria-label="Shahla Davies, eXp Realty, home">'
+    return ('<a class="brand lockup" href="/" aria-label="Shahla Davies, eXp Realty, The Eric T. Neith Team, home">'
             '<span class="agent"><span class="brand-name">Shahla Davies</span><span class="brand-sub">MBA, REALTOR®</span></span>'
             '<span class="sep" aria-hidden="true"></span>'
-            '<img class="exp" src="/assets/img/logos/exp-realty-white.png" alt="eXp Realty" width="600" height="312"></a>')
-
-XMARK = ('<svg class="x-mark" viewBox="0 0 100 100" aria-hidden="true">'
-         '<path d="M74 0h26L30 100H4z"/><path d="M14 16h24l12 16-12 16z"/><path d="M54 70l12-16 34 46H72z"/></svg>')
-
-LOGO_ROW = ('<div class="logo-row reveal"><img src="/assets/img/logos/exp-realty-black.png" alt="eXp Realty" width="600" height="312" loading="lazy">'
-            '<img class="team" src="/assets/img/logos/eric-t-neith-team.webp" alt="The Eric T. Neith Team" width="640" height="415" loading="lazy"></div>')
+            '<img class="exp" src="/assets/img/logos/exp-eric-t-neith-team.png" alt="eXp Realty and The Eric T. Neith Team" width="415" height="112"></a>')
 
 def header(active, transparent):
     links = "".join(
         f'<a href="{u}"{" aria-current=\"page\"" if u == active else ""}>{t}</a>' for t, u in NAV)
     return f'''<a class="skip" href="#main">Skip to content</a>
-<header class="site-header{'' if transparent else ' always'}">
+<header class="site-header light">
   <div class="wrap">
     {lockup()}
     <button class="menu-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
@@ -81,7 +76,7 @@ def footer():
   <div class="wrap">
     <div class="foot-grid">
       <div class="foot-brand">
-        {lockup()}
+        <a class="brand" href="/"><span class="brand-name">Shahla Davies</span><span class="brand-sub">{A["title"]} · eXp Realty · {A["team"]}</span></a>
         <p>Lehigh Valley native, MBA, and REALTOR® helping buyers and sellers across Nazareth, Easton, Allentown, Bethlehem and beyond.</p>
       </div>
       <div><h4>Communities</h4><ul>{comm}<li><a href="/communities.html">All areas</a></li></ul></div>
@@ -148,7 +143,7 @@ def page(path, title, desc, body, active="", transparent=False, schema=None, img
 <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;600;700;800&family=Roboto:wght@300;400;500&display=swap">
-<link rel="stylesheet" href="{depth_css}">
+<link rel="stylesheet" href="{depth_css}?v={VERSION}">
 {gsc}{ga}{ld}
 </head>
 <body>
@@ -157,7 +152,7 @@ def page(path, title, desc, body, active="", transparent=False, schema=None, img
 {body}
 </main>
 {footer()}
-<script src="/assets/js/site.js" defer></script>
+<script src="/assets/js/site.js?v={VERSION}" defer></script>
 </body>
 </html>
 '''
@@ -171,7 +166,7 @@ def page(path, title, desc, body, active="", transparent=False, schema=None, img
 # ---------------------------------------------------------------- shared blocks
 def page_hero(crumb, title, sub, bg=None):
     bgdiv = f'<img class="bg" src="{bg}" alt="" onerror="this.remove()">' if bg else ""
-    return f'''<section class="page-hero{' has-img' if bg else ''}">{bgdiv}{XMARK}<div class="wrap">
+    return f'''<section class="page-hero{' has-img' if bg else ''}">{bgdiv}<div class="wrap">
 <div class="crumbs"><a href="/">Home</a> / {crumb}</div>
 <h1>{title}</h1><p>{sub}</p></div></section>'''
 
@@ -312,7 +307,6 @@ def build_home():
     sold = "".join(listing_card(l) for l in LISTINGS[:3])
     body = f'''
 <section class="hero">
-  {XMARK}
   <div class="hero-grid">
     <div class="reveal">
       <p class="eyebrow">Nazareth · Easton · Allentown · Bethlehem</p>
@@ -348,7 +342,9 @@ def build_home():
   {video_block(True)}
 </div></section>
 
-<div class="creds"><div class="wrap">{LOGO_ROW}<div class="creds-row reveal" style="margin-top:34px">
+<div class="creds"><div class="wrap"><div class="creds-row reveal">
+  <div class="cred"><strong>eXp Realty</strong><span>Brokerage</span></div>
+  <div class="cred"><strong>The Eric T. Neith Team</strong><span>Team member</span></div>
   <div class="cred"><strong>MBA</strong><span>William &amp; Mary</span></div>
   <div class="cred"><strong>University of Pittsburgh</strong><span>Graduate</span></div>
   <div class="cred"><strong>22 Years</strong><span>Finance &amp; tech</span></div>
@@ -408,7 +404,9 @@ def build_about():
 <div class="reveal"><div class="framed"><img src="/assets/img/shahla-davies-realtor-portrait.webp" alt="Portrait of Shahla Davies, MBA, REALTOR" width="1066" height="1600" style="aspect-ratio:4/5"></div></div>
 </div></div></section>
 
-<div class="creds"><div class="wrap">{LOGO_ROW}<div class="creds-row" style="margin-top:34px">
+<div class="creds"><div class="wrap"><div class="creds-row">
+  <div class="cred"><strong>eXp Realty</strong><span>Brokerage</span></div>
+  <div class="cred"><strong>The Eric T. Neith Team</strong><span>Team</span></div>
   <div class="cred"><strong>MBA</strong><span>William &amp; Mary</span></div>
   <div class="cred"><strong>Pitt</strong><span>University of Pittsburgh</span></div>
 </div></div></div>

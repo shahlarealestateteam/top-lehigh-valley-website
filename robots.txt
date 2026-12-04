@@ -1,0 +1,5 @@
+User-agent: *
+Disallow: /forms/
+Disallow: /_src/
+
+Sitemap: https://toplehighvalleyhomes.com/sitemap.xml

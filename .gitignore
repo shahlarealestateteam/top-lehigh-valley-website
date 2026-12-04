@@ -1,0 +1,4 @@
+__pycache__/
+*.pyc
+fub-config.php
+.DS_Store

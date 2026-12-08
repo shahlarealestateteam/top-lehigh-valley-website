@@ -176,7 +176,7 @@ def listing_card(l):
   <div class="listing-img"><span class="badge {badge[1]}">{badge[0]}</span>
   <img src="/assets/img/{l["img"]}" alt="{e(l["alt"])}" loading="lazy" width="900" height="600"{' style="object-position:'+l["pos"]+'"' if l.get("pos") else ''}></div>
   <div class="listing-body"><div class="listing-price">{l["price"]}</div>
-  <div class="listing-addr">{e(l["street"])}</div><div class="listing-city">{e(l["city"])}</div>
+  <div class="listing-addr">{e(l["street"])}</div><div class="listing-city">{e(l["city"])}</div>{('<div class="listing-city" style="margin-top:.35rem">' + e(l["details"]) + '</div>') if l.get("details") else ''}
   <div class="listing-note">{l.get("side","Represented by Shahla Davies")}</div></div></article>'''
 
 def spec_cards(items, link=True):
@@ -233,13 +233,16 @@ def video_block(dark=False):
     return f'<div class="grid g3">{"".join(cards)}</div>'
 
 def reviews_block():
-    cards = "".join(f'''<figure class="review reveal"><div class="stars" aria-label="5 stars">★★★★★</div>
-<blockquote>“{e(r["text"])}”</blockquote><figcaption><cite>{e(r["name"])} · {e(r.get("where",""))}</cite><span class="src">{e(r.get("source",""))}</span></figcaption></figure>''' for r in REVIEWS)
-    cta = f'''<div class="review-cta reveal"><div class="stars" aria-hidden="true">★★★★★</div>
-<p class="big"><strong>{RATING["score"]}</strong> stars on Zillow</p><p style="color:var(--muted);margin:0">From verified buyers, sellers and renters.</p>
-<div class="btns" style="justify-content:center"><a class="btn btn-dark" href="{A["zillow"]}" target="_blank" rel="noopener">Read reviews on Zillow</a>
+    cards = []
+    for r in REVIEWS:
+        quote = f'<blockquote>“{e(r["text"])}”</blockquote>' if r.get("text") else f'<p class="rv-head">{e(r["where"])}.</p>'
+        cards.append(f'''<figure class="review reveal"><div class="stars" aria-label="5 out of 5 stars">★★★★★</div>{quote}
+<figcaption><cite>{e(r["name"])}</cite><span class="src">{(e(r["where"]) + " · ") if r.get("text") else ""}{e(r["date"])}</span>
+<span class="src">Verified review on <a href="{A["zillow"]}" target="_blank" rel="noopener">Zillow</a></span></figcaption></figure>''')
+    cta = f'''<div class="review-cta reveal" style="margin-top:28px"><p class="big"><strong>{RATING["score"]} ★</strong> on Zillow from {RATING["count"]} reviews</p>
+<div class="btns" style="justify-content:center"><a class="btn btn-dark" href="{A["zillow"]}" target="_blank" rel="noopener">Read the full reviews</a>
 <a class="btn btn-outline" href="{A["google_review"]}" target="_blank" rel="noopener">Leave a Google review</a></div></div>'''
-    return f'<div class="grid g3">{cards}{cta}</div>'
+    return f'<div class="grid g2">{"".join(cards)}</div>{cta}'
 
 def market_block():
     M = MARKET
@@ -344,7 +347,7 @@ def build_home():
 <div class="creds"><div class="wrap"><div class="creds-row reveal">
   <div class="cred"><strong>eXp Realty</strong><span>Brokerage</span></div>
   <div class="cred"><strong>The Eric T. Neith Team</strong><span>Team member</span></div>
-  <div class="cred"><strong>MBA</strong><span>William &amp; Mary</span></div>
+  <div class="cred"><strong>The College of William &amp; Mary</strong><span>MBA</span></div>
   <div class="cred"><strong>University of Pittsburgh</strong><span>Graduate</span></div>
   <div class="cred"><strong>22 Years</strong><span>Finance &amp; tech</span></div>
 </div></div></div>
@@ -406,7 +409,7 @@ def build_about():
 <div class="creds"><div class="wrap"><div class="creds-row">
   <div class="cred"><strong>eXp Realty</strong><span>Brokerage</span></div>
   <div class="cred"><strong>The Eric T. Neith Team</strong><span>Team</span></div>
-  <div class="cred"><strong>MBA</strong><span>William &amp; Mary</span></div>
+  <div class="cred"><strong>The College of William &amp; Mary</strong><span>MBA</span></div>
   <div class="cred"><strong>Pitt</strong><span>University of Pittsburgh</span></div>
 </div></div></div>
 
@@ -525,7 +528,7 @@ def build_properties():
             continue
         cls = "sec-cream" if key == "under-contract" else ""
         secs.append(f'<section class="{cls}" id="{key}"><div class="wrap"><div class="sec-head reveal"><p class="eyebrow">{title}</p><h2>{title}</h2></div><div class="grid g3">{"".join(listing_card(l) for l in items)}</div></div></section>')
-    body = page_hero("Properties", "Properties", f"Recent sales and homes I'm marketing. {RATING['sales']} homes sold to date, from {RATING['range']}.") + "".join(secs) + cta_band("Want results like these?", "Find out what your home could sell for in today's market.")
+    body = page_hero("Properties", "Properties", f"Recent sales and homes I'm marketing. {RATING['sales']} homes sold to date, from {RATING["range"]}, including {RATING["last12"]} in the last 12 months.") + "".join(secs) + cta_band("Want results like these?", "Find out what your home could sell for in today's market.")
     page("properties.html", "Lehigh Valley Homes for Sale & Recently Sold | Shahla Davies, eXp Realty",
          "See Shahla Davies' active listings, homes under contract and recent sales across the Lehigh Valley, PA.", body, active="/properties.html")
 

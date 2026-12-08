@@ -22,7 +22,7 @@ AGENT = {
 }
 
 # From Shahla's Zillow profile (Dec 2026)
-RATING = {"score": "5.0", "count": 4, "sales": 80, "last12": 9, "range": "$225K to $1.2M", "avg": 494}
+RATING = {"score": "5.0", "count": 4, "sales": 81, "last12": 10, "range": "$225K to $1.2M", "avg": 487, "years_re": 12}
 
 # Google Analytics 4 measurement ID, e.g. "G-ABC123XYZ". Leave "" until you have one.
 GA4_ID = ""
@@ -31,17 +31,20 @@ SEARCH_CONSOLE = ""
 
 # Results bar. Set a number to show it; leave None to hide that stat until you have it.
 STATS = [
-    {"label": "Homes Sold", "value": 80, "prefix": "", "suffix": ""},
-    {"label": "Average Sale Price", "value": 494, "prefix": "$", "suffix": "K"},
+    {"label": "Homes Sold", "value": 81, "prefix": "", "suffix": ""},
+    {"label": "Average Sale Price", "value": 487, "prefix": "$", "suffix": "K"},
     {"label": "Star Rating on Zillow", "value": 5.0, "prefix": "", "suffix": "★", "decimals": 1},
+    {"label": "Years in Real Estate", "value": 12, "prefix": "", "suffix": ""},
     {"label": "Years in Finance & Tech", "value": 22, "prefix": "", "suffix": ""},
 ]
 
 # Featured Google reviews. Copy real reviews from Google only.
 # Example: {"text": "...", "name": "Jane D.", "where": "Sold in Nazareth"}
 REVIEWS = [
-    {"text": "Shahla is knowledgeable, friendly and easy to work with.", "name": "Cynthia M.", "where": "Bought a townhouse in Allentown", "source": "Zillow review, Nov 2026"},
-    {"text": "…very easy to work with and would certainly call upon her services in the future.", "name": "Dean A.", "where": "Rental", "source": "Zillow review, Aug 2026"},
+    {"text": "Shahla is knowledgeable, friendly and easy to work with.", "name": "Cynthia M.", "where": "Bought a townhome in the West Park Historic District, Allentown", "date": "Nov 2026"},
+    {"text": "", "name": "Patrick J.", "where": "Bought a condo in Bethlehem", "date": "Aug 2026"},
+    {"text": "…very easy to work with and would certainly call upon her services in the future.", "name": "Dean A.", "where": "Rented a home", "date": "Aug 2026"},
+    {"text": "", "name": "Ratna R.", "where": "Bought a single-family home in Nazareth", "date": "Jul 2026"},
 ]
 
 # YouTube video IDs (the part after v= in the link). Empty id shows a "coming soon" card.
@@ -64,15 +67,15 @@ MARKET = {
 
 # Properties. status: "active", "under-contract" or "sold".
 LISTINGS = [
-    {"status": "sold", "price": "Sold · $471,000", "street": "2623 Willow Street", "city": "Coplay, PA 18037", "side": "Represented the seller",
+    {"status": "sold", "price": "Sold · $471,000", "street": "2623 Willow Street", "details": "3 bd · 2 ba · 3,276 sq ft", "city": "Coplay, PA 18037", "side": "Represented the seller",
      "img": "sold-willow-street-coplay-pa.webp", "alt": "Brick ranch home with two-car garage at 2623 Willow Street in Coplay, PA"},
-    {"status": "sold", "price": "Sold · $465,000", "street": "5728 Pheasant Road", "city": "Bethlehem, PA 18017", "side": "Represented the buyer",
+    {"status": "sold", "price": "Sold · $465,000", "street": "5728 Pheasant Road", "details": "3 bd · 2 ba · 1,898 sq ft", "city": "Bethlehem, PA 18017", "side": "Represented the buyer",
      "img": "sold-5728-pheasant-road.webp", "pos": "50% 92%", "alt": "Ranch home on Pheasant Road in Bethlehem, PA"},
-    {"status": "sold", "price": "Sold · $300,000", "street": "1806 West Chew Street", "city": "Allentown, PA 18104", "side": "Represented the buyer",
+    {"status": "sold", "price": "Sold · $300,000", "street": "1806 West Chew Street", "details": "4 bd · 3 ba · 2,850 sq ft", "city": "Allentown, PA 18104", "side": "Represented the buyer",
      "img": "sold-1806-west-chew-street.webp", "alt": "Brick twin home with front porch on West Chew Street in Allentown, PA"},
-    {"status": "sold", "price": "Sold · $374,900", "street": "5229 Garden View Lane", "city": "Macungie, PA 18062", "side": "Represented the buyer",
+    {"status": "sold", "price": "Sold · $374,900", "street": "5229 Garden View Lane", "details": "2 bd · 2 ba · 1,655 sq ft", "city": "Macungie, PA 18062", "side": "Represented the buyer",
      "img": "sold-5229-garden-view-lane-macungie-pa.webp", "alt": "Twin home with two-car garage on Garden View Lane in Macungie, PA"},
-    {"status": "sold", "price": "Sold · $339,900", "street": "435 Levee Run", "city": "Northampton, PA 18067", "side": "Represented the buyer",
+    {"status": "sold", "price": "Sold · $339,900", "street": "435 Levee Run", "details": "3 bd · 3 ba · 1,330 sq ft", "city": "Northampton, PA 18067", "side": "Represented the buyer",
      "img": "sold-435-levee-run-northampton-pa.webp", "alt": "Townhome on Levee Run in Northampton, PA"},
 ]
 

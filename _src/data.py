@@ -120,6 +120,14 @@ SPECIALTIES = [
      ],
      "points": ["Zoning, sewer/septic and utility questions", "Township and subdivision considerations",
                 "Pricing land with the right comparables", "Builder and surveyor referrals"]},
+    {"slug": "luxury", "title": "Luxury Homes", "icon": "gem",
+     "short": "Discreet, polished marketing and negotiation for distinctive Lehigh Valley properties.",
+     "body": [
+        "Higher-end homes call for a different approach: careful pricing with few true comparables, standout photography and video, and showings that respect your privacy. With sales up to $1.2 million, I bring the same data-driven strategy to every price point.",
+        "For buyers, I help you look past the finishes to what matters for long-term value: land, location, condition, and the cost of ownership.",
+     ],
+     "points": ["Pricing when there are few true comparables", "Professional photography, video and targeted marketing",
+                "Private, pre-qualified showings", "Skilled negotiation on price, terms and timing"]},
     {"slug": "first-time-buyers", "title": "First-Time Buyers", "icon": "door",
      "short": "Step-by-step help from pre-approval to keys in hand.",
      "body": [

@@ -21,3 +21,6 @@ define('FUB_API_KEY', 'paste-your-follow-up-boss-api-key');
 See "Still needed from Shahla" in `SITE-SPEC.md`. IDX widgets go where the `IDX SEARCH` and
 `IDX FEATURED LISTINGS` comments are (`buy.html` / `properties.html`, via `build.py`).
 Community photos: add `assets/img/communities/<nazareth|easton|allentown|bethlehem>.webp` and rebuild.
+
+## Sales history
+Add one row per closed sale to `_src/sold.csv` (address, city, price, details, side) and rebuild. The Properties page lists them in a table.

@@ -361,3 +361,10 @@ figure.review{margin:0}
 .review .src{display:block;font-size:.85rem;color:var(--muted);line-height:1.5}
 .review .src a{color:var(--gold-dk)}
 .review .rv-head{font-family:var(--serif);font-weight:300;font-size:1.2rem;color:var(--navy);margin:0 0 1.2rem}
+.g4 .card{padding:32px 26px}
+.table-wrap{overflow-x:auto;background:#fff;border:1px solid var(--line)}
+.sold-table{width:100%;border-collapse:collapse;font-size:.95rem}
+.sold-table th{text-align:left;font-family:var(--serif);font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);padding:16px 20px;border-bottom:1px solid var(--line);white-space:nowrap}
+.sold-table td{padding:14px 20px;border-bottom:1px solid var(--line);white-space:nowrap}
+.sold-table tr:last-child td{border-bottom:0}
+.sold-table td:nth-child(3){font-weight:600;color:var(--navy)}

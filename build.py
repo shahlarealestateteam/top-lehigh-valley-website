@@ -28,6 +28,7 @@ ICONS = {
  "map": '<path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/>',
  "door": '<path d="M6 21V4h12v17"/><path d="M3 21h18"/><circle cx="14.5" cy="12.5" r=".8"/>',
  "compass": '<circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/>',
+ "gem": '<path d="M6 3h12l4 6-10 12L2 9z"/><path d="M2 9h20M9 3l3 18M15 3l-3 18"/>',
  "phone": '<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/>',
 }
 def icon(name, cls="icon"):
@@ -328,7 +329,7 @@ def build_home():
 <section><div class="wrap">
   <div class="sec-head reveal"><p class="eyebrow">How can I help?</p><h2>Real estate for every chapter of life.</h2>
   <p class="lead">Some moves are simple. Many aren't. These are the situations where my experience makes the biggest difference.</p></div>
-  <div class="grid g3">{spec_cards(SPECIALTIES[:6])}</div>
+  <div class="grid g4">{spec_cards(SPECIALTIES[:8])}</div>
 </div></section>
 
 <section class="sec-cream"><div class="wrap">
@@ -493,7 +494,7 @@ def build_sell():
 
 <section><div class="wrap">
 <div class="sec-head reveal"><p class="eyebrow">Seller specialties</p><h2>Experience with complex sales.</h2></div>
-<div class="grid g4">{spec_cards([s for s in SPECIALTIES if s["slug"] in ("probate-estate","downsizing","divorce","land-lots")])}</div></div></section>
+<div class="grid g4">{spec_cards([s for s in SPECIALTIES if s["slug"] in ("probate-estate","downsizing","divorce","luxury")])}</div></div></section>
 {cta_band("Curious what your home would sell for?", "Get a free, no-obligation home value from a local expert.", ("Get My Home Value", "#valuation"), ("Contact Shahla", "/contact.html"))}'''
     page("sell.html", "Sell Your Home in the Lehigh Valley | Free Home Value | Shahla Davies",
          "Find out what your Lehigh Valley home is worth. Free home valuation and expert selling help in Nazareth, Easton, Bethlehem and Allentown from Shahla Davies, eXp Realty.", body, active="/sell.html")
@@ -513,6 +514,21 @@ def build_specialties():
     page("specialties.html", "Probate, Downsizing, Divorce & VA Real Estate | Lehigh Valley | Shahla Davies",
          "Lehigh Valley REALTOR® for probate and estate sales, downsizing and 55+ moves, divorce real estate, VA buyers, land and building lots, first-time buyers and relocation.", body, active="/specialties.html")
 
+def sold_history():
+    import csv
+    path = os.path.join(ROOT, "_src", "sold.csv")
+    if not os.path.isfile(path):
+        return ""
+    with open(path, newline="", encoding="utf-8") as f:
+        rows = list(csv.DictReader(f))
+    if not rows:
+        return ""
+    trs = "".join(f"<tr><td>{e(r['address'])}</td><td>{e(r['city'])}</td><td>{e(r['price'])}</td><td>{e(r['details'])}</td><td>{e(r['side'])}</td></tr>" for r in rows)
+    return f'''<section class="sec-cream" id="sales-history"><div class="wrap"><div class="sec-head reveal"><p class="eyebrow">Sales history</p>
+<h2>{RATING["sales"]} homes sold.</h2><p class="lead">A record of homes I've helped buyers and sellers close across the Lehigh Valley.</p></div>
+<div class="table-wrap reveal"><table class="sold-table"><thead><tr><th>Address</th><th>City</th><th>Price</th><th>Home</th><th>Represented</th></tr></thead><tbody>{trs}</tbody></table></div>
+<p class="photo-credit">Showing {len(rows)} of {RATING["sales"]} sales. Source: Zillow and the Greater Lehigh Valley REALTORS® MLS. Information deemed reliable but not guaranteed.</p></div></section>'''
+
 def build_properties():
     groups = [("active", "For sale"), ("under-contract", "Under contract"), ("sold", "Recently sold")]
     secs = []
@@ -528,7 +544,7 @@ def build_properties():
             continue
         cls = "sec-cream" if key == "under-contract" else ""
         secs.append(f'<section class="{cls}" id="{key}"><div class="wrap"><div class="sec-head reveal"><p class="eyebrow">{title}</p><h2>{title}</h2></div><div class="grid g3">{"".join(listing_card(l) for l in items)}</div></div></section>')
-    body = page_hero("Properties", "Properties", f"Recent sales and homes I'm marketing. {RATING['sales']} homes sold to date, from {RATING["range"]}, including {RATING["last12"]} in the last 12 months.") + "".join(secs) + cta_band("Want results like these?", "Find out what your home could sell for in today's market.")
+    body = page_hero("Properties", "Properties", f"Recent sales and homes I'm marketing. {RATING['sales']} homes sold to date, from {RATING["range"]}, including {RATING["last12"]} in the last 12 months.") + "".join(secs) + sold_history() + cta_band("Want results like these?", "Find out what your home could sell for in today's market.")
     page("properties.html", "Lehigh Valley Homes for Sale & Recently Sold | Shahla Davies, eXp Realty",
          "See Shahla Davies' active listings, homes under contract and recent sales across the Lehigh Valley, PA.", body, active="/properties.html")
 

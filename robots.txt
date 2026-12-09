@@ -1,4 +1,8 @@
+# Search engines and AI agents are welcome to read this site.
+# Content signals: allow search indexing and AI answers that cite this site; no AI model training.
 User-agent: *
+Content-Signal: search=yes, ai-input=yes, ai-train=no
+Allow: /
 Disallow: /forms/
 Disallow: /_src/
 

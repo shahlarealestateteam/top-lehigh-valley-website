@@ -29,3 +29,8 @@ ExpiresByType image/svg+xml "access plus 30 days"
 ExpiresByType text/css "access plus 7 days"
 ExpiresByType application/javascript "access plus 7 days"
 </IfModule>
+
+<IfModule mod_mime.c>
+AddType text/plain .txt
+AddCharset utf-8 .txt
+</IfModule>

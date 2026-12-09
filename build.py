@@ -621,12 +621,52 @@ def build_misc():
 <section><div class="wrap narrow center"><div class="btns" style="justify-content:center"><a class="btn btn-dark" href="/">Go to home page</a><a class="btn btn-outline" href="/buy.html#search">Search homes</a></div></div></section>'''
     page("404.html", "Page Not Found | Shahla Davies, REALTOR®", "Page not found.", body, noindex=True)
 
+def build_llms():
+    lines = [
+        f"# {A['name']}, {A['title']} | {SITE_NAME}",
+        "",
+        f"> {A['name']} is a REALTOR® with {A['brokerage']} and {A['team']}, helping buyers and sellers in Nazareth, Easton, "
+        f"Allentown, Bethlehem and the wider Lehigh Valley, Pennsylvania, plus {ALSO_SERVE}. Lehigh Valley native, MBA from "
+        f"The College of William & Mary, 22 years in finance and tech. {RATING['sales']} homes sold, {RATING['score']}-star rating on Zillow.",
+        "",
+        f"Contact: cell {A['cell']}, office {A['office']}, {A['email']}. Office: {A['street']}, {A['city']}, {A['state']} {A['zip']}.",
+        "",
+        "## Main pages",
+        f"- [Home]({SITE_URL}/): overview, recent sales, reviews, market snapshot, FAQ",
+        f"- [About Shahla]({SITE_URL}/about.html): background, credentials, team, joining eXp",
+        f"- [Buy a home]({SITE_URL}/buy.html): buyer process and home search",
+        f"- [Sell a home]({SITE_URL}/sell.html): seller process and free home value request",
+        f"- [Specialties]({SITE_URL}/specialties.html): " + ", ".join(sp["title"] for sp in SPECIALTIES),
+        f"- [Properties]({SITE_URL}/properties.html): recently sold homes and sales history",
+        f"- [Resources]({SITE_URL}/resources.html): Lehigh Valley market updates and guides",
+        f"- [Contact]({SITE_URL}/contact.html): phone, email and message form",
+        "",
+        "## Communities",
+    ] + [f"- [{c['name']}, PA]({SITE_URL}/communities/{c['slug']}.html): {c['intro']}" for c in COMMUNITIES] + [
+        "",
+        "## Optional",
+        f"- [Lehigh Valley market snapshot]({SITE_URL}/resources.html): {MARKET['month']} figures from Greater Lehigh Valley REALTORS®",
+        f"- [Zillow profile and reviews]({A['zillow']})",
+        f"- [Sitemap]({SITE_URL}/sitemap.xml)",
+        "",
+    ]
+    with open(os.path.join(ROOT, "llms.txt"), "w", encoding="utf-8") as f:
+        f.write("\n".join(lines))
+
 def build_seo():
     urls = "".join(f"<url><loc>{u}</loc><lastmod>{TODAY}</lastmod></url>\n" for u in PAGES)
     with open(os.path.join(ROOT, "sitemap.xml"), "w") as f:
         f.write(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{urls}</urlset>\n')
     with open(os.path.join(ROOT, "robots.txt"), "w") as f:
-        f.write(f"User-agent: *\nDisallow: /forms/\nDisallow: /_src/\n\nSitemap: {SITE_URL}/sitemap.xml\n")
+        f.write("# Search engines and AI agents are welcome to read this site.\n"
+                "# Content signals: allow search indexing and AI answers that cite this site; no AI model training.\n"
+                "User-agent: *\n"
+                "Content-Signal: search=yes, ai-input=yes, ai-train=no\n"
+                "Allow: /\n"
+                "Disallow: /forms/\n"
+                "Disallow: /_src/\n\n"
+                f"Sitemap: {SITE_URL}/sitemap.xml\n")
+    build_llms()
 
 if __name__ == "__main__":
     build_home(); build_about(); build_buy(); build_sell(); build_specialties(); build_properties()

@@ -55,8 +55,9 @@ Building lots & land · First-time buyers · Relocation to the Lehigh Valley
 - Sell: seller process, home valuation form
 - Specialties: one section per specialty
 - Properties: under contract and sold portfolio
-- Communities: Nazareth, Easton, Allentown, Bethlehem (+ Poconos/Berks/Bucks note)
-- Resources: market updates, blog, video tours
+- Communities (each with schools + map): Nazareth, Easton, Allentown, Bethlehem, Upper Nazareth Twp, Lower Nazareth Twp, Bath, Palmer Twp, Forks Twp, Bethlehem Twp, the Poconos
+- Blog (/blog/): posts are Markdown files in `_src/posts/` (front matter: title, description, date, category, specialty, image). Starter posts: inherited homes, downsizing/55+, divorce, VA loans
+- Resource library: articles, printable checklists (executor home sale, downsizing planner), mortgage calculator, market update, YouTube, newsletter sign-up
 - Contact, Thank-you, Privacy, 404
 
 ## Brand (follows eXp Realty Brand Guidelines, Jan 2026)
@@ -79,6 +80,9 @@ Building lots & land · First-time buyers · Relocation to the Lehigh Valley
 - SEO: unique titles and descriptions, RealEstateAgent local-business schema, FAQ schema, sitemap.xml, robots.txt,
   Google Analytics (GA4 ID in `_src/data.py`), Search Console, Google Business Profile link.
 - Fully responsive, fast, accessible (alt text, contrast, keyboard focus, reduced-motion support).
+
+## Social
+Facebook, Instagram, LinkedIn and YouTube links in footer, contact section, blog author box and schema (`SOCIAL` in `_src/data.py`).
 
 ## Still needed from Shahla
 - Full text of Zillow/Google reviews (only short excerpts are on the site)

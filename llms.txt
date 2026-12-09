@@ -1,6 +1,6 @@
 # Shahla Davies, MBA, REALTOR® | Top Lehigh Valley Homes
 
-> Shahla Davies is a REALTOR® with eXp Realty, LLC and The Eric T. Neith Team, helping buyers and sellers in Nazareth, Easton, Allentown, Bethlehem and the wider Lehigh Valley, Pennsylvania, plus the Poconos, Berks County and Bucks County. Lehigh Valley native, MBA from The College of William & Mary, 22 years in finance and tech. 81 homes sold, 5.0-star rating on Zillow.
+> Shahla Davies is a REALTOR® with eXp Realty, LLC and The Eric T. Neith Team, helping buyers and sellers in Nazareth, Easton, Allentown, Bethlehem and the wider Lehigh Valley, Pennsylvania, plus Berks County and Bucks County. Lehigh Valley native, MBA from The College of William & Mary, 22 years in finance and tech. 81 homes sold, 5.0-star rating on Zillow.
 
 Contact: cell 484-547-8259, office 888-397-7352, sdavies.realestate@gmail.com. Office: 1306 Hamilton St, 2nd Floor, Allentown, PA 18102.
 
@@ -11,7 +11,7 @@ Contact: cell 484-547-8259, office 888-397-7352, sdavies.realestate@gmail.com. O
 - [Sell a home](https://toplehighvalleyhomes.com/sell.html): seller process and free home value request
 - [Specialties](https://toplehighvalleyhomes.com/specialties.html): Probate & Estate Sales, Downsizing & 55+ Moves, Divorce Real Estate, VA & Military Buyers, Building Lots & Land, Luxury Homes, First-Time Buyers, Relocation to the Lehigh Valley
 - [Properties](https://toplehighvalleyhomes.com/properties.html): recently sold homes and sales history
-- [Resources](https://toplehighvalleyhomes.com/resources.html): Lehigh Valley market updates and guides
+- [Blog](https://toplehighvalleyhomes.com/blog/): guides on inherited homes, downsizing, divorce and VA loans
 - [Contact](https://toplehighvalleyhomes.com/contact.html): phone, email and message form
 
 ## Communities
@@ -19,8 +19,30 @@ Contact: cell 484-547-8259, office 888-397-7352, sdavies.realestate@gmail.com. O
 - [Easton, PA](https://toplehighvalleyhomes.com/communities/easton.html): Easton sits at the Forks of the Delaware, right across the river from New Jersey, with a walkable downtown and a strong arts and food scene.
 - [Allentown, PA](https://toplehighvalleyhomes.com/communities/allentown.html): Allentown is the Lehigh Valley's largest city and one of Pennsylvania's biggest, with a revitalized downtown, parks and a wide range of home prices.
 - [Bethlehem, PA](https://toplehighvalleyhomes.com/communities/bethlehem.html): Bethlehem blends deep history with an active arts and music scene, from its Moravian historic district to the former Bethlehem Steel site.
+- [Upper Nazareth Township, PA](https://toplehighvalleyhomes.com/communities/upper-nazareth-township.html): Upper Nazareth Township sits just north of the Borough of Nazareth, pairing newer neighborhoods and open farmland with a quick drive to town.
+- [Lower Nazareth Township, PA](https://toplehighvalleyhomes.com/communities/lower-nazareth-township.html): Lower Nazareth Township sits south of the Borough of Nazareth along Route 33, mixing residential neighborhoods with one of the area's busiest shopping corridors.
+- [Bath, PA](https://toplehighvalleyhomes.com/communities/bath.html): Bath is a small, walkable borough northwest of Nazareth with a historic downtown and the Monocacy Creek running through it.
+- [Palmer Township, PA](https://toplehighvalleyhomes.com/communities/palmer-township.html): Palmer Township borders Easton to the west and is one of the most convenient places in the area, right where Route 22 meets Route 33.
+- [Forks Township, PA](https://toplehighvalleyhomes.com/communities/forks-township.html): Forks Township stretches north of Easton along the Delaware River, known for its suburban neighborhoods, parks and riverside setting.
+- [Bethlehem Township, PA](https://toplehighvalleyhomes.com/communities/bethlehem-township.html): Bethlehem Township sits between the City of Bethlehem and Easton, offering suburban neighborhoods with fast access to Route 22 and Route 33.
+- [The Poconos, PA](https://toplehighvalleyhomes.com/communities/poconos.html): The Poconos offer mountain and lake living about an hour north of the Lehigh Valley, from full-time homes to vacation and second homes.
+
+## Blog articles
+- [Selling an Inherited Home in Pennsylvania: A Step-by-Step Guide for Executors](https://toplehighvalleyhomes.com/blog/selling-an-inherited-home-in-pennsylvania.html): How executors sell an inherited house in Pennsylvania, from Letters Testamentary to closing, with tips for Lehigh Valley estates.
+- [Downsizing in the Lehigh Valley: A Practical Guide to 55+ Communities and Right-Sizing](https://toplehighvalleyhomes.com/blog/downsizing-55-plus-communities-lehigh-valley.html): Thinking about downsizing in the Lehigh Valley? Compare 55+ communities, plan the timing of your sale and purchase, and make the move easier.
+- [Divorce and the Family Home in Pennsylvania: Your Options and Next Steps](https://toplehighvalleyhomes.com/blog/divorce-and-the-family-home-in-pennsylvania.html): Keep it, buy out a spouse, or sell? A plain-English look at what happens to the house in a Pennsylvania divorce and how to sell with less stress.
+- [Buying a Home with a VA Loan in the Lehigh Valley: What Veterans Should Know](https://toplehighvalleyhomes.com/blog/buying-a-home-with-a-va-loan-lehigh-valley.html): How VA home loans work for veterans and service members buying in the Lehigh Valley, from eligibility and the funding fee to appraisals and offers.
+
+## Resource library
+- [Resource library](https://toplehighvalleyhomes.com/resources.html): articles, printable checklists, mortgage calculator, market update, newsletter
+- [Executor's Home-Sale Checklist](https://toplehighvalleyhomes.com/resources/executor-home-sale-checklist.html): Every step to sell an inherited home in Pennsylvania, from Letters Testamentary to closing.
+- [Downsizing Planner](https://toplehighvalleyhomes.com/resources/downsizing-planner.html): A step-by-step plan for right-sizing, from choosing your next home to moving day.
 
 ## Optional
 - [Lehigh Valley market snapshot](https://toplehighvalleyhomes.com/resources.html): July 2026 figures from Greater Lehigh Valley REALTORS®
 - [Zillow profile and reviews](https://www.zillow.com/profile/ShahlaDavies)
+- [Facebook](https://www.facebook.com/ShahlaDaviesRealtor)
+- [Instagram](https://www.instagram.com/saeber112312/)
+- [LinkedIn](https://www.linkedin.com/in/shahla-davies)
+- [YouTube](https://www.youtube.com/channel/UCHm4-syXFeJXH2vw5xFlhwA)
 - [Sitemap](https://toplehighvalleyhomes.com/sitemap.xml)

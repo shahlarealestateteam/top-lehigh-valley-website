@@ -21,6 +21,13 @@ AGENT = {
     "zillow": "https://www.zillow.com/profile/ShahlaDavies",
 }
 
+SOCIAL = [
+    {"name": "Facebook", "url": "https://www.facebook.com/ShahlaDaviesRealtor", "icon": "facebook"},
+    {"name": "Instagram", "url": "https://www.instagram.com/saeber112312/", "icon": "instagram"},
+    {"name": "LinkedIn", "url": "https://www.linkedin.com/in/shahla-davies", "icon": "linkedin"},
+    {"name": "YouTube", "url": "https://www.youtube.com/channel/UCHm4-syXFeJXH2vw5xFlhwA", "icon": "youtube"},
+]
+
 # From Shahla's Zillow profile (Dec 2026)
 RATING = {"score": "5.0", "count": 4, "sales": 81, "last12": 10, "range": "$225K to $1.2M", "avg": 487, "years_re": 12}
 
@@ -147,7 +154,7 @@ SPECIALTIES = [
 ]
 
 COMMUNITIES = [
-    {"slug": "nazareth", "photo": {"url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/be/Gray_Cottage%2C_Nazareth_PA_01.JPG/1280px-Gray_Cottage%2C_Nazareth_PA_01.JPG", "alt": "The 1740 Gray Cottage in Nazareth, PA", "author": "Shuvaev", "license": "CC BY-SA 3.0", "link": "https://commons.wikimedia.org/wiki/File:Gray_Cottage,_Nazareth_PA_01.JPG"}, "name": "Nazareth", "county": "Northampton County",
+    {"slug": "nazareth", "schools": "Nazareth Area School District", "schools_text": "The borough and its surrounding townships, including Upper Nazareth, Lower Nazareth and Bushkill, are served by the Nazareth Area School District.", "map": "Nazareth, PA", "photo": {"url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/be/Gray_Cottage%2C_Nazareth_PA_01.JPG/1280px-Gray_Cottage%2C_Nazareth_PA_01.JPG", "alt": "The 1740 Gray Cottage in Nazareth, PA", "author": "Shuvaev", "license": "CC BY-SA 3.0", "link": "https://commons.wikimedia.org/wiki/File:Gray_Cottage,_Nazareth_PA_01.JPG"}, "name": "Nazareth", "county": "Northampton County",
      "tag": "Home base · Upper Nazareth Township",
      "intro": "Nazareth is where I live and work. It pairs a classic small-town center with easy access to Route 33 and the rest of the Lehigh Valley.",
      "sections": [
@@ -157,7 +164,7 @@ COMMUNITIES = [
         ("Outdoors", "Nearby Jacobsburg Environmental Education Center offers trails, fishing and nature programs, and the surrounding farmland gives the area an open, green feel."),
      ],
      "facts": [("Northampton County", "County"), ("Route 33", "Main corridor"), ("Nazareth Area SD", "School district")]},
-    {"slug": "easton", "name": "Easton", "county": "Northampton County",
+    {"slug": "easton", "schools": "Easton Area School District", "schools_text": "The city of Easton, along with Forks Township, Palmer Township and is served largely by the Easton Area School District. Wilson Area and Phillipsburg (NJ) districts sit next door, so check the district for any specific address.", "map": "Easton, PA", "name": "Easton", "county": "Northampton County",
      "tag": "Where the Lehigh meets the Delaware",
      "intro": "Easton sits at the Forks of the Delaware, right across the river from New Jersey, with a walkable downtown and a strong arts and food scene.",
      "sections": [
@@ -167,7 +174,7 @@ COMMUNITIES = [
         ("Education and culture", "Lafayette College on College Hill adds lectures, sports and arts events to the city's calendar."),
      ],
      "facts": [("Northampton County", "County"), ("Route 22 & I-78", "Commuter access"), ("Lafayette College", "Campus")]},
-    {"slug": "allentown", "photo": {"url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c2/Allentown.jpg/1280px-Allentown.jpg", "alt": "The city of Allentown, PA seen from the east side", "author": "Paul Leiby", "license": "see license on Wikimedia Commons", "link": "https://commons.wikimedia.org/wiki/File:Allentown.jpg"}, "name": "Allentown", "county": "Lehigh County",
+    {"slug": "allentown", "schools": "Allentown School District and suburban districts", "schools_text": "The city itself is served by the Allentown School District. Nearby suburbs are served by districts such as Parkland, Salisbury Township, Whitehall-Coplay and East Penn, so the district depends on the exact address.", "map": "Allentown, PA", "photo": {"url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c2/Allentown.jpg/1280px-Allentown.jpg", "alt": "The city of Allentown, PA seen from the east side", "author": "Paul Leiby", "license": "see license on Wikimedia Commons", "link": "https://commons.wikimedia.org/wiki/File:Allentown.jpg"}, "name": "Allentown", "county": "Lehigh County",
      "tag": "The Lehigh Valley's largest city",
      "intro": "Allentown is the Lehigh Valley's largest city and one of Pennsylvania's biggest, with a revitalized downtown, parks and a wide range of home prices.",
      "sections": [
@@ -177,7 +184,7 @@ COMMUNITIES = [
         ("Parks", "The city's park system, including Trexler Park and Cedar Creek Parkway, gives Allentown a surprising amount of green space."),
      ],
      "facts": [("Lehigh County", "County"), ("I-78 & Route 22", "Highway access"), ("LVIA nearby", "Airport")]},
-    {"slug": "bethlehem", "photo": {"url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/91/Bethlehem_Pennsylvania_Main_Street.jpg/1280px-Bethlehem_Pennsylvania_Main_Street.jpg", "alt": "Main Street in downtown Bethlehem, PA", "author": "Tim Kiser", "license": "CC BY-SA 2.5", "link": "https://commons.wikimedia.org/wiki/File:Bethlehem_Pennsylvania_Main_Street.jpg"}, "name": "Bethlehem", "county": "Lehigh & Northampton Counties",
+    {"slug": "bethlehem", "schools": "Bethlehem Area School District", "schools_text": "Most of the city and Bethlehem Township are served by the Bethlehem Area School District. Parts of the surrounding area fall in Saucon Valley and Northampton Area districts.", "map": "Bethlehem, PA", "photo": {"url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/91/Bethlehem_Pennsylvania_Main_Street.jpg/1280px-Bethlehem_Pennsylvania_Main_Street.jpg", "alt": "Main Street in downtown Bethlehem, PA", "author": "Tim Kiser", "license": "CC BY-SA 2.5", "link": "https://commons.wikimedia.org/wiki/File:Bethlehem_Pennsylvania_Main_Street.jpg"}, "name": "Bethlehem", "county": "Lehigh & Northampton Counties",
      "tag": "Christmas City, USA",
      "intro": "Bethlehem blends deep history with an active arts and music scene, from its Moravian historic district to the former Bethlehem Steel site.",
      "sections": [
@@ -189,7 +196,82 @@ COMMUNITIES = [
      "facts": [("Two counties", "Lehigh & Northampton"), ("Route 22 & I-78", "Highway access"), ("Lehigh & Moravian", "Universities")]},
 ]
 
-ALSO_SERVE = "the Poconos, Berks County and Bucks County"
+# More communities (no hero photo yet; the card shows the town initial)
+COMMUNITIES += [
+    {"slug": "upper-nazareth-township", "name": "Upper Nazareth Township", "county": "Northampton County",
+     "tag": "Shahla's home township", "schools": "Nazareth Area School District", "map": "Upper Nazareth Township, PA",
+     "schools_text": "Upper Nazareth Township is served by the Nazareth Area School District.",
+     "intro": "Upper Nazareth Township sits just north of the Borough of Nazareth, pairing newer neighborhoods and open farmland with a quick drive to town.",
+     "sections": [
+        ("Homes and neighborhoods", "Much of the township's housing is single-family homes on generous lots, along with newer subdivisions and some townhome communities. Buyers often choose it for more space and a quieter setting close to Nazareth's town center."),
+        ("Getting around", "Route 191 and Route 248 run nearby, and Route 33 connects the area south to Route 22 and I-78 and north toward the Poconos."),
+        ("Why people move here", "It offers a rural-suburban feel, room to spread out and the community of the Nazareth area. It's also where I live, so I know these streets well."),
+     ],
+     "facts": [("Northampton County", "County"), ("Nazareth Area SD", "School district"), ("Route 33 nearby", "Main corridor")]},
+    {"slug": "lower-nazareth-township", "name": "Lower Nazareth Township", "county": "Northampton County",
+     "tag": "Shopping and convenience near Route 33", "schools": "Nazareth Area School District", "map": "Lower Nazareth Township, PA",
+     "schools_text": "Lower Nazareth Township is served by the Nazareth Area School District.",
+     "intro": "Lower Nazareth Township sits south of the Borough of Nazareth along Route 33, mixing residential neighborhoods with one of the area's busiest shopping corridors.",
+     "sections": [
+        ("Homes and neighborhoods", "Buyers find single-family subdivisions, townhomes and some larger properties, many built in recent decades."),
+        ("Everyday convenience", "The Route 248 and Route 191 area near Route 33 is home to large shopping centers, restaurants and services, so errands stay close to home."),
+        ("Getting around", "Route 33 gives quick access to Route 22, I-78, Bethlehem and Easton."),
+     ],
+     "facts": [("Northampton County", "County"), ("Nazareth Area SD", "School district"), ("Route 33 access", "Main corridor")]},
+    {"slug": "bath", "name": "Bath", "county": "Northampton County",
+     "tag": "A small borough with historic charm", "schools": "Northampton Area School District", "map": "Bath, PA",
+     "schools_text": "The Borough of Bath is served by the Northampton Area School District.",
+     "intro": "Bath is a small, walkable borough northwest of Nazareth with a historic downtown and the Monocacy Creek running through it.",
+     "sections": [
+        ("Small-town feel", "Bath's compact downtown, older homes and community events give it a close-knit, small-town character."),
+        ("Homes and neighborhoods", "Expect historic borough homes and twins in town, with single-family neighborhoods and more land in the surrounding townships of East Allen and Moore."),
+        ("Getting around", "Route 512 and Route 248 pass through the area, with Route 33 and Route 22 a short drive away."),
+     ],
+     "facts": [("Northampton County", "County"), ("Northampton Area SD", "School district"), ("Routes 512 & 248", "Main roads")]},
+    {"slug": "palmer-township", "name": "Palmer Township", "county": "Northampton County",
+     "tag": "Suburban living next to Easton", "schools": "Easton Area School District", "map": "Palmer Township, PA",
+     "schools_text": "Palmer Township is served by the Easton Area School District.",
+     "intro": "Palmer Township borders Easton to the west and is one of the most convenient places in the area, right where Route 22 meets Route 33.",
+     "sections": [
+        ("Homes and neighborhoods", "Palmer offers a wide range of single-family homes, townhomes and condominiums, from established neighborhoods to newer developments."),
+        ("Everyday convenience", "Shopping, dining and services line the Route 248 and 25th Street corridors, and Palmer Park Mall sits in the township."),
+        ("Getting around", "With Route 22 and Route 33 meeting here and I-78 nearby, Palmer works well for commuters heading to New Jersey."),
+     ],
+     "facts": [("Northampton County", "County"), ("Easton Area SD", "School district"), ("Routes 22 & 33", "Highway access")]},
+    {"slug": "forks-township", "name": "Forks Township", "county": "Northampton County",
+     "tag": "Along the Delaware River north of Easton", "schools": "Easton Area School District", "map": "Forks Township, PA",
+     "schools_text": "Forks Township is served by the Easton Area School District.",
+     "intro": "Forks Township stretches north of Easton along the Delaware River, known for its suburban neighborhoods, parks and riverside setting.",
+     "sections": [
+        ("Homes and neighborhoods", "Forks is mostly single-family neighborhoods, many built in recent decades, plus townhome communities and homes with river views."),
+        ("Outdoors", "Township parks and the Delaware River give residents plenty of room for recreation."),
+        ("Getting around", "Route 611 runs along the river, with Easton, Route 22 and the New Jersey bridges a short drive south."),
+     ],
+     "facts": [("Northampton County", "County"), ("Easton Area SD", "School district"), ("Route 611", "Main road")]},
+    {"slug": "bethlehem-township", "name": "Bethlehem Township", "county": "Northampton County",
+     "tag": "Between Bethlehem and Easton", "schools": "Bethlehem Area School District", "map": "Bethlehem Township, PA",
+     "schools_text": "Bethlehem Township is served by the Bethlehem Area School District.",
+     "intro": "Bethlehem Township sits between the City of Bethlehem and Easton, offering suburban neighborhoods with fast access to Route 22 and Route 33.",
+     "sections": [
+        ("Homes and neighborhoods", "Buyers find established single-family neighborhoods, newer developments, townhomes and 55+ options."),
+        ("Parks", "Township parks, including Housenick Park, add green space close to home."),
+        ("Getting around", "Route 22 and Route 33 meet nearby, so downtown Bethlehem, Easton and I-78 are all close."),
+     ],
+     "facts": [("Northampton County", "County"), ("Bethlehem Area SD", "School district"), ("Routes 22 & 33", "Highway access")]},
+    {"slug": "poconos", "name": "The Poconos", "county": "Monroe County and beyond",
+     "tag": "Mountain living north of the Lehigh Valley", "schools": "Several districts", "map": "Pocono Mountains, PA",
+     "schools_text": "The Poconos cover several counties and school districts, including Pocono Mountain, Stroudsburg and East Stroudsburg area districts in Monroe County. Check the district for any specific address.",
+     "intro": "The Poconos offer mountain and lake living about an hour north of the Lehigh Valley, from full-time homes to vacation and second homes.",
+     "sections": [
+        ("Homes and lifestyle", "Choose from homes in planned communities with lakes and amenities, cabins and chalets, and properties with acreage."),
+        ("Recreation", "Ski areas, lakes, state parks and the Delaware Water Gap make the region a year-round destination."),
+        ("Getting around", "Route 33 links the Poconos to the Lehigh Valley, and I-80 runs east to New Jersey and New York."),
+        ("Things to check", "Ask about HOA rules, short-term rental limits, well and septic, and road maintenance before you buy."),
+     ],
+     "facts": [("Monroe County", "Main county"), ("Route 33 & I-80", "Highway access"), ("About 1 hour", "From the Lehigh Valley")]},
+]
+
+ALSO_SERVE = "Berks County and Bucks County"
 
 FAQ = [
     ("Which areas do you serve?",

@@ -39,6 +39,19 @@ EHO = ('<svg class="eho" viewBox="0 0 64 64" role="img" aria-label="Equal Housin
        '<path d="M32 6 4 26h7v30h42V26h7z" fill="none" stroke="currentColor" stroke-width="3"/>'
        '<rect x="21" y="32" width="22" height="4" fill="currentColor"/><rect x="21" y="41" width="22" height="4" fill="currentColor"/></svg>')
 
+SOCIAL_ICONS = {
+ "facebook": '<path d="M14 8h3V4h-3c-2.8 0-4 1.8-4 4.2V10H7v4h3v7h4v-7h3l1-4h-4V8.6c0-.4.2-.6.6-.6z"/>',
+ "instagram": '<rect x="3.5" y="3.5" width="17" height="17" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.2" cy="6.8" r="1.2"/>',
+ "linkedin": '<rect x="4" y="9" width="3.4" height="11"/><circle cx="5.7" cy="5.6" r="2"/><path d="M10 9h3.3v1.6c.6-1 1.8-1.9 3.6-1.9 3 0 3.6 2 3.6 4.6V20h-3.4v-5.9c0-1.4-.1-2.9-1.9-2.9s-2.1 1.3-2.1 2.8v6H10z"/>',
+ "youtube": '<path d="M21.6 7.2a2.7 2.7 0 0 0-1.9-1.9C18 4.8 12 4.8 12 4.8s-6 0-7.7.5a2.7 2.7 0 0 0-1.9 1.9C2 8.9 2 12 2 12s0 3.1.4 4.8a2.7 2.7 0 0 0 1.9 1.9c1.7.5 7.7.5 7.7.5s6 0 7.7-.5a2.7 2.7 0 0 0 1.9-1.9c.4-1.7.4-4.8.4-4.8s0-3.1-.4-4.8zM10 15.1V8.9l5.2 3.1z"/>',
+}
+
+def social_links(cls="social"):
+    items = "".join(
+        f'<a href="{x["url"]}" target="_blank" rel="noopener" aria-label="{x["name"]}" title="{x["name"]}">'
+        f'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">{SOCIAL_ICONS[x["icon"]]}</svg></a>' for x in SOCIAL)
+    return f'<div class="{cls}">{items}</div>'
+
 def phones_inline(sep=" · "):
     return (f'<a href="tel:+1{A["cell"].replace("-","")}">Cell {A["cell"]}</a>{sep}'
             f'<a href="tel:+1{A["office"].replace("-","")}">Office {A["office"]}</a>')
@@ -46,7 +59,9 @@ def phones_inline(sep=" · "):
 # ---------------------------------------------------------------- layout
 NAV = [("About", "/about.html"), ("Buy", "/buy.html"), ("Sell", "/sell.html"),
        ("Specialties", "/specialties.html"), ("Properties", "/properties.html"),
-       ("Communities", "/communities.html"), ("Resources", "/resources.html")]
+       ("Communities", "/communities.html"), ("Blog", "/blog/"), ("Resources", "/resources.html")]
+
+YOUTUBE = [x["url"] for x in SOCIAL if x["icon"] == "youtube"][0]
 
 def lockup():
     return ('<a class="brand lockup" href="/" aria-label="Shahla Davies, eXp Realty, The Eric T. Neith Team, home">'
@@ -71,7 +86,7 @@ def header(active, transparent):
 </header>'''
 
 def footer():
-    comm = "".join(f'<li><a href="/communities/{c["slug"]}.html">{c["name"]}</a></li>' for c in COMMUNITIES)
+    comm = "".join(f'<li><a href="/communities/{c["slug"]}.html">{c["name"]}</a></li>' for c in COMMUNITIES[:5])
     spec = "".join(f'<li><a href="/specialties.html#{s["slug"]}">{s["title"]}</a></li>' for s in SPECIALTIES[:5])
     return f'''<footer class="site-footer">
   <div class="wrap">
@@ -79,6 +94,7 @@ def footer():
       <div class="foot-brand">
         <a class="brand" href="/"><span class="brand-name">Shahla Davies</span><span class="brand-sub">{A["title"]} · eXp Realty · {A["team"]}</span></a>
         <p>Lehigh Valley native, MBA, and REALTOR® helping buyers and sellers across Nazareth, Easton, Allentown, Bethlehem and beyond.</p>
+        {social_links()}
       </div>
       <div><h4>Communities</h4><ul>{comm}<li><a href="/communities.html">All areas</a></li></ul></div>
       <div><h4>Specialties</h4><ul>{spec}</ul></div>
@@ -114,12 +130,12 @@ def schema_agent():
         "areaServed": [{"@type": "City", "name": f"{c['name']}, PA"} for c in COMMUNITIES] +
                       [{"@type": "Place", "name": "Lehigh Valley, PA"}],
         "parentOrganization": {"@type": "RealEstateAgent", "name": A["brokerage"], "telephone": "+1-" + A["office"]},
-        "sameAs": [A["exp_site"], A["google_profile"], A["zillow"]],
+        "sameAs": [A["exp_site"], A["google_profile"], A["zillow"]] + [x["url"] for x in SOCIAL],
         "knowsAbout": [s["title"] for s in SPECIALTIES],
     }
 
 def page(path, title, desc, body, active="", transparent=False, schema=None, img="/assets/img/og-shahla-davies.jpg", noindex=False):
-    url = SITE_URL + ("/" if path == "index.html" else "/" + path)
+    url = SITE_URL + ("/" if path == "index.html" else "/" + (path[:-10] if path.endswith("/index.html") else path))
     depth_css = "/assets/css/site.css"
     ga = ""
     if GA4_ID:
@@ -206,7 +222,7 @@ def credits_block():
     return ('<p class="photo-credit">' + " · ".join(items) + '</p>') if items else ""
 
 def comm_card(c):
-    im = f'<span class="comm-mono" aria-hidden="true">{c["name"][0]}</span>'
+    im = f'<span class="comm-mono" aria-hidden="true">{c["name"].replace("The ","")[0]}</span>'
     src, alt = comm_photo(c)
     if src:
         im += f'<img src="{src}" alt="{e(alt)}" loading="lazy" onerror="this.remove()">'
@@ -300,6 +316,7 @@ def contact_section(dark=True):
 <li><span>Office</span><a href="tel:+1{A["office"].replace("-","")}">{A["office"]}</a></li>
 <li><span>Email</span><a href="mailto:{A["email"]}">{A["email"]}</a></li>
 <li><span>Office address</span>{A["street"]}, {A["city"]}, {A["state"]} {A["zip"]}</li>
+<li><span>Follow along</span>{social_links("social social-inline")}</li>
 </ul></div></div></div></section>'''
 
 def cta_band(title="Thinking about a move?", text="Get a clear plan for your next step, with no pressure and no obligation.", primary=("What's My Home Worth?", "/sell.html#valuation"), secondary=("Search Homes", "/buy.html#search")):
@@ -339,11 +356,19 @@ def build_home():
   <div class="grid g3">{sold}</div>
 </div></section>
 
-<section class="sec-navy"><div class="wrap">
-  <div class="sec-head reveal"><p class="eyebrow">Video spotlight</p><h2>Home tours &amp; market updates.</h2>
-  <p class="lead">Short videos to help you understand the Lehigh Valley market and the homes I represent.</p></div>
-  {video_block(True)}
-</div></section>
+<section class="sec-navy"><div class="wrap"><div class="split">
+  <div class="reveal"><p class="eyebrow">Video</p><h2>Home tours &amp; market updates on <strong>YouTube.</strong></h2>
+  <p class="lead">Short videos on Lehigh Valley homes, neighborhoods and the local market.</p>
+  <div class="btns"><a class="btn btn-gold" href="{YOUTUBE}" target="_blank" rel="noopener">Watch on YouTube</a><a class="btn btn-line" href="{YOUTUBE}?sub_confirmation=1" target="_blank" rel="noopener">Subscribe</a></div></div>
+  <div class="reveal">{social_links("social social-big")}</div>
+</div></div></section>
+
+<section class="sec-cream" id="home-value"><div class="wrap"><div class="split wide-left">
+  <div class="contact-box reveal">{contact_form("valuation", "What's my home worth?", "Get my home value")}</div>
+  <div class="reveal"><p class="eyebrow">Free home value</p><h2>Thinking of selling? Start with <strong>a real number.</strong></h2>
+  <p class="lead">I'll prepare a personal market analysis using recent sales near you, competing listings and your home's updates. No obligation.</p>
+  <ul class="checks"><li>Comparable sales on and around your street</li><li>A suggested list price and net proceeds estimate</li><li>Advice on which updates are worth doing</li></ul></div>
+</div></div></section>
 
 <div class="creds"><div class="wrap"><div class="creds-row reveal">
   <div class="cred"><strong>eXp Realty</strong><span>Brokerage</span></div>
@@ -375,8 +400,8 @@ def build_home():
   <div class="sec-head reveal" style="display:flex;justify-content:space-between;align-items:end;max-width:none;gap:2rem;flex-wrap:wrap">
     <div><p class="eyebrow">Communities</p><h2>Explore where you'll live.</h2></div>
     <a class="textlink" href="/communities.html">All communities</a></div>
-  <div class="grid g4">{"".join(comm_card(c) for c in COMMUNITIES)}</div>
-  <p class="reveal" style="margin-top:28px;color:var(--muted)">Also serving {ALSO_SERVE}.</p>
+  <div class="grid g4">{"".join(comm_card(c) for c in COMMUNITIES[:4])}</div>
+  <p class="reveal" style="margin-top:28px;color:var(--muted)">Plus {", ".join(c["name"] for c in COMMUNITIES[4:])}, and Berks and Bucks counties. <a class="textlink" href="/communities.html">See all communities</a></p>
   {credits_block()}
 </div></section>
 
@@ -499,6 +524,10 @@ def build_sell():
     page("sell.html", "Sell Your Home in the Lehigh Valley | Free Home Value | Shahla Davies",
          "Find out what your Lehigh Valley home is worth. Free home valuation and expert selling help in Nazareth, Easton, Bethlehem and Allentown from Shahla Davies, eXp Realty.", body, active="/sell.html")
 
+def guide_link(slug):
+    p = next((q for q in load_posts() if q.get("specialty") == slug), None)
+    return f'<a class="btn btn-outline" href="/blog/{p["slug"]}.html">Read the guide</a>' if p else ""
+
 def build_specialties():
     secs = []
     for i, s in enumerate(SPECIALTIES):
@@ -507,7 +536,7 @@ def build_specialties():
         pts = "".join(f"<li>{p}</li>" for p in s["points"])
         secs.append(f'''<section class="{cls}" id="{s["slug"]}"><div class="wrap"><div class="split" style="align-items:start">
 <div class="reveal">{icon(s["icon"], "icon")}<h2>{s["title"]}</h2>{body}</div>
-<div class="reveal"><h4>How I help</h4><ul class="checks">{pts}</ul><a class="btn btn-dark" href="/contact.html">Talk with Shahla</a></div>
+<div class="reveal"><h4>How I help</h4><ul class="checks">{pts}</ul><div class="btns"><a class="btn btn-dark" href="/contact.html">Talk with Shahla</a>{guide_link(s["slug"])}</div></div>
 </div></div></section>''')
     style = '<style>#main section .icon{width:44px;height:44px;color:var(--gold);margin-bottom:1rem}</style>'
     body = style + page_hero("Specialties", "Specialty real estate services", "Experience and a steady hand for the moves that need more than a sign in the yard.", "/assets/img/downsizing-estate-sales-realtor-lehigh-valley.webp") + "".join(secs) + cta_band()
@@ -551,8 +580,8 @@ def build_properties():
 def build_communities():
     body = page_hero("Communities", "Lehigh Valley communities", f"Get to know the towns I serve every day. Also serving {ALSO_SERVE}.") + f'''
 <section><div class="wrap"><div class="grid g4">{"".join(comm_card(c) for c in COMMUNITIES)}</div>{credits_block()}</div></section>
-<section class="sec-cream"><div class="wrap narrow center reveal"><p class="eyebrow">Beyond the Lehigh Valley</p><h2>Also serving the Poconos, Berks and Bucks.</h2>
-<p class="lead">Looking for a mountain getaway, more land, or a commute-friendly spot closer to Philadelphia? I help buyers and sellers in the Poconos and in Berks and Bucks counties too.</p>
+<section class="sec-cream"><div class="wrap narrow center reveal"><p class="eyebrow">Beyond the Lehigh Valley</p><h2>Also serving Berks and Bucks counties.</h2>
+<p class="lead">Looking for more land or a commute-friendly spot closer to Philadelphia? I help buyers and sellers in Berks and Bucks counties too. Don't see your town? Just ask.</p>
 <a class="btn btn-dark" href="/contact.html">Ask about an area</a></div></section>'''
     page("communities.html", "Lehigh Valley Communities | Nazareth, Easton, Allentown, Bethlehem | Shahla Davies",
          "Explore Nazareth, Easton, Allentown and Bethlehem, PA: neighborhoods, lifestyle and homes for sale with Lehigh Valley REALTOR® Shahla Davies.", body, active="/communities.html")
@@ -563,9 +592,11 @@ def build_communities():
         others = "".join(f'<li><a href="/communities/{o["slug"]}.html">{o["name"]}</a></li>' for o in COMMUNITIES if o is not c)
         faq = [(f"Do you help buyers and sellers in {c['name']}?", f"Yes. {c['name']} is one of the core communities I serve, and I can share recent sales and neighborhood insight for any street."),
                (f"How do I find out what my {c['name']} home is worth?", "Request a free home value on this site, or call or text " + A["cell"] + " (cell) or " + A["office"] + " (office).")]
-        body = page_hero(f'<a href="/communities.html">Communities</a> / {c["name"]}', f'Living in {c["name"]}, PA', c["intro"], bg) + f'''
+        body = page_hero(f'<a href="/communities.html">Communities</a> / {c["name"]}', f'Living in {c["name"]}{"" if c["slug"]=="poconos" else ", PA"}', c["intro"], bg) + f'''
 <section><div class="wrap"><div class="split wide-left" style="align-items:start">
 <div class="prose reveal"><p class="eyebrow">{c["tag"]}</p><div class="facts">{facts}</div>{secs}
+<h2>Schools</h2><p>{c.get("schools_text","")}</p>
+<h2>Map</h2><div class="map-wrap"><iframe title="Map of {e(c["name"])}" src="https://maps.google.com/maps?q={c.get("map", c["name"] + ", PA").replace(" ","+")}&z=12&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
 <h2>Buying or selling in {c["name"]}?</h2><p>I can send you recent sales, set up a search for new {c["name"]} listings, or prepare a free value for your home.</p>
 <div class="btns"><a class="btn btn-dark" href="/buy.html#search">Search {c["name"]} homes</a><a class="btn btn-outline" href="/sell.html#valuation">What's my home worth?</a></div>
 <h2>Common questions</h2>{faq_block(faq)}</div>
@@ -576,25 +607,105 @@ def build_communities():
              f"Thinking about {c['name']}, PA? Neighborhoods, lifestyle and homes for sale in {c['name']} with local REALTOR® Shahla Davies of eXp Realty.",
              body, active="/communities.html", schema=[faq_schema(faq)])
 
+CHECKLISTS = [
+    {"slug": "executor-home-sale-checklist", "title": "Executor's Home-Sale Checklist",
+     "desc": "Every step to sell an inherited home in Pennsylvania, from Letters Testamentary to closing.", "specialty": "probate-estate",
+     "groups": [
+        ("Before you list", ["Obtain Letters Testamentary or Letters of Administration from the county Register of Wills",
+                              "Notify the homeowner's insurance company that the home is vacant",
+                              "Keep heat, water and electricity on", "Change the locks and track who has keys",
+                              "Gather the deed, mortgage statements, tax bills and repair records",
+                              "Talk with the estate attorney about inheritance tax timing"]),
+        ("Prepare the house", ["Set aside family keepsakes and important papers", "Schedule an estate sale, donation pickups or a clean-out crew",
+                                "Decide with the heirs: sell as-is or make light updates", "Get a market analysis from a local REALTOR®"]),
+        ("List and sell", ["Agree on a list price with all decision-makers", "Ask your attorney which disclosure rules apply to the estate",
+                            "Share updates with every heir after showings and offers", "Coordinate the closing with the attorney and title company",
+                            "Make sure proceeds go to the estate account"]),
+     ]},
+    {"slug": "downsizing-planner", "title": "Downsizing Planner",
+     "desc": "A step-by-step plan for right-sizing, from choosing your next home to moving day.", "specialty": "downsizing",
+     "groups": [
+        ("Decide what you want", ["List must-haves: one-floor living, garage, yard size, location", "Decide how close you want to be to family and doctors",
+                                   "Compare 55+ communities, townhomes and ranch homes", "Ask about HOA fees, what they cover and the rules"]),
+        ("Plan the money and timing", ["Get a home value for your current house", "Talk with a lender about sell-first, buy-first or bridge options",
+                                        "Set a target move month", "Plan for moving, cleaning and any repairs before listing"]),
+        ("Sort and move", ["Measure your new rooms and choose the furniture that fits", "Offer keepsakes to family",
+                            "Book an estate sale, consignment or donation pickups", "Hire movers or a senior move manager",
+                            "Forward mail and update accounts"]),
+     ]},
+]
+
+def build_checklists():
+    for c in CHECKLISTS:
+        groups = "".join(f'<h2>{g}</h2><ul class="check-list">' + "".join(f'<li><label><input type="checkbox"> <span>{e(i)}</span></label></li>' for i in items) + "</ul>" for g, items in c["groups"])
+        body = page_hero(f'<a href="/resources.html">Resources</a> / Checklist', c["title"], c["desc"]) + f'''
+<section><div class="wrap narrow prose"><div class="btns no-print" style="margin-bottom:2rem"><button class="btn btn-dark" type="button" onclick="window.print()">Print this checklist</button><a class="btn btn-outline" href="/contact.html">Get help with your move</a></div>
+{groups}
+<p class="print-foot">{A["name"]}, {A["title"]} · {A["brokerage"]} · Cell {A["cell"]} · Office {A["office"]} · {A["email"]} · toplehighvalleyhomes.com</p>
+<p><em>General information, not legal or financial advice.</em></p></div></section>{cta_band()}'''
+        page(f"resources/{c['slug']}.html", f"{c['title']} | Shahla Davies, REALTOR®", c["desc"], body, active="/resources.html")
+
 def build_resources():
-    body = page_hero("Resources", "Market updates & resources", "Local market numbers, video tours and practical guides for buyers and sellers.") + f'''
-<section class="sec-navy"><div class="wrap"><div class="sec-head reveal"><p class="eyebrow">Market update · {MARKET["month"]}</p><h2>Lehigh Valley by the numbers.</h2></div>{market_block()}</div></section>
-<section><div class="wrap"><div class="split">
-<div class="reveal"><p class="eyebrow">Monthly market update</p><h2>Get the numbers every month.</h2>
-<p>Each month I share the latest Lehigh Valley figures from Greater Lehigh Valley REALTORS® along with what they mean for buyers and sellers. Ask to join my monthly email newsletter.</p>
-<a class="btn btn-dark" href="/contact.html">Subscribe to updates</a></div>
-<div class="reveal"><img src="/assets/img/lehigh-valley-market-update-2026.webp" alt="Lehigh Valley real estate market update graphic for May through July 2026" loading="lazy" width="900" height="1600" style="max-height:640px;width:auto;margin:0 auto"></div>
-</div></div></section>
-<section class="sec-cream"><div class="wrap"><div class="sec-head reveal"><p class="eyebrow">Video tours</p><h2>Watch &amp; learn.</h2></div>{video_block()}</div></section>
-<section><div class="wrap"><div class="sec-head reveal"><p class="eyebrow">Guides</p><h2>Helpful guides.</h2></div>
-<div class="grid g3">
+    build_checklists()
+    posts = load_posts()
+    articles = "".join(f'<a class="lib-item reveal" href="/blog/{p["slug"]}.html"><span class="post-cat">Article · {e(p["category"])}</span><h4>{e(p["title"])}</h4><span class="textlink">Read</span></a>' for p in posts)
+    lists = "".join(f'<a class="lib-item reveal" href="/resources/{c["slug"]}.html"><span class="post-cat">Printable checklist</span><h4>{c["title"]}</h4><p>{c["desc"]}</p><span class="textlink">Open</span></a>' for c in CHECKLISTS)
+    body = page_hero("Resources", "Resource library", "Articles, checklists, tools and market updates for Lehigh Valley buyers and sellers, all in one place.") + f'''
+<section><div class="wrap">
+<div class="lib-nav reveal"><a href="#articles">Articles</a><a href="#checklists">Checklists</a><a href="#calculator">Mortgage calculator</a><a href="#market">Market update</a><a href="#video">Video</a><a href="#newsletter">Newsletter</a></div>
+<div id="articles" class="lib-group"><div class="sec-head reveal"><p class="eyebrow">Articles</p><h2>Guides for life's big moves.</h2></div><div class="grid g2">{articles}</div>
+<p style="margin-top:24px"><a class="textlink" href="/blog/">All blog articles</a></p></div>
+<div id="checklists" class="lib-group"><div class="sec-head reveal"><p class="eyebrow">Checklists</p><h2>Printable checklists.</h2></div><div class="grid g2">{lists}</div></div>
+<div class="lib-group"><div class="sec-head reveal"><p class="eyebrow">Step-by-step</p><h2>Buying &amp; selling guides.</h2></div><div class="grid g3">
 <a class="card reveal" href="/buy.html">{icon("door")}<h3>Buyer's guide</h3><p>Every step of buying a home in Pennsylvania, explained.</p><span class="textlink">Read</span></a>
 <a class="card reveal" href="/sell.html">{icon("home")}<h3>Seller's guide</h3><p>How to price, prepare and market your home.</p><span class="textlink">Read</span></a>
-<a class="card reveal" href="/specialties.html#probate-estate">{icon("key")}<h3>Selling an inherited home</h3><p>What executors and families should know.</p><span class="textlink">Read</span></a>
-</div></div></section>
-<!-- BLOG: new posts will be listed here. -->'''
-    page("resources.html", "Lehigh Valley Real Estate Market Updates & Resources | Shahla Davies",
-         "Monthly Lehigh Valley real estate market updates, video home tours, and guides for buyers and sellers from REALTOR® Shahla Davies.", body, active="/resources.html")
+<a class="card reveal" href="/communities.html">{icon("map")}<h3>Community guides</h3><p>{len(COMMUNITIES)} Lehigh Valley and Pocono communities with schools and maps.</p><span class="textlink">Explore</span></a>
+</div></div>
+</div></section>
+
+<section class="sec-cream" id="calculator"><div class="wrap"><div class="split" style="align-items:start">
+<div class="reveal"><p class="eyebrow">Tool</p><h2>Mortgage payment calculator.</h2>
+<p class="lead">Estimate a monthly payment, including principal, interest, property taxes and insurance. Your lender will give you exact numbers.</p>
+<p class="photo-credit">Estimates only. Does not include PMI, HOA fees or VA funding fees. Rates and taxes vary.</p></div>
+<div class="contact-box reveal"><form class="form calc" id="mortgage-calc" onsubmit="return false">
+<div><label for="c-price">Home price ($)</label><input id="c-price" type="number" value="389500" min="0" step="1000"></div>
+<div><label for="c-down">Down payment (%)</label><input id="c-down" type="number" value="10" min="0" max="100" step="0.5"></div>
+<div><label for="c-rate">Interest rate (%)</label><input id="c-rate" type="number" value="6.5" min="0" step="0.05"></div>
+<div><label for="c-term">Loan term (years)</label><select id="c-term"><option>30</option><option>20</option><option>15</option></select></div>
+<div><label for="c-tax">Property tax ($/year)</label><input id="c-tax" type="number" value="6000" min="0" step="100"></div>
+<div><label for="c-ins">Home insurance ($/year)</label><input id="c-ins" type="number" value="1400" min="0" step="50"></div>
+<div class="full calc-out" aria-live="polite"><span>Estimated monthly payment</span><strong id="c-total">$0</strong><small id="c-break"></small></div>
+</form></div></div></div></section>
+<script>
+(function(){{var f=document.getElementById('mortgage-calc');if(!f)return;function n(id){{return parseFloat(document.getElementById(id).value)||0}}
+function fmt(v){{return '$'+Math.round(v).toLocaleString('en-US')}}
+function run(){{var P=n('c-price')*(1-n('c-down')/100),r=n('c-rate')/1200,m=n('c-term')*12;var pi=r>0?P*r/(1-Math.pow(1+r,-m)):P/m;var t=n('c-tax')/12,i=n('c-ins')/12;
+document.getElementById('c-total').textContent=fmt(pi+t+i);document.getElementById('c-break').textContent='Principal & interest '+fmt(pi)+' · Taxes '+fmt(t)+' · Insurance '+fmt(i)+' · Loan amount '+fmt(P);}}
+f.addEventListener('input',run);run();}})();
+</script>
+
+<section class="sec-navy" id="market"><div class="wrap"><div class="sec-head reveal"><p class="eyebrow">Market update · {MARKET["month"]}</p><h2>Lehigh Valley by the numbers.</h2></div>{market_block()}</div></section>
+
+<section id="video"><div class="wrap"><div class="split">
+<div class="reveal"><p class="eyebrow">Video</p><h2>Watch on YouTube.</h2><p class="lead">Home tours, market updates and neighborhood videos.</p>
+<a class="btn btn-dark" href="{YOUTUBE}" target="_blank" rel="noopener">Visit my YouTube channel</a></div>
+<div class="reveal">{social_links("social social-big social-light")}</div></div></div></section>
+
+<section class="sec-cream" id="newsletter"><div class="wrap"><div class="split wide-left">
+<div class="contact-box reveal"><form class="form" action="/forms/submit.php" method="post" data-lead-form>
+<h3 class="full" style="margin:0 0 .3rem">Get my monthly newsletter</h3>
+<input type="hidden" name="form_type" value="newsletter"><input type="hidden" name="page" value="/resources.html">
+<div class="hp" aria-hidden="true"><label for="n-hp">Leave blank</label><input id="n-hp" name="company_website" tabindex="-1" autocomplete="off"></div>
+<div><label for="n-first">First name</label><input id="n-first" name="first_name" required autocomplete="given-name"></div>
+<div><label for="n-email">Email</label><input id="n-email" type="email" name="email" required autocomplete="email"></div>
+<p class="full consent">One email a month about life and real estate in the Lehigh Valley. Unsubscribe anytime. See the <a href="/privacy.html">privacy policy</a>.</p>
+<div class="full"><button class="btn btn-gold" type="submit">Subscribe</button></div><p class="form-status" role="status" aria-live="polite"></p>
+</form></div>
+<div class="reveal"><p class="eyebrow">Newsletter</p><h2>Monthly musings on life &amp; Lehigh Valley real estate.</h2>
+<p class="lead">Market numbers, new articles and local happenings, delivered once a month.</p></div>
+</div></div></section>'''
+    page("resources.html", "Resource Library: Lehigh Valley Real Estate Guides, Checklists & Tools | Shahla Davies",
+         "Free resources for Lehigh Valley buyers and sellers: articles, printable checklists for executors and downsizing, a mortgage calculator, market updates and video.", body, active="/resources.html")
 
 def build_contact():
     body = page_hero("Contact", "Let's talk about your move", "Call, text, email or send a message. I'll get back to you quickly.") + contact_section(dark=False)
@@ -638,20 +749,94 @@ def build_llms():
         f"- [Sell a home]({SITE_URL}/sell.html): seller process and free home value request",
         f"- [Specialties]({SITE_URL}/specialties.html): " + ", ".join(sp["title"] for sp in SPECIALTIES),
         f"- [Properties]({SITE_URL}/properties.html): recently sold homes and sales history",
-        f"- [Resources]({SITE_URL}/resources.html): Lehigh Valley market updates and guides",
+        f"- [Blog]({SITE_URL}/blog/): guides on inherited homes, downsizing, divorce and VA loans",
         f"- [Contact]({SITE_URL}/contact.html): phone, email and message form",
         "",
         "## Communities",
     ] + [f"- [{c['name']}, PA]({SITE_URL}/communities/{c['slug']}.html): {c['intro']}" for c in COMMUNITIES] + [
         "",
+        "## Blog articles",
+    ] + [f"- [{p['title']}]({SITE_URL}/blog/{p['slug']}.html): {p['description']}" for p in load_posts()] + [
+        "",
+        "## Resource library",
+        f"- [Resource library]({SITE_URL}/resources.html): articles, printable checklists, mortgage calculator, market update, newsletter",
+    ] + [f"- [{c['title']}]({SITE_URL}/resources/{c['slug']}.html): {c['desc']}" for c in CHECKLISTS] + [
+        "",
         "## Optional",
         f"- [Lehigh Valley market snapshot]({SITE_URL}/resources.html): {MARKET['month']} figures from Greater Lehigh Valley REALTORS®",
         f"- [Zillow profile and reviews]({A['zillow']})",
+    ] + [f"- [{x['name']}]({x['url']})" for x in SOCIAL] + [
         f"- [Sitemap]({SITE_URL}/sitemap.xml)",
         "",
     ]
     with open(os.path.join(ROOT, "llms.txt"), "w", encoding="utf-8") as f:
         f.write("\n".join(lines))
+
+# ---------------------------------------------------------------- blog
+def load_posts():
+    import markdown, glob
+    posts = []
+    for path in sorted(glob.glob(os.path.join(ROOT, "_src", "posts", "*.md"))):
+        raw = open(path, encoding="utf-8").read()
+        _, fm, body = raw.split("---", 2)
+        meta = {}
+        for line in fm.strip().splitlines():
+            k, v = line.split(":", 1)
+            meta[k.strip()] = v.strip()
+        meta["slug"] = os.path.splitext(os.path.basename(path))[0]
+        meta["html"] = markdown.markdown(body.strip(), extensions=["sane_lists"])
+        meta["words"] = len(body.split())
+        posts.append(meta)
+    posts.sort(key=lambda m: (m["date"], m["title"]), reverse=True)
+    return posts
+
+def nice_date(d):
+    from datetime import date as _d
+    y, m, dd = map(int, d.split("-"))
+    return _d(y, m, dd).strftime("%B %-d, %Y")
+
+def post_card(p):
+    return f'''<a class="post-card reveal" href="/blog/{p["slug"]}.html">
+<div class="post-img"><img src="{p["image"]}" alt="" loading="lazy"></div>
+<div class="post-body"><span class="post-cat">{e(p["category"])}</span><h3>{e(p["title"])}</h3><p>{e(p["description"])}</p>
+<span class="textlink">Read the article</span></div></a>'''
+
+def build_blog():
+    posts = load_posts()
+    cats = sorted({p["category"] for p in posts})
+    chips = "".join(f'<span class="chip">{e(c)}</span>' for c in cats)
+    body = page_hero("Blog", "The Lehigh Valley real estate blog", "Plain-English guides for buyers, sellers and families navigating life's big moves.") + f'''
+<section><div class="wrap"><div class="chips reveal">{chips}</div><div class="grid g2 posts">{"".join(post_card(p) for p in posts)}</div></div></section>
+{cta_band("Have a question I haven't covered?", "Call or text " + A["cell"] + " (cell) or " + A["office"] + " (office), or send me a message.", ("Ask Shahla", "/contact.html"), ("Resource library", "/resources.html"))}'''
+    page("blog/index.html", "Lehigh Valley Real Estate Blog | Shahla Davies, REALTOR®",
+         "Guides on selling an inherited home, downsizing, divorce, VA loans and more for Lehigh Valley buyers and sellers, from REALTOR® Shahla Davies.",
+         body, active="/blog/")
+    for p in posts:
+        spec = next((x for x in SPECIALTIES if x["slug"] == p.get("specialty")), None)
+        related = [q for q in posts if q is not p][:2]
+        spec_box = (f'<div class="side-box"><span class="post-cat">Related service</span><h4>{spec["title"]}</h4><p>{spec["short"]}</p>'
+                    f'<a class="textlink" href="/specialties.html#{spec["slug"]}">How I help</a></div>') if spec else ""
+        art = {"@context": "https://schema.org", "@type": "BlogPosting", "headline": p["title"], "description": p["description"],
+               "datePublished": p["date"], "dateModified": p["date"], "image": SITE_URL + p["image"],
+               "author": {"@type": "Person", "name": A["name"], "url": SITE_URL + "/about.html"},
+               "publisher": {"@type": "Organization", "name": SITE_NAME},
+               "mainEntityOfPage": f"{SITE_URL}/blog/{p['slug']}.html"}
+        body = f'''<section class="page-hero post-hero"><div class="wrap">
+<div class="crumbs"><a href="/">Home</a> / <a href="/blog/">Blog</a> / {e(p["category"])}</div>
+<h1>{e(p["title"])}</h1>
+<p class="post-meta">By {A["name"]}, {A["title"]} · {nice_date(p["date"])} · {max(1, round(p["words"]/220))} min read</p></div></section>
+<section><div class="wrap"><div class="post-layout">
+<article class="prose post-content reveal"><img class="post-hero-img" src="{p["image"]}" alt="">{p["html"]}
+<div class="author-box"><img src="/assets/img/shahla-davies-realtor-portrait.webp" alt="Shahla Davies" loading="lazy">
+<div><strong>{A["name"]}, {A["title"]}</strong><p>Lehigh Valley native, William &amp; Mary MBA and REALTOR® with {A["brokerage"]} and {A["team"]}. Call or text {phones_inline()}.</p>{social_links("social social-light")}</div></div>
+</article>
+<aside class="post-side"><div class="contact-box">{contact_form("contact", "Talk with Shahla", "Send")}</div>{spec_box}</aside>
+</div></div></section>
+<section class="sec-cream"><div class="wrap"><div class="sec-head reveal"><p class="eyebrow">Keep reading</p><h2>More from the blog.</h2></div>
+<div class="grid g2 posts">{"".join(post_card(q) for q in related)}</div></div></section>'''
+        page(f"blog/{p['slug']}.html", f"{p['title']} | Shahla Davies", p["description"], body,
+             active="/blog/", schema=[art], img=p["image"] if p["image"].endswith(".jpg") else "/assets/img/og-shahla-davies.jpg")
+    return posts
 
 def build_seo():
     urls = "".join(f"<url><loc>{u}</loc><lastmod>{TODAY}</lastmod></url>\n" for u in PAGES)
@@ -670,5 +855,5 @@ def build_seo():
 
 if __name__ == "__main__":
     build_home(); build_about(); build_buy(); build_sell(); build_specialties(); build_properties()
-    build_communities(); build_resources(); build_contact(); build_misc(); build_seo()
+    build_communities(); build_blog(); build_resources(); build_contact(); build_misc(); build_seo()
     print(f"Built {len(PAGES)} indexable pages.")

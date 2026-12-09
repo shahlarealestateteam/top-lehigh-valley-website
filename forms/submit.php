@@ -87,6 +87,7 @@ $labels = [
     'valuation' => 'Home value request',
     'buyer'     => 'Buyer inquiry',
     'showing'   => 'Showing request',
+    'newsletter'=> 'Newsletter sign-up',
 ];
 $label = $labels[$type] ?? 'Website inquiry';
 
@@ -128,7 +129,7 @@ if (defined('FUB_API_KEY') && FUB_API_KEY !== '' && function_exists('curl_init')
     $event = [
         'source'  => FROM_DOMAIN,
         'system'  => 'TopLehighValleyHomes',
-        'type'    => $type === 'valuation' ? 'Seller Inquiry' : ($type === 'buyer' ? 'Property Search' : 'General Inquiry'),
+        'type'    => $type === 'valuation' ? 'Seller Inquiry' : ($type === 'buyer' ? 'Property Search' : ($type === 'newsletter' ? 'Registration' : 'General Inquiry')),
         'message' => trim(implode("\n", array_filter([$interest ? "Interested in: $interest" : '', $timeline ? "Timeline: $timeline" : '', $message]))),
         'person'  => $person,
     ];

@@ -69,21 +69,42 @@ def lockup():
             '<span class="sep" aria-hidden="true"></span>'
             '<img class="exp" src="/assets/img/logos/exp-eric-t-neith-team.png" alt="eXp Realty and The Eric T. Neith Team" width="415" height="112"></a>')
 
+PRIMARY_NAV = [("Buy", "/buy.html"), ("Sell", "/sell.html"), ("Communities", "/communities.html"), ("Blog", "/blog/")]
+
+def drawer():
+    def col(title, items):
+        return f'<div class="dr-col"><h4>{title}</h4><ul>' + "".join(f'<li><a href="{u}">{t}</a></li>' for t, u in items) + '</ul></div>'
+    explore = [("Home", "/"), ("About Shahla", "/about.html"), ("Properties", "/properties.html"), ("Blog", "/blog/"), ("Resource library", "/resources.html"), ("Contact", "/contact.html")]
+    buysell = [("Buy a home", "/buy.html"), ("Search homes", "/buy.html#search"), ("Sell your home", "/sell.html"), ("What's my home worth?", "/sell.html#valuation"), ("Mortgage calculator", "/resources.html#calculator")]
+    specs = [(x["title"], f'/specialties.html#{x["slug"]}') for x in SPECIALTIES]
+    comms = [(c["name"], f'/communities/{c["slug"]}.html') for c in COMMUNITIES[:6]] + [("All communities", "/communities.html")]
+    return f'''<div class="drawer" id="site-drawer" aria-hidden="true">
+  <div class="dr-backdrop" data-close></div>
+  <aside class="dr-panel" role="dialog" aria-modal="true" aria-label="Site menu">
+    <div class="dr-top"><span class="dr-label">Menu</span><button class="dr-close" type="button" aria-label="Close menu" data-close><span></span><span></span></button></div>
+    <div class="dr-grid">{col("Explore", explore)}{col("Buy &amp; sell", buysell)}{col("Specialties", specs)}{col("Communities", comms)}</div>
+    <div class="dr-foot"><div><span class="dr-label">Call or text</span>
+      <a class="dr-phone" href="tel:+1{A["cell"].replace("-","")}">Cell {A["cell"]}</a>
+      <a class="dr-phone" href="tel:+1{A["office"].replace("-","")}">Office {A["office"]}</a>
+      <a href="mailto:{A["email"]}">{A["email"]}</a></div>{social_links()}</div>
+  </aside>
+</div>'''
+
 def header(active, transparent):
     links = "".join(
-        f'<a href="{u}"{" aria-current=\"page\"" if u == active else ""}>{t}</a>' for t, u in NAV)
+        f'<a href="{u}"{" aria-current=\"page\"" if u == active else ""}>{t}</a>' for t, u in PRIMARY_NAV)
     return f'''<a class="skip" href="#main">Skip to content</a>
 <header class="site-header light">
   <div class="wrap">
     {lockup()}
-    <button class="menu-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
     <nav class="nav" id="site-nav" aria-label="Main">
       {links}
-      <a class="nav-phone" href="tel:+1{A["cell"].replace("-","")}">{A["cell"]}</a>
       <a class="btn btn-gold" href="/contact.html">Contact</a>
     </nav>
+    <button class="burger" type="button" aria-expanded="false" aria-controls="site-drawer" aria-label="Open menu"><span></span><span></span><span></span></button>
   </div>
-</header>'''
+</header>
+{drawer()}'''
 
 def footer():
     comm = "".join(f'<li><a href="/communities/{c["slug"]}.html">{c["name"]}</a></li>' for c in COMMUNITIES[:5])

@@ -440,3 +440,63 @@ figure.review{margin:0}
   .reveal{opacity:1!important;transform:none!important}
 }
 .comm-mono{color:rgba(163,184,235,.28)}
+
+/* ===== Hamburger + drawer, orange accent (Dec 2026) ===== */
+:root{--orange:#FF851B;--orange-dk:#E5700A}
+.menu-toggle{display:none!important}
+.site-header .wrap{gap:28px}
+.site-header .nav{margin-left:auto}
+.burger{flex:none;width:48px;height:48px;display:inline-flex;flex-direction:column;justify-content:center;align-items:center;gap:6px;background:transparent;border:1px solid var(--line);cursor:pointer;transition:border-color .25s,background .25s}
+.burger span{display:block;width:20px;height:1.5px;background:var(--navy);transition:transform .3s,width .3s,background .25s}
+.burger span:nth-child(2){width:14px;align-self:center;transform:translateX(3px)}
+.burger:hover{border-color:var(--navy);background:var(--navy)}
+.burger:hover span{background:#fff}
+.burger:hover span:nth-child(2){width:20px;transform:none;background:var(--orange)}
+body.no-scroll{overflow:hidden}
+.drawer{position:fixed;inset:0;z-index:100;pointer-events:none}
+.drawer.open{pointer-events:auto}
+.dr-backdrop{position:absolute;inset:0;background:rgba(8,10,25,.55);opacity:0;transition:opacity .35s}
+.drawer.open .dr-backdrop{opacity:1}
+.dr-panel{position:absolute;top:0;right:0;bottom:0;width:min(760px,100%);background:var(--navy);color:#fff;padding:34px 52px 40px;overflow-y:auto;transform:translateX(100%);transition:transform .45s cubic-bezier(.2,.7,.2,1);display:flex;flex-direction:column;border-left:2px solid var(--orange)}
+.drawer.open .dr-panel{transform:none}
+.dr-top{display:flex;justify-content:space-between;align-items:center;padding-bottom:26px;border-bottom:1px solid rgba(255,255,255,.12);margin-bottom:34px}
+.dr-label{display:block;font-family:var(--serif);font-size:.68rem;font-weight:700;letter-spacing:.28em;text-transform:uppercase;color:var(--orange);margin-bottom:.6rem}
+.dr-top .dr-label{margin:0}
+.dr-close{position:relative;width:46px;height:46px;background:transparent;border:1px solid rgba(255,255,255,.3);cursor:pointer}
+.dr-close span{position:absolute;left:12px;right:12px;top:50%;height:1.5px;background:#fff;transition:background .2s}
+.dr-close span:first-child{transform:rotate(45deg)}.dr-close span:last-child{transform:rotate(-45deg)}
+.dr-close:hover{border-color:var(--orange)}.dr-close:hover span{background:var(--orange)}
+.dr-grid{display:grid;grid-template-columns:1fr 1fr;gap:34px 48px}
+.dr-col h4{font-family:var(--serif);font-size:.68rem;font-weight:700;letter-spacing:.26em;text-transform:uppercase;color:var(--gold);margin:0 0 1rem}
+.dr-col ul{list-style:none;margin:0;padding:0}
+.dr-col li{margin-bottom:.15rem}
+.dr-col a{display:inline-block;color:#fff;text-decoration:none;font-family:var(--serif);font-weight:300;font-size:1.15rem;padding:.3rem 0;border-bottom:1px solid transparent;transition:color .2s,border-color .2s,padding .25s}
+.dr-col a:hover{color:#fff;border-color:var(--orange);padding-left:8px}
+.dr-foot{margin-top:auto;padding-top:34px;border-top:1px solid rgba(255,255,255,.12);display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
+.dr-foot a{display:block;color:rgba(255,255,255,.85);text-decoration:none;margin:.2rem 0}
+.dr-foot a.dr-phone{font-family:var(--serif);font-weight:700;color:#fff}
+.dr-foot a:hover{color:var(--orange)}
+.dr-foot .social{margin:0}.dr-foot .social a{display:inline-flex;margin:0}
+.dr-foot .social a:hover{background:var(--orange);border-color:var(--orange);color:var(--navy)}
+
+/* Orange, used sparingly as a fine accent */
+.eyebrow::before{background:var(--orange)}
+hr.rule,.rule{background:var(--orange)}
+.stars{color:var(--orange)}
+.contact-box{border-top-color:var(--orange)}
+.textlink{border-bottom-color:var(--orange)}
+.hero-tag{border-left:3px solid var(--orange)}
+.badge.sold{background:var(--orange);color:var(--navy)}
+.lib-nav a:hover,.textlink:hover{color:var(--gold-dk)}
+.post-card:hover,.lib-item:hover,a.card:hover{border-color:var(--orange)}
+.check-list input{accent-color:var(--orange-dk)}
+
+/* Header at each width */
+@media (max-width:1180px){.site-header .nav a:not(.btn){display:none}}
+@media (max-width:1020px){
+  .nav{position:static;transform:none;background:none;border:0;padding:0;flex-direction:row;max-height:none;overflow:visible}
+  .nav a{display:none}
+  .nav .btn{display:none}
+}
+@media (max-width:680px){.dr-panel{padding:26px 24px 32px}.dr-grid{grid-template-columns:1fr;gap:26px}.burger{width:44px;height:44px}}
+@media (prefers-reduced-motion:reduce){.dr-panel,.dr-backdrop{transition:none}}

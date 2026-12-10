@@ -60,16 +60,14 @@ Building lots & land · First-time buyers · Relocation to the Lehigh Valley
 - Resource library: articles, printable checklists (executor home sale, downsizing planner), mortgage calculator, market update, YouTube, newsletter sign-up
 - Contact, Thank-you, Privacy, 404
 
-## Brand (follows eXp Realty Brand Guidelines, Jan 2026)
-- Primary colors: Black #000000, Dark Navy #0C0F24, Light Grey #EEEEEE, White #FFFFFF.
-  Secondary: Charcoal Blue #31303F, Moss Grey #686672 (muted text), Slate Blue #506CAA (buttons, accents on light),
-  Frosted Blue #91A3C9 (accents on dark, thin rules). No gold.
-- Type: Manrope ExtraBold (800) and Light (300) for headlines only; Roboto Regular/Light for body copy only.
-- Logo: official eXp Realty logo, white on dark and black on light, never altered (no gradient, stroke, shadow, rotation).
-  Header/footer use the agent co-brand lockup: "SHAHLA DAVIES / MBA, REALTOR®" first, a 0.5x gap with a centered 1px rule,
-  then the eXp logo; the agent mark is never taller than the eXp logo.
-- The Eric T. Neith Team logo appears in the credentials strip (home and about), separate from the lockup.
-- The eXp "X" is used as a faint watermark behind hero sections.
+## Brand (luxury refresh, Dec 2026)
+- Palette from Shahla's color board: Rich Navy #001F3F (dark surfaces, with navy-to-blue gradients), Bright Blue #0074D9 (buttons, accents on light),
+  Soft Teal #39CCCC (accents on dark: headline italics, stat numbers), Vibrant Orange #FF851B (fine accents only: rules, stars, Sold badges, progress line).
+- Type: Cormorant Garamond for display headlines and numbers; Manrope for body, labels and buttons.
+- Header: name + eXp/Eric T. Neith Team logo, Buy/Sell/Communities/Blog/Contact, hamburger drawer with the full menu.
+- Motion: hero text and photo entrance, slow zoom on page-header photos, light parallax, scrolling town strip, scroll progress line, image settle on reveal. All off with reduced-motion.
+- Imagery: photo page headers, portfolio gallery of homes represented, layered portraits in the story section, YouTube photo card, photo CTA band.
+- Previous designs saved on GitHub branches backup/original-design and backup/before-luxury.
 
 ## Functionality
 - Lead forms (contact, home valuation) post to `forms/submit.php`, which emails

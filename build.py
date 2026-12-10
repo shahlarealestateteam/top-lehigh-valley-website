@@ -180,11 +180,12 @@ def page(path, title, desc, body, active="", transparent=False, schema=None, img
 <meta name="theme-color" content="#0C0F24">
 <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;600;700;800&family=Roboto:wght@300;400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@300;400;500;600;700;800&display=swap">
 <link rel="stylesheet" href="{depth_css}?v={VERSION}">
 {gsc}{ga}{ld}
 </head>
 <body>
+<div class="progress" aria-hidden="true"><span></span></div>
 {header("/" + path, transparent)}
 <main id="main">
 {body}
@@ -202,8 +203,8 @@ def page(path, title, desc, body, active="", transparent=False, schema=None, img
         PAGES.append(url)
 
 # ---------------------------------------------------------------- shared blocks
-def page_hero(crumb, title, sub, bg=None):
-    bgdiv = f'<img class="bg" src="{bg}" alt="" onerror="this.remove()">' if bg else ""
+def page_hero(crumb, title, sub="", bg=None):
+    bgdiv = f'<img class="bg kb" src="{bg}" alt="" onerror="this.remove()">' if bg else ""
     return f'''<section class="page-hero{' has-img' if bg else ''}">{bgdiv}<div class="wrap">
 <div class="crumbs"><a href="/">Home</a> / {crumb}</div>
 <h1>{title}</h1><p>{sub}</p></div></section>'''
@@ -341,8 +342,29 @@ def contact_section(dark=True):
 </ul></div></div></div></section>'''
 
 def cta_band(title="Thinking about a move?", text="Get a clear plan for your next step, with no pressure and no obligation.", primary=("What's My Home Worth?", "/sell.html#valuation"), secondary=("Search Homes", "/buy.html#search")):
-    return f'''<section class="cta-band"><div class="wrap"><p class="eyebrow" style="justify-content:center">Shahla Davies · eXp Realty</p>
+    return f'''<section class="cta-band"><img class="bg kb" src="/assets/img/garden-view-lane-living-room.webp" alt="" loading="lazy"><div class="wrap"><p class="eyebrow" style="justify-content:center">Shahla Davies · eXp Realty</p>
 <h2>{title}</h2><p>{text}</p><div class="btns"><a class="btn btn-gold" href="{primary[1]}">{primary[0]}</a><a class="btn btn-line" href="{secondary[1]}">{secondary[0]}</a></div></div></section>'''
+
+def marquee():
+    names = [c["name"] for c in COMMUNITIES] + ["Berks County", "Bucks County"]
+    row = "".join(f"<span>{e(n)}</span>" for n in names)
+    return f'<div class="marquee" aria-hidden="true"><div class="marquee-track">{row}{row}</div></div>'
+
+GALLERY = [
+    ("garden-view-lane-sunroom.webp", "Sunroom with vaulted ceiling and arched window", "tall"),
+    ("levee-run-kitchen.webp", "White kitchen with granite island", ""),
+    ("sold-willow-street-coplay-pa.webp", "Brick ranch home in Coplay", ""),
+    ("sold-5229-garden-view-lane-macungie-pa.webp", "Twin home with two-car garage in Macungie", ""),
+    ("garden-view-lane-living-room.webp", "Open dining and living room with vaulted ceiling", "wide"),
+    ("sold-435-levee-run-northampton-pa.webp", "Townhome in Northampton", ""),
+]
+
+def gallery():
+    items = "".join(f'<figure class="g-item {cls} reveal"><img src="/assets/img/{f}" alt="{e(alt)}" loading="lazy"></figure>' for f, alt, cls in GALLERY)
+    return f'''<section class="gallery-sec"><div class="wrap">
+<div class="sec-head reveal" style="display:flex;justify-content:space-between;align-items:end;max-width:none;gap:2rem;flex-wrap:wrap">
+<div><p class="eyebrow">Portfolio</p><h2>Inside homes I've <em>represented.</em></h2></div><a class="textlink" href="/properties.html">View properties</a></div>
+<div class="gallery">{items}</div></div></section>'''
 
 # ---------------------------------------------------------------- pages
 def build_home():
@@ -350,19 +372,20 @@ def build_home():
     body = f'''
 <section class="hero">
   <div class="hero-grid">
-    <div class="reveal">
+    <div class="hero-copy">
       <p class="eyebrow">Nazareth · Easton · Allentown · Bethlehem</p>
       <h1>Your Lehigh Valley home, <em>handled with strategy and heart.</em></h1>
       <div class="btns"><a class="btn btn-gold" href="/buy.html#search">Search Homes</a><a class="btn btn-line" href="/sell.html#valuation">What's My Home Worth?</a></div>
       <div class="hero-meta"><span>{A["title"]}</span><span>eXp Realty</span><span>{A["team"]}</span></div>
     </div>
-    <div class="hero-photo reveal">
+    <div class="hero-photo">
       <img src="/assets/img/shahla-davies-lehigh-valley-realtor.webp" alt="Shahla Davies, Lehigh Valley REALTOR, smiling with arms crossed" width="1066" height="1600" fetchpriority="high">
       <div class="hero-tag"><span>Call or text</span><strong>{A["cell"]}</strong><span>Office {A["office"]}</span></div>
     </div>
   </div>
 </section>
 {stats_bar()}
+{marquee()}
 
 <section><div class="wrap">
   <div class="sec-head reveal"><p class="eyebrow">How can I help?</p><h2>Real estate for every chapter of life.</h2>
@@ -376,12 +399,15 @@ def build_home():
     <a class="textlink" href="/properties.html">View all properties</a></div>
   <div class="grid g3">{sold}</div>
 </div></section>
+{gallery()}
 
 <section class="sec-navy"><div class="wrap"><div class="split">
   <div class="reveal"><p class="eyebrow">Video</p><h2>Home tours &amp; market updates on <strong>YouTube.</strong></h2>
   <p class="lead">Short videos on Lehigh Valley homes, neighborhoods and the local market.</p>
   <div class="btns"><a class="btn btn-gold" href="{YOUTUBE}" target="_blank" rel="noopener">Watch on YouTube</a><a class="btn btn-line" href="{YOUTUBE}?sub_confirmation=1" target="_blank" rel="noopener">Subscribe</a></div></div>
-  <div class="reveal">{social_links("social social-big")}</div>
+  <div class="reveal"><a class="yt-card" href="{YOUTUBE}" target="_blank" rel="noopener" aria-label="Watch Shahla Davies on YouTube">
+    <img src="/assets/img/shahla-davies-green-barn.webp" alt="Shahla Davies" loading="lazy"><span class="yt-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg></span>
+    <span class="yt-cap">Watch on YouTube</span></a>{social_links("social")}</div>
 </div></div></section>
 
 <section class="sec-cream" id="home-value"><div class="wrap"><div class="split wide-left">
@@ -400,7 +426,8 @@ def build_home():
 </div></div></div>
 
 <section><div class="wrap"><div class="split">
-  <div class="framed reveal"><img src="/assets/img/shahla-davies-stone-farmhouse-steps.webp" alt="Shahla Davies sitting on the stone steps of a historic Lehigh Valley farmhouse" loading="lazy" width="1066" height="1600" style="aspect-ratio:4/5"></div>
+  <div class="layered reveal"><img class="l-main" src="/assets/img/shahla-davies-stone-farmhouse-steps.webp" alt="Shahla Davies sitting on the stone steps of a historic Lehigh Valley farmhouse" loading="lazy" width="1066" height="1600">
+    <img class="l-sub" src="/assets/img/shahla-davies-red-barn.webp" alt="Shahla Davies leaning against a red barn wall" loading="lazy" width="1066" height="1600"></div>
   <div class="reveal"><p class="eyebrow">My story</p><h2>A Lehigh Valley native who came home with a business mindset.</h2>
   <p>I grew up in the Lehigh Valley, graduated from the University of Pittsburgh, and earned my MBA at William &amp; Mary. I then spent 22 years in financial services and technology, including time in Silicon Valley.</p>
   <p>Today I bring that experience home. I use data to price and negotiate, plan every step so nothing is left to chance, and stay calm and patient when a move comes with complications, such as an estate, a divorce or a big downsize.</p>
@@ -594,12 +621,12 @@ def build_properties():
             continue
         cls = "sec-cream" if key == "under-contract" else ""
         secs.append(f'<section class="{cls}" id="{key}"><div class="wrap"><div class="sec-head reveal"><p class="eyebrow">{title}</p><h2>{title}</h2></div><div class="grid g3">{"".join(listing_card(l) for l in items)}</div></div></section>')
-    body = page_hero("Properties", "Properties", f"Recent sales and homes I'm marketing. {RATING['sales']} homes sold to date, from {RATING["range"]}, including {RATING["last12"]} in the last 12 months.") + "".join(secs) + sold_history() + cta_band("Want results like these?", "Find out what your home could sell for in today's market.")
+    body = page_hero("Properties", "Properties", bg="/assets/img/sold-5229-garden-view-lane-macungie-pa.webp", sub=f"Recent sales and homes I'm marketing. {RATING['sales']} homes sold to date, from {RATING["range"]}, including {RATING["last12"]} in the last 12 months.") + "".join(secs) + sold_history() + cta_band("Want results like these?", "Find out what your home could sell for in today's market.")
     page("properties.html", "Lehigh Valley Homes for Sale & Recently Sold | Shahla Davies, eXp Realty",
          "See Shahla Davies' active listings, homes under contract and recent sales across the Lehigh Valley, PA.", body, active="/properties.html")
 
 def build_communities():
-    body = page_hero("Communities", "Lehigh Valley communities", f"Get to know the towns I serve every day. Also serving {ALSO_SERVE}.") + f'''
+    body = page_hero("Communities", "Lehigh Valley communities", f"Get to know the towns I serve every day. Also serving {ALSO_SERVE}.", COMMUNITIES[3]["photo"]["url"]) + f'''
 <section><div class="wrap"><div class="grid g4">{"".join(comm_card(c) for c in COMMUNITIES)}</div>{credits_block()}</div></section>
 <section class="sec-cream"><div class="wrap narrow center reveal"><p class="eyebrow">Beyond the Lehigh Valley</p><h2>Also serving Berks and Bucks counties.</h2>
 <p class="lead">Looking for more land or a commute-friendly spot closer to Philadelphia? I help buyers and sellers in Berks and Bucks counties too. Don't see your town? Just ask.</p>
@@ -671,7 +698,7 @@ def build_resources():
     posts = load_posts()
     articles = "".join(f'<a class="lib-item reveal" href="/blog/{p["slug"]}.html"><span class="post-cat">Article · {e(p["category"])}</span><h4>{e(p["title"])}</h4><span class="textlink">Read</span></a>' for p in posts)
     lists = "".join(f'<a class="lib-item reveal" href="/resources/{c["slug"]}.html"><span class="post-cat">Printable checklist</span><h4>{c["title"]}</h4><p>{c["desc"]}</p><span class="textlink">Open</span></a>' for c in CHECKLISTS)
-    body = page_hero("Resources", "Resource library", "Articles, checklists, tools and market updates for Lehigh Valley buyers and sellers, all in one place.") + f'''
+    body = page_hero("Resources", "Resource library", "Articles, checklists, tools and market updates for Lehigh Valley buyers and sellers, all in one place.", "/assets/img/garden-view-lane-sunroom.webp") + f'''
 <section><div class="wrap">
 <div class="lib-nav reveal"><a href="#articles">Articles</a><a href="#checklists">Checklists</a><a href="#calculator">Mortgage calculator</a><a href="#market">Market update</a><a href="#video">Video</a><a href="#newsletter">Newsletter</a></div>
 <div id="articles" class="lib-group"><div class="sec-head reveal"><p class="eyebrow">Articles</p><h2>Guides for life's big moves.</h2></div><div class="grid g2">{articles}</div>
@@ -729,7 +756,7 @@ f.addEventListener('input',run);run();}})();
          "Free resources for Lehigh Valley buyers and sellers: articles, printable checklists for executors and downsizing, a mortgage calculator, market updates and video.", body, active="/resources.html")
 
 def build_contact():
-    body = page_hero("Contact", "Let's talk about your move", "Call, text, email or send a message. I'll get back to you quickly.") + contact_section(dark=False)
+    body = page_hero("Contact", "Let's talk about your move", "Call, text, email or send a message. I'll get back to you quickly.", "/assets/img/shahla-davies-red-barn.webp") + contact_section(dark=False)
     page("contact.html", "Contact Shahla Davies, REALTOR® | Lehigh Valley, PA | eXp Realty",
          f"Contact Shahla Davies: cell {A['cell']}, office {A['office']}, {A['email']}. Serving Nazareth, Easton, Allentown, Bethlehem and the Lehigh Valley.", body)
 
@@ -826,7 +853,7 @@ def build_blog():
     posts = load_posts()
     cats = sorted({p["category"] for p in posts})
     chips = "".join(f'<span class="chip">{e(c)}</span>' for c in cats)
-    body = page_hero("Blog", "The Lehigh Valley real estate blog", "Plain-English guides for buyers, sellers and families navigating life's big moves.") + f'''
+    body = page_hero("Blog", "The Lehigh Valley real estate blog", "Plain-English guides for buyers, sellers and families navigating life's big moves.", "/assets/img/shahla-davies-stone-farmhouse-steps.webp") + f'''
 <section><div class="wrap"><div class="chips reveal">{chips}</div><div class="grid g2 posts">{"".join(post_card(p) for p in posts)}</div></div></section>
 {cta_band("Have a question I haven't covered?", "Call or text " + A["cell"] + " (cell) or " + A["office"] + " (office), or send me a message.", ("Ask Shahla", "/contact.html"), ("Resource library", "/resources.html"))}'''
     page("blog/index.html", "Lehigh Valley Real Estate Blog | Shahla Davies, REALTOR®",

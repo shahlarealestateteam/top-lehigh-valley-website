@@ -126,3 +126,22 @@
     }
   });
 })();
+
+/* Scroll progress + gentle parallax */
+(function () {
+  var bar = document.querySelector('.progress span');
+  var heroImg = document.querySelector('.hero-photo img');
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var ticking = false;
+  function update() {
+    var h = document.documentElement.scrollHeight - window.innerHeight;
+    if (bar) bar.style.transform = 'scaleX(' + (h > 0 ? window.scrollY / h : 0) + ')';
+    if (heroImg && !reduce && window.innerWidth > 1020) {
+      heroImg.style.transform = 'translateY(' + Math.min(window.scrollY * 0.08, 60) + 'px) scale(1.04)';
+    }
+    ticking = false;
+  }
+  window.addEventListener('scroll', function () { if (!ticking) { requestAnimationFrame(update); ticking = true; } }, { passive: true });
+  update();
+  document.documentElement.classList.add('loaded');
+})();

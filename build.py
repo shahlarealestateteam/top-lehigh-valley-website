@@ -93,9 +93,20 @@ def social_links(cls="social"):
         f'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">{SOCIAL_ICONS[x["icon"]]}</svg></a>' for x in SOCIAL)
     return f'<div class="{cls}">{items}</div>'
 
+def tel_href(num):
+    return "tel:+1" + num.replace("-", "")
+
 def phones_inline(sep=" · "):
-    return (f'<a href="tel:+1{A["cell"].replace("-","")}">Cell {A["cell"]}</a>{sep}'
-            f'<a href="tel:+1{A["office"].replace("-","")}">Office {A["office"]}</a>')
+    return (f'<a href="{tel_href(A["cell"])}">Cell {A["cell"]}</a>{sep}'
+            f'<a href="{tel_href(A["office"])}">Office {A["office"]}</a>')
+
+def header_call():
+    """Visible call control. Cell and office stay together."""
+    return f'''<div class="header-call" role="group" aria-label="Call Shahla Davies">
+  <span class="hc-icon" aria-hidden="true">{icon("phone", "hc-svg")}</span>
+  <a href="{tel_href(A["cell"])}" aria-label="Call cell {A["cell"]}"><span class="hc-word">Cell </span>{A["cell"]}</a>
+  <a href="{tel_href(A["office"])}" aria-label="Call office {A["office"]}"><span class="hc-word">Office </span>{A["office"]}</a>
+</div>'''
 
 # ---------------------------------------------------------------- layout
 NAV = [("About", "/about.html"), ("Buy", "/buy.html"), ("Sell", "/sell.html"),
@@ -125,8 +136,8 @@ def drawer():
     <div class="dr-top"><span class="dr-label">Menu</span><button class="dr-close" type="button" aria-label="Close menu" data-close><span></span><span></span></button></div>
     <div class="dr-grid">{col("Explore", explore)}{col("Buy &amp; sell", buysell)}{col("Specialties", specs)}{col("Communities", comms)}</div>
     <div class="dr-foot"><div><span class="dr-label">Call or text</span>
-      <a class="dr-phone" href="tel:+1{A["cell"].replace("-","")}">Cell {A["cell"]}</a>
-      <a class="dr-phone" href="tel:+1{A["office"].replace("-","")}">Office {A["office"]}</a>
+      <a class="dr-phone" href="{tel_href(A["cell"])}">Cell {A["cell"]}</a>
+      <a class="dr-phone" href="{tel_href(A["office"])}">Office {A["office"]}</a>
       <a href="mailto:{A["email"]}">{A["email"]}</a></div>{social_links()}</div>
   </aside>
 </div>'''
@@ -142,6 +153,7 @@ def header(active, transparent):
       {links}
       <a class="btn btn-gold" href="/contact.html">Contact</a>
     </nav>
+    {header_call()}
     <button class="burger" type="button" aria-expanded="false" aria-controls="site-drawer" aria-label="Open menu"><span></span><span></span><span></span></button>
   </div>
 </header>
@@ -163,8 +175,8 @@ def footer():
       <div><h4>Communities</h4><ul>{comm}<li><a href="/communities.html">All areas</a></li></ul></div>
       <div><h4>Specialties</h4><ul>{spec}</ul></div>
       <div><h4>Contact</h4><ul class="foot-contact">
-        <li><a href="tel:+1{A["cell"].replace("-","")}">Cell: {A["cell"]}</a></li>
-        <li><a href="tel:+1{A["office"].replace("-","")}">Office: {A["office"]}</a></li>
+        <li><a href="{tel_href(A["cell"])}">Cell: {A["cell"]}</a></li>
+        <li><a href="{tel_href(A["office"])}">Office: {A["office"]}</a></li>
         <li><a href="mailto:{A["email"]}">{A["email"]}</a></li>
         <li>{A["street"]}<br>{A["city"]}, {A["state"]} {A["zip"]}</li>
         <li><a href="{A["zillow"]}" target="_blank" rel="noopener">Reviews on Zillow</a></li>
@@ -188,7 +200,7 @@ def schema_agent():
         "name": f'{A["name"]}, {A["title"]} - {A["brokerage"]}',
         "alternateName": SITE_NAME, "url": SITE_URL + "/",
         "image": SITE_URL + "/assets/img/shahla-davies-realtor-portrait.webp",
-        "telephone": "+1-" + A["cell"], "email": A["email"],
+        "telephone": ["+1-" + A["cell"], "+1-" + A["office"]], "email": A["email"],
         "address": {"@type": "PostalAddress", "streetAddress": A["street"], "addressLocality": A["city"],
                     "addressRegion": A["state"], "postalCode": A["zip"], "addressCountry": "US"},
         "areaServed": [{"@type": "City", "name": f"{c['name']}, PA"} for c in COMMUNITIES] +
@@ -198,7 +210,9 @@ def schema_agent():
         "knowsAbout": [s["title"] for s in SPECIALTIES],
     }
 
-def page(path, title, desc, body, active="", transparent=False, schema=None, img="/assets/img/og-shahla-davies.jpg", noindex=False, canonical=None):
+def page(path, title, desc, body, active="", transparent=False, schema=None, img="/assets/img/og-shahla-davies.jpg", noindex=False, canonical=None, body_attr=""):
+    if len(title) > 60:
+        raise SystemExit(f"Title is {len(title)} characters (keep it at 60 or under): {title}")
     if canonical:
         url = canonical if canonical.startswith("http") else SITE_URL + (canonical if canonical.startswith("/") else "/" + canonical)
     else:
@@ -230,7 +244,7 @@ def page(path, title, desc, body, active="", transparent=False, schema=None, img
 <link rel="stylesheet" href="{depth_css}?v={VERSION}">
 {gsc}{ga}{ld}
 </head>
-<body>
+<body{body_attr}>
 <div class="progress" aria-hidden="true"><span></span></div>
 {header("/" + path, transparent)}
 <main id="main">
@@ -359,7 +373,7 @@ def contact_form(kind="contact", heading="Send a message", button="Send message"
 <div><label for="f-zip">ZIP</label><input id="f-zip" name="zip" inputmode="numeric" autocomplete="postal-code"></div>
 <div><label for="f-beds">Bedrooms</label><input id="f-beds" name="beds" inputmode="numeric"></div>
 <div><label for="f-baths">Bathrooms</label><input id="f-baths" name="baths" inputmode="decimal"></div>
-<div class="full"><label for="f-time">When might you sell?</label><select id="f-time" name="timeline"><option value="">Choose one</option><option>As soon as possible</option><option>1–3 months</option><option>3–6 months</option><option>6–12 months</option><option>Just curious</option></select></div>'''
+<div class="full"><label for="f-time">When might you sell?</label><select id="f-time" name="timeline"><option value="">Choose one</option><option>As soon as possible</option><option>1 to 3 months</option><option>3 to 6 months</option><option>6 to 12 months</option><option>Just curious</option></select></div>'''
     return f'''<form class="form" action="/forms/submit.php" method="post" data-lead-form>
 <h3 class="full" style="margin:0 0 .3rem">{heading}</h3>
 <input type="hidden" name="form_type" value="{kind}"><input type="hidden" name="page" value="">
@@ -370,7 +384,11 @@ def contact_form(kind="contact", heading="Send a message", button="Send message"
 <div><label for="f-phone-{kind}">Phone</label><input id="f-phone-{kind}" type="tel" name="phone" autocomplete="tel"></div>
 {extra}{interest}
 <div class="full"><label for="f-msg-{kind}">{'Anything else I should know?' if kind=='valuation' else 'Message'}</label><textarea id="f-msg-{kind}" name="message"></textarea></div>
-<p class="full consent">By sending, you agree that Shahla Davies may contact you by phone, text, or email about your request. Message frequency varies. Message and data rates may apply. Reply STOP to opt out at any time; reply HELP for help. Consent is not a condition of purchase. See the <a href="/privacy-policy">privacy policy</a> and <a href="/terms">terms</a>.</p>
+<fieldset class="full consent">
+<legend>Optional. Leave these unchecked if you do not want email or texts.</legend>
+<label class="check" for="f-consent-email-{kind}"><input id="f-consent-email-{kind}" type="checkbox" name="consent_email" value="yes"> <span>Shahla Davies may email me about this request.</span></label>
+<label class="check" for="f-consent-sms-{kind}"><input id="f-consent-sms-{kind}" type="checkbox" name="consent_sms" value="yes"> <span>Shahla Davies may text me about this request. Message frequency varies. Msg &amp; data rates may apply. Reply STOP to opt out. Reply HELP for help. Consent is not a condition of purchase. <a href="/privacy-policy">Privacy policy</a> and <a href="/terms">terms</a>.</span></label>
+</fieldset>
 <div class="full"><button class="btn btn-gold" type="submit">{button}</button></div>
 <p class="form-status" role="status" aria-live="polite"></p>
 </form><script>document.querySelectorAll('input[name="page"]').forEach(function(i){{i.value=location.pathname}})</script>'''
@@ -381,8 +399,8 @@ def contact_section(dark=True):
 <div class="reveal"><p class="eyebrow">Let's talk</p><h2>Ready when you are.</h2>
 <p class="lead">Whether you're months away or ready this week, a quick conversation is the best place to start.</p>
 <ul class="contact-list">
-<li><span>Cell</span><a href="tel:+1{A["cell"].replace("-","")}">{A["cell"]}</a></li>
-<li><span>Office</span><a href="tel:+1{A["office"].replace("-","")}">{A["office"]}</a></li>
+<li><span>Cell</span><a href="{tel_href(A["cell"])}">{A["cell"]}</a></li>
+<li><span>Office</span><a href="{tel_href(A["office"])}">{A["office"]}</a></li>
 <li><span>Email</span><a href="mailto:{A["email"]}">{A["email"]}</a></li>
 <li><span>Office address</span>{A["street"]}, {A["city"]}, {A["state"]} {A["zip"]}</li>
 <li><span>Follow along</span>{social_links("social social-inline")}</li>
@@ -427,7 +445,7 @@ def build_home():
     </div>
     <div class="hero-photo">
       <img src="/assets/img/shahla-davies-lehigh-valley-realtor.webp" alt="Shahla Davies, Lehigh Valley REALTOR, smiling with arms crossed" width="1066" height="1600" fetchpriority="high">
-      <div class="hero-tag"><span>Call or text</span><strong>{A["cell"]}</strong><span>Office {A["office"]}</span></div>
+      <div class="hero-tag"><span>Call or text</span><a href="{tel_href(A["cell"])}"><strong>Cell {A["cell"]}</strong></a><a href="{tel_href(A["office"])}"><span>Office {A["office"]}</span></a></div>
     </div>
   </div>
 </section>
@@ -507,7 +525,7 @@ def build_home():
 
 {contact_section()}
 '''
-    page("index.html", "Shahla Davies, REALTOR® | Lehigh Valley Homes for Sale | Nazareth, Easton, Bethlehem, Allentown",
+    page("index.html", "Lehigh Valley Homes for Sale | Shahla Davies, REALTOR®",
          "Shahla Davies, MBA, REALTOR® with eXp Realty, helps buyers and sellers in Nazareth, Easton, Allentown, Bethlehem and the Lehigh Valley. Free home value, home search and expert guidance.",
          body, active="/", transparent=True, schema=[faq_schema(FAQ)])
 
@@ -551,7 +569,7 @@ def build_about():
 <div class="reveal"><ul class="checks" style="color:rgba(255,255,255,.85)"><li>Mentoring from an experienced local team</li><li>Training and tools from a national brokerage</li><li>Lead and marketing support</li><li>A collaborative, friendly culture</li></ul></div>
 </div></div></section>
 {contact_section(dark=False)}'''
-    page("about.html", "About Shahla Davies, MBA, REALTOR® | eXp Realty | Lehigh Valley, PA",
+    page("about.html", "About Shahla Davies, MBA, REALTOR® | eXp Realty",
          "Meet Shahla Davies: Lehigh Valley native, William & Mary MBA, 22 years in finance and tech, now a REALTOR® with eXp Realty and The Eric T. Neith Team.", body, active="/about.html")
 
 BUY_STEPS = [
@@ -593,8 +611,8 @@ def build_buy():
 <section class="sec-cream"><div class="wrap">
 <div class="sec-head reveal"><p class="eyebrow">Buyer specialties</p><h2>Help for your situation.</h2></div>
 <div class="grid g3">{spec_cards([s for s in SPECIALTIES if s["slug"] in ("first-time-buyers","va-military","relocation")])}</div></div></section>
-{cta_band("Ready to start your search?", "Call or text " + A["cell"] + " (cell) or " + A["office"] + " (office), or send a message and I'll be in touch.", ("Contact Shahla", "/contact.html"), ("View Communities", "/communities.html"))}'''
-    page("buy.html", "Buy a Home in the Lehigh Valley, PA | Shahla Davies, REALTOR®",
+{cta_band("Ready to start your search?", "Call or text <a href=\"" + tel_href(A["cell"]) + "\">" + A["cell"] + "</a> (cell) or <a href=\"" + tel_href(A["office"]) + "\">" + A["office"] + "</a> (office), or send a message and I'll be in touch.", ("Contact Shahla", "/contact.html"), ("View Communities", "/communities.html"))}'''
+    page("buy.html", "Buy a Lehigh Valley Home | Shahla Davies, REALTOR®",
          "Search Lehigh Valley homes for sale and buy with confidence. Shahla Davies helps first-time, VA and relocating buyers in Nazareth, Easton, Bethlehem and Allentown.", body, active="/buy.html")
 
 def build_sell():
@@ -616,7 +634,7 @@ def build_sell():
 <div class="sec-head reveal"><p class="eyebrow">Seller specialties</p><h2>Experience with complex sales.</h2></div>
 <div class="grid g4">{spec_cards([s for s in SPECIALTIES if s["slug"] in ("probate-estate","downsizing","divorce","luxury")])}</div></div></section>
 {cta_band("Curious what your home would sell for?", "Get a free, no-obligation home value from a local expert.", ("Get My Home Value", "#valuation"), ("Contact Shahla", "/contact.html"))}'''
-    page("sell.html", "Sell Your Home in the Lehigh Valley | Free Home Value | Shahla Davies",
+    page("sell.html", "Sell Your Home | Free Home Value | Shahla Davies",
          "Find out what your Lehigh Valley home is worth. Free home valuation and expert selling help in Nazareth, Easton, Bethlehem and Allentown from Shahla Davies, eXp Realty.", body, active="/sell.html")
 
 def guide_link(slug):
@@ -639,7 +657,7 @@ def build_specialties():
 </div></div></section>''')
     style = '<style>#main section .icon{width:44px;height:44px;color:var(--gold);margin-bottom:1rem}</style>'
     body = style + page_hero("Specialties", "Specialty real estate services", "Experience and a steady hand for the moves that need more than a sign in the yard.", "/assets/img/downsizing-estate-sales-realtor-lehigh-valley.webp") + "".join(secs) + cta_band()
-    page("specialties.html", "Probate, Downsizing, Divorce & VA Real Estate | Lehigh Valley | Shahla Davies",
+    page("specialties.html", "Probate, Downsizing, Divorce and VA | Shahla Davies",
          "Lehigh Valley REALTOR® for probate and estate sales, downsizing and 55+ moves, divorce real estate, VA buyers, land and building lots, first-time buyers and relocation.", body, active="/specialties.html")
 
 def sold_history():
@@ -673,7 +691,7 @@ def build_properties():
         cls = "sec-cream" if key == "under-contract" else ""
         secs.append(f'<section class="{cls}" id="{key}"><div class="wrap"><div class="sec-head reveal"><p class="eyebrow">{title}</p><h2>{title}</h2></div><div class="grid g3">{"".join(listing_card(l) for l in items)}</div></div></section>')
     body = page_hero("Properties", "Properties", bg="/assets/img/sold-5229-garden-view-lane-macungie-pa.webp", sub=f"Recent sales and homes I'm marketing. {RATING['sales']} homes sold to date, from {RATING["range"]}, including {RATING["last12"]} in the last 12 months.") + "".join(secs) + sold_history() + cta_band("Want results like these?", "Find out what your home could sell for in today's market.")
-    page("properties.html", "Lehigh Valley Homes for Sale & Recently Sold | Shahla Davies, eXp Realty",
+    page("properties.html", "Lehigh Valley Homes for Sale and Sold | Shahla Davies",
          "See Shahla Davies' active listings, homes under contract and recent sales across the Lehigh Valley, PA.", body, active="/properties.html")
 
 def build_communities():
@@ -682,7 +700,7 @@ def build_communities():
 <section class="sec-cream"><div class="wrap narrow center reveal"><p class="eyebrow">Beyond the Lehigh Valley</p><h2>Also serving Berks and Bucks counties.</h2>
 <p class="lead">Looking for more land or a commute-friendly spot closer to Philadelphia? I help buyers and sellers in Berks and Bucks counties too. Don't see your town? Just ask.</p>
 <a class="btn btn-dark" href="/contact.html">Ask about an area</a></div></section>'''
-    page("communities.html", "Lehigh Valley Communities | Nazareth, Easton, Allentown, Bethlehem | Shahla Davies",
+    page("communities.html", "Lehigh Valley Communities | Shahla Davies, REALTOR®",
          "Explore Nazareth, Easton, Allentown and Bethlehem, PA: neighborhoods, lifestyle and homes for sale with Lehigh Valley REALTOR® Shahla Davies.", body, active="/communities.html")
     for c in COMMUNITIES:
         bg, _alt = comm_photo(c)
@@ -704,7 +722,7 @@ def build_communities():
 <aside class="reveal" style="position:sticky;top:110px"><div class="contact-box">{contact_form("contact", "Ask about " + c["name"], "Send")}</div>
 <h4 style="margin-top:2.4rem">Other communities</h4><ul class="checks">{others}</ul></aside>
 </div>{('<p class="photo-credit">' + photo_credit(c) + '</p>') if photo_credit(c) else ''}</div></section>{cta_band()}'''
-        page(f"communities/{c['slug']}.html", f"{c['name']}, PA Real Estate & Homes for Sale | Shahla Davies, REALTOR®",
+        page(f"communities/{c['slug']}.html", f"{c['name']}, PA Homes for Sale | Shahla Davies",
              f"Thinking about {c['name']}, PA? Neighborhoods, lifestyle and homes for sale in {c['name']} with local REALTOR® Shahla Davies of eXp Realty.",
              body, active="/communities.html", schema=[faq_schema(faq)])
 
@@ -742,9 +760,11 @@ def build_checklists():
         body = page_hero(f'<a href="/resources.html">Resources</a> / Checklist', c["title"], c["desc"]) + f'''
 <section><div class="wrap narrow prose"><div class="btns no-print" style="margin-bottom:2rem"><button class="btn btn-dark" type="button" onclick="window.print()">Print this checklist</button><a class="btn btn-outline" href="/contact.html">Get help with your move</a></div>
 {groups}
-<p class="print-foot">{A["name"]}, {A["title"]} · {A["brokerage"]} · Cell {A["cell"]} · Office {A["office"]} · <a href="mailto:{A["email"]}">{A["email"]}</a> · toplehighvalleyhomes.com</p>
+<p class="print-foot">{A["name"]}, {A["title"]} · {A["brokerage"]} · Cell <a href="{tel_href(A["cell"])}">{A["cell"]}</a> · Office <a href="{tel_href(A["office"])}">{A["office"]}</a> · <a href="mailto:{A["email"]}">{A["email"]}</a> · toplehighvalleyhomes.com</p>
 <p><em>General information, not legal or financial advice.</em></p></div></section>{cta_band()}'''
-        page(f"resources/{c['slug']}.html", f"{c['title']} | Shahla Davies, REALTOR®", c["desc"], body, active="/resources.html")
+        short = {"executor-home-sale-checklist": "Executor Home-Sale Checklist | Shahla Davies",
+                 "downsizing-planner": "Downsizing Planner | Shahla Davies, REALTOR®"}
+        page(f"resources/{c['slug']}.html", short.get(c["slug"], f"{c['title']} | Shahla Davies"), c["desc"], body, active="/resources.html", body_attr=' data-track="checklist"')
 
 def build_resources():
     build_checklists()
@@ -805,12 +825,12 @@ f.addEventListener('input',run);run();}})();
 <div class="reveal"><p class="eyebrow">Newsletter</p><h2>Monthly musings on life &amp; Lehigh Valley real estate.</h2>
 <p class="lead">Market numbers, new articles and local happenings, delivered once a month.</p></div>
 </div></div></section>'''
-    page("resources.html", "Resource Library: Lehigh Valley Real Estate Guides, Checklists & Tools | Shahla Davies",
+    page("resources.html", "Lehigh Valley Real Estate Resources | Shahla Davies",
          "Free resources for Lehigh Valley buyers and sellers: articles, printable checklists for executors and downsizing, a mortgage calculator, market updates and video.", body, active="/resources.html")
 
 def build_contact():
     body = page_hero("Contact", "Let's talk about your move", "Call, text, email or send a message. I'll get back to you quickly.", "/assets/img/shahla-davies-red-barn.webp") + contact_section(dark=False)
-    page("contact.html", "Contact Shahla Davies, REALTOR® | Lehigh Valley, PA | eXp Realty",
+    page("contact.html", "Contact Shahla Davies, REALTOR® | eXp Realty",
          f"Contact Shahla Davies: cell {A['cell']}, office {A['office']}, {A['email']}. Serving Nazareth, Easton, Allentown, Bethlehem and the Lehigh Valley.", body)
 
 def build_misc():
@@ -829,7 +849,7 @@ def legal_card():
     return f'''<p><strong>{L["entity"]}</strong><br>
 {L["person"]}<br>
 {L["street"]}<br>
-Cell <a href="tel:+1{A["cell"].replace("-","")}">{A["cell"]}</a> · Office <a href="tel:+1{A["office"].replace("-","")}">{A["office"]}</a><br>
+Cell <a href="{tel_href(A["cell"])}">{A["cell"]}</a> · Office <a href="{tel_href(A["office"])}">{A["office"]}</a><br>
 <a href="mailto:{A["email"]}">{A["email"]}</a></p>'''
 
 def build_legal():
@@ -853,6 +873,7 @@ def build_legal():
 <li>Property information you submit on a form, such as an address, city, ZIP code, bedrooms, bathrooms, timing, and what you are interested in</li>
 <li>Messages you send through a form, by text, by email, or by phone</li>
 <li>The page address of the form you submitted, so we know where you wrote from</li>
+<li>Whether you checked the optional email box or the optional text-message box</li>
 </ul>
 <p>If you submit a form, the server may briefly keep the internet address (IP address) of that submission to slow down repeated spam. That address is not included in the message Shahla receives.</p>
 <p>There is no account to create on this website.</p>
@@ -875,7 +896,9 @@ def build_legal():
 <p>{L["sms_no_share"]}</p>
 
 <h2>Cookies and analytics</h2>
-<p>This website does not set its own cookies, does not use advertising cookies, and does not run a web analytics tool. Pages load typefaces from Google Fonts, so your browser contacts Google to display the lettering. We do not use that request to advertise to you. If analytics is added later, this policy will be updated first.</p>
+<p>This website uses Google Analytics to see which pages people visit and how the site is used. Google Analytics uses cookies and collects aggregated usage data, such as pages viewed, roughly where a visit comes from, and the type of device and browser. We use that information to see what is helpful and to improve the site. Analytics events from this site do not include your name, email address, or phone number.</p>
+<p>You can block or delete cookies in your browser settings. You can also opt out of Google Analytics with Google's opt-out browser add-on: <a href="https://tools.google.com/dlpage/gaoptout" target="_blank" rel="noopener">tools.google.com/dlpage/gaoptout</a>.</p>
+<p>Pages also load typefaces from Google Fonts, so your browser contacts Google to display the lettering.</p>
 
 <h2>How long we keep information</h2>
 <p>We keep information for as long as we need it to answer you, provide real estate services, complete a transaction, and keep ordinary business records. When we no longer need it, we delete it or remove details that identify you. You can ask us to delete information we are not required to keep.</p>
@@ -922,7 +945,7 @@ def build_legal():
 <h2 id="sms">SMS / Text Messaging Terms</h2>
 <p><strong>Program name:</strong> {L["sms_program"]}</p>
 <p><strong>Description:</strong> The program sends real estate updates, appointment and transaction reminders, and alerts.</p>
-<p><strong>How you opt in:</strong> You opt in by giving your mobile number to Shahla Davies and agreeing to receive text messages. On this website, that is what happens when you submit a contact form, a home value form, or another form that says she may contact you by phone, text, or email, and you include your phone number. You can also opt in by texting her and asking for messages, or by telling her on a call or by email that you want text updates. Please read these terms and the <a href="/privacy-policy">privacy policy</a> before you opt in.</p>
+<p><strong>How you opt in:</strong> You opt in to text messages by checking the text-message box on a form and including your mobile number. That box is optional and starts unchecked. You can also opt in by texting Shahla and asking for messages, or by telling her on a call or by email that you want text updates. Please read these terms and the <a href="/privacy-policy">privacy policy</a> before you opt in.</p>
 <p>Message frequency varies.</p>
 <p>Message and data rates may apply.</p>
 <p>Reply STOP to opt out at any time; reply HELP for help.</p>
@@ -1020,8 +1043,8 @@ def build_blog():
     chips = "".join(f'<span class="chip">{e(c)}</span>' for c in cats)
     body = page_hero("Blog", "The Lehigh Valley real estate blog", "Plain-English guides for buyers, sellers and families navigating life's big moves.", "/assets/img/shahla-davies-stone-farmhouse-steps.webp") + f'''
 <section><div class="wrap"><div class="chips reveal">{chips}</div><div class="grid g2 posts">{"".join(post_card(p) for p in posts)}</div></div></section>
-{cta_band("Have a question I haven't covered?", "Call or text " + A["cell"] + " (cell) or " + A["office"] + " (office), or send me a message.", ("Ask Shahla", "/contact.html"), ("Resource library", "/resources.html"))}'''
-    page("blog/index.html", "Lehigh Valley Real Estate Blog | Shahla Davies, REALTOR®",
+{cta_band("Have a question I haven't covered?", "Call or text <a href=\"" + tel_href(A["cell"]) + "\">" + A["cell"] + "</a> (cell) or <a href=\"" + tel_href(A["office"]) + "\">" + A["office"] + "</a> (office), or send me a message.", ("Ask Shahla", "/contact.html"), ("Resource library", "/resources.html"))}'''
+    page("blog/index.html", "Lehigh Valley Real Estate Blog | Shahla Davies",
          "Guides on selling an inherited home, downsizing, divorce, VA loans and more for Lehigh Valley buyers and sellers, from REALTOR® Shahla Davies.",
          body, active="/blog/")
     for p in posts:
@@ -1047,7 +1070,13 @@ def build_blog():
 </div></div></section>
 <section class="sec-cream"><div class="wrap"><div class="sec-head reveal"><p class="eyebrow">Keep reading</p><h2>More from the blog.</h2></div>
 <div class="grid g2 posts">{"".join(post_card(q) for q in related)}</div></div></section>'''
-        page(f"blog/{p['slug']}.html", f"{p['title']} | Shahla Davies", p["description"], body,
+        blog_titles = {
+            "buying-a-home-with-a-va-loan-lehigh-valley": "VA Home Loans in the Lehigh Valley | Shahla Davies",
+            "divorce-and-the-family-home-in-pennsylvania": "Divorce and the Family Home in PA | Shahla Davies",
+            "downsizing-55-plus-communities-lehigh-valley": "Downsizing in the Lehigh Valley | Shahla Davies",
+            "selling-an-inherited-home-in-pennsylvania": "Selling an Inherited Home in PA | Shahla Davies",
+        }
+        page(f"blog/{p['slug']}.html", blog_titles.get(p["slug"], f"{p['title']} | Shahla Davies"), p["description"], body,
              active="/blog/", schema=[art], img=p["image"] if p["image"].endswith(".jpg") else "/assets/img/og-shahla-davies.jpg")
     return posts
 

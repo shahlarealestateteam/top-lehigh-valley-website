@@ -48,9 +48,9 @@ SOCIAL = [
 # From Shahla's Zillow profile (Dec 2026)
 RATING = {"score": "5.0", "count": 4, "sales": 81, "last12": 10, "range": "$225K to $1.2M", "avg": 487, "years_re": 12}
 
-# Google Analytics 4 measurement ID, e.g. "G-ABC123XYZ". Leave "" until you have one.
-GA4_ID = ""
-# Google Search Console HTML-tag verification code (the content="..." value). Leave "" until you have one.
+# Google Analytics 4 measurement ID. Search Console verifies through this tag.
+GA4_ID = "G-CT10YL84TE"
+# HTML-tag verification code (the content="..." value). Leave "" when verifying through GA4.
 SEARCH_CONSOLE = ""
 
 # Results bar. Set a number to show it; leave None to hide that stat until you have it.

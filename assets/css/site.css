@@ -1,4 +1,4 @@
-/* Top Lehigh Valley Homes — Shahla Davies, MBA, REALTOR® */
+/* Top Lehigh Valley Homes - Shahla Davies, MBA, REALTOR® */
 :root{
   /* eXp Realty brand palette (Brand Guidelines, Jan 2026) */
   --navy:#0C0F24; --navy-2:#31303F; --black:#000; --white:#fff; --cream:#EEEEEE;
@@ -639,3 +639,27 @@ h3,h4{font-family:var(--sans);font-weight:700;letter-spacing:0}
 .page-hero .bg,.cta-band .bg{mix-blend-mode:normal;opacity:.26;filter:grayscale(.35) contrast(1.05)}
 .page-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,31,63,.85) 0%,rgba(0,31,63,.45) 70%,rgba(0,31,63,.2) 100%);pointer-events:none}
 .page-hero .wrap{z-index:2}
+
+/* Header call button: cell and office together, including on small screens */
+.header-call{display:grid;grid-template-columns:auto 1fr;align-items:center;column-gap:.45rem;flex:none;margin-left:8px;padding:.28rem .65rem .28rem .5rem;border:1px solid var(--gold-dk);line-height:1.15;background:#fff}
+.header-call .hc-icon{grid-row:1 / span 2;display:flex;color:var(--gold-dk)}
+.header-call .hc-svg{width:16px;height:16px}
+.header-call a{color:var(--navy);text-decoration:none;font-family:var(--sans);font-size:.72rem;font-weight:700;letter-spacing:.01em;white-space:nowrap;text-transform:none}
+.header-call a:hover{color:var(--gold-dk)}
+.hero-tag a{color:inherit;text-decoration:none;display:block}
+.hero-tag a:hover{color:var(--gold-dk)}
+.hero-tag{max-width:280px}
+@media (max-width:1240px){.lockup{margin-right:12px}}
+@media (max-width:680px){
+  .header-call{margin-left:0;padding:.22rem .4rem .22rem .35rem;column-gap:.3rem}
+  .header-call a{font-size:.62rem}
+  .header-call .hc-word{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+}
+@media (max-width:380px){.header-call .hc-svg{display:none}}
+
+/* Optional email and text consent on lead forms */
+.form fieldset.consent{border:0;margin:0;padding:0;min-width:0;display:flex;flex-direction:column;gap:.75rem}
+.form fieldset.consent legend{font-size:.78rem;font-weight:500;letter-spacing:0;text-transform:none;color:var(--muted);margin-bottom:.15rem;padding:0}
+.form label.check,.sec-navy .form label.check,.contact-box .form label.check{display:flex;gap:.7rem;align-items:flex-start;font-size:.82rem;font-weight:500;letter-spacing:0;text-transform:none;color:var(--muted);line-height:1.45;margin:0;cursor:pointer}
+.form label.check a{color:var(--gold-dk);letter-spacing:0;text-transform:none;font-weight:700}
+.form .check input{width:1.15rem;height:1.15rem;margin-top:.15rem;padding:0;flex:none;accent-color:var(--gold-dk)}

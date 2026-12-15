@@ -17,13 +17,15 @@ const FROM_DOMAIN = 'toplehighvalleyhomes.com';
 
 $wantsJson = isset($_SERVER['HTTP_ACCEPT']) && strpos($_SERVER['HTTP_ACCEPT'], 'application/json') !== false;
 
-function respond($ok, $error = '') {
+function respond($ok, $error = '', $next = '') {
     global $wantsJson;
     if ($wantsJson) {
         header('Content-Type: application/json');
         echo json_encode(['ok' => $ok, 'error' => $error]);
     } else {
-        header('Location: ' . ($ok ? '/thank-you.html' : '/contact.html?error=1'), true, 303);
+        if (!$ok) $next = '/contact.html?error=1';
+        elseif ($next === '') $next = '/thank-you.html';
+        header('Location: ' . $next, true, 303);
     }
     exit;
 }
@@ -58,6 +60,10 @@ $beds      = field('beds', 10);
 $baths     = field('baths', 10);
 $timeline  = field('timeline', 60);
 $page      = field('page', 200);
+$emailConsent = field('consent_email', 10) === 'yes' ? 'Yes' : 'No';
+$smsConsent   = field('consent_sms', 10) === 'yes' ? 'Yes' : 'No';
+// The newsletter form is the email opt-in. It has no text-message box.
+if ($type === 'newsletter') $emailConsent = 'Yes';
 
 if ($firstName === '' || ($email === '' && $phone === '')) {
     respond(false, 'Please add your name and an email or phone number.');
@@ -98,6 +104,8 @@ $lines = [
     "Name: $firstName $lastName",
     "Email: $email",
     "Phone: $phone",
+    "Email consent: $emailConsent",
+    "SMS consent: $smsConsent",
 ];
 if ($interest !== '') $lines[] = "Interested in: $interest";
 if ($street !== '')   $lines[] = "Property: $street, $city PA $zip";
@@ -130,7 +138,13 @@ if (defined('FUB_API_KEY') && FUB_API_KEY !== '' && function_exists('curl_init')
         'source'  => FROM_DOMAIN,
         'system'  => 'TopLehighValleyHomes',
         'type'    => $type === 'valuation' ? 'Seller Inquiry' : ($type === 'buyer' ? 'Property Search' : ($type === 'newsletter' ? 'Registration' : 'General Inquiry')),
-        'message' => trim(implode("\n", array_filter([$interest ? "Interested in: $interest" : '', $timeline ? "Timeline: $timeline" : '', $message]))),
+        'message' => trim(implode("\n", array_filter([
+            $interest ? "Interested in: $interest" : '',
+            $timeline ? "Timeline: $timeline" : '',
+            $message,
+            "Email consent: $emailConsent",
+            "SMS consent: $smsConsent",
+        ]))),
         'person'  => $person,
     ];
     if ($street !== '') {
@@ -154,4 +168,9 @@ if (defined('FUB_API_KEY') && FUB_API_KEY !== '' && function_exists('curl_init')
 if (!$mailed && !$fubSent) {
     respond(false, 'Sorry, that did not go through. Please call 484-547-8259 (cell) or 888-397-7352 (office).');
 }
-respond(true);
+$allowedForms = ['contact', 'valuation', 'buyer', 'showing', 'newsletter'];
+$safeForm = in_array($type, $allowedForms, true) ? $type : 'contact';
+$safePage = (preg_match('#^/[A-Za-z0-9._/-]*$#', $page) && strpos($page, '..') === false) ? $page : '';
+$next = '/thank-you.html?form=' . rawurlencode($safeForm);
+if ($safePage !== '') $next .= '&page=' . rawurlencode($safePage);
+respond(true, '', $next);

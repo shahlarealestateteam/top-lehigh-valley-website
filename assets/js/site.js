@@ -78,7 +78,9 @@
         .then(function (r) { return r.json().catch(function () { return { ok: r.ok }; }); })
         .then(function (data) {
           if (data && data.ok) {
-            window.location.href = '/thank-you.html';
+            var formInput = form.querySelector('[name="form_type"]');
+            var formName = (formInput && formInput.value) || 'contact';
+            window.location.href = '/thank-you.html?form=' + encodeURIComponent(formName) + '&page=' + encodeURIComponent(location.pathname || '/');
           } else {
             throw new Error((data && data.error) || 'error');
           }
@@ -144,4 +146,40 @@
   window.addEventListener('scroll', function () { if (!ticking) { requestAnimationFrame(update); ticking = true; } }, { passive: true });
   update();
   document.documentElement.classList.add('loaded');
+})();
+
+/* GA4 events. No names, emails, or phone numbers in the parameters. */
+(function () {
+  function track(name, params) {
+    if (typeof gtag !== 'function') return;
+    gtag('event', name, params || {});
+  }
+
+  document.addEventListener('click', function (ev) {
+    var node = ev.target;
+    if (!node || !node.closest) return;
+    var link = node.closest('a');
+    if (!link) return;
+    var href = link.getAttribute('href') || '';
+    if (href.indexOf('tel:') === 0) track('click_to_call', { page: location.pathname });
+    else if (href.indexOf('mailto:') === 0) track('click_email', { page: location.pathname });
+  });
+
+  if (document.body && document.body.getAttribute('data-track') === 'checklist') {
+    track('view_checklist', { page: location.pathname });
+    window.addEventListener('beforeprint', function () {
+      track('print_checklist', { page: location.pathname });
+    });
+  }
+
+  if (/\/thank-you\.html$/.test(location.pathname)) {
+    var query = new URLSearchParams(location.search);
+    var formName = query.get('form') || '';
+    var fromPage = query.get('page') || '';
+    if (/^[a-z]{1,40}$/.test(formName)) {
+      if (fromPage.charAt(0) !== '/' || fromPage.indexOf('//') === 0 || fromPage.indexOf(' ') !== -1) fromPage = location.pathname;
+      if (window.history && history.replaceState) history.replaceState(null, '', '/thank-you.html');
+      track('generate_lead', { form_name: formName, page: fromPage });
+    }
+  }
 })();

@@ -24,6 +24,20 @@ AGENT = {
     "zillow": "https://www.zillow.com/profile/ShahlaDavies",
 }
 
+# Public legal pages (privacy policy and terms). The SMS sentence is the wording
+# Twilio checks for. Keep it whole.
+LEGAL = {
+    "entity": "MRK 548 LLC d/b/a Shahla Davies, eXp Realty",
+    "person": "Shahla Davies, MBA, REALTOR®, eXp Realty, LLC, The Eric T. Neith Team",
+    "street": "1306 Hamilton Street, 2nd Floor, Allentown, PA 18102",
+    "effective": "December 15, 2026",
+    "sms_program": "Shahla Davies, eXp Realty Text Alerts",
+    "sms_no_share": (
+        "No mobile information will be shared with third parties or affiliates for marketing or promotional purposes. "
+        "All the above categories exclude text messaging originator opt-in data and consent; this information will not be shared with any third parties."
+    ),
+}
+
 SOCIAL = [
     {"name": "Facebook", "url": "https://www.facebook.com/ShahlaDaviesRealtor", "icon": "facebook"},
     {"name": "Instagram", "url": "https://www.instagram.com/saeber112312/", "icon": "instagram"},

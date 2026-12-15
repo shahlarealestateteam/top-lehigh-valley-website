@@ -13,6 +13,13 @@ RewriteRule ^ https://%1%{REQUEST_URI} [L,R=301]
 # Keep source and repo files private
 RewriteRule ^(_src|\.git)(/|$) - [F,L]
 RewriteRule ^(build\.py|README\.md|SITE-SPEC\.md|\.gitignore)$ - [F,L]
+# Privacy policy and terms. The HTML files are the pages.
+# Clean addresses are rewritten internally, so both forms show the same text.
+# /privacy-policy and /privacy-policy.html, and /terms and /terms.html.
+RewriteRule ^privacy-policy/?$ privacy-policy.html [L]
+RewriteRule ^terms/?$ terms.html [L]
+# Older privacy address
+RewriteRule ^privacy\.html$ /privacy-policy [R=301,L]
 </IfModule>
 
 <IfModule mod_headers.c>

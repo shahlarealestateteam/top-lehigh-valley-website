@@ -58,7 +58,7 @@ Building lots & land · First-time buyers · Relocation to the Lehigh Valley
 - Communities (each with schools + map): Nazareth, Easton, Allentown, Bethlehem, Upper Nazareth Twp, Lower Nazareth Twp, Bath, Palmer Twp, Forks Twp, Bethlehem Twp, the Poconos
 - Blog (/blog/): posts are Markdown files in `_src/posts/` (front matter: title, description, date, category, specialty, image). Starter posts: inherited homes, downsizing/55+, divorce, VA loans
 - Resource library: articles, printable checklists (executor home sale, downsizing planner), mortgage calculator, market update, YouTube, newsletter sign-up
-- Contact, Thank-you, Privacy, 404
+- Contact, Thank-you, Privacy Policy (`/privacy-policy` and `/privacy-policy.html`), Terms (`/terms` and `/terms.html`, including SMS terms), 404
 
 ## Brand (luxury refresh, Dec 2026)
 - Palette from Shahla's color board: Rich Navy #001F3F (dark surfaces, with navy-to-blue gradients), Bright Blue #0074D9 (buttons, accents on light),

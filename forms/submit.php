@@ -11,7 +11,7 @@
  * Nothing secret is stored in this file.
  */
 
-const LEAD_EMAIL  = 'sdavies.realestate@gmail.com';
+const LEAD_EMAIL  = 'shahla@toplehighvalleyhomes.com';
 const SITE_NAME   = 'Top Lehigh Valley Homes';
 const FROM_DOMAIN = 'toplehighvalleyhomes.com';
 

@@ -10,7 +10,7 @@ AGENT = {
     "team": "The Eric T. Neith Team",
     "cell": "484-547-8259",
     "office": "888-397-7352",
-    "email": "sdavies.realestate@gmail.com",
+    "email": "shahla@toplehighvalleyhomes.com",
     "street": "1306 Hamilton St, 2nd Floor",
     "city": "Allentown",
     "state": "PA",

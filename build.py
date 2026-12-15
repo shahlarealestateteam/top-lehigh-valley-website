@@ -742,7 +742,7 @@ def build_checklists():
         body = page_hero(f'<a href="/resources.html">Resources</a> / Checklist', c["title"], c["desc"]) + f'''
 <section><div class="wrap narrow prose"><div class="btns no-print" style="margin-bottom:2rem"><button class="btn btn-dark" type="button" onclick="window.print()">Print this checklist</button><a class="btn btn-outline" href="/contact.html">Get help with your move</a></div>
 {groups}
-<p class="print-foot">{A["name"]}, {A["title"]} · {A["brokerage"]} · Cell {A["cell"]} · Office {A["office"]} · {A["email"]} · toplehighvalleyhomes.com</p>
+<p class="print-foot">{A["name"]}, {A["title"]} · {A["brokerage"]} · Cell {A["cell"]} · Office {A["office"]} · <a href="mailto:{A["email"]}">{A["email"]}</a> · toplehighvalleyhomes.com</p>
 <p><em>General information, not legal or financial advice.</em></p></div></section>{cta_band()}'''
         page(f"resources/{c['slug']}.html", f"{c['title']} | Shahla Davies, REALTOR®", c["desc"], body, active="/resources.html")
 

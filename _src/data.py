@@ -17,7 +17,10 @@ AGENT = {
     "zip": "18102",
     "exp_site": "https://shahladavies.exprealty.com/",
     "google_profile": "https://share.google/T0n7nGEnEhdpYwefN",
-    "google_review": "https://g.page/r/CYZmOkEJjnH7EBM/review",
+    # Leave "" to hide "Leave a Google review" until the Google Business Profile is verified.
+    # To turn the link back on, set this to:
+    # "https://g.page/r/CYZmOkEJjnH7EBM/review"
+    "google_review": "",
     "zillow": "https://www.zillow.com/profile/ShahlaDavies",
 }
 
@@ -153,6 +156,31 @@ SPECIALTIES = [
                 "Commute planning for I-78, Route 22 and Route 33", "Trusted local vendor list"]},
 ]
 
+# Official school-district websites. A name in the community pages is linked only when its URL is set.
+# Leave a URL as "" to show that name as plain text (use this if an official site cannot be confirmed).
+SCHOOL_DISTRICTS = [
+    ("Nazareth Area School District", "https://www.nazarethasd.org/"),
+    ("Nazareth Area SD", "https://www.nazarethasd.org/"),
+    ("Easton Area School District", "https://www.eastonsd.org/"),
+    ("Easton Area SD", "https://www.eastonsd.org/"),
+    ("Wilson Area", "https://www.wilsonareasd.org/"),
+    ("Phillipsburg (NJ)", "https://www.pburgsd.net/"),
+    ("Allentown School District", "https://www.allentownsd.org/"),
+    ("Bethlehem Area School District", "https://www.basdschools.org/"),
+    ("Bethlehem Area SD", "https://www.basdschools.org/"),
+    ("Northampton Area School District", "https://www.nasdschools.org/"),
+    ("Northampton Area SD", "https://www.nasdschools.org/"),
+    ("Northampton Area", "https://www.nasdschools.org/"),
+    ("Saucon Valley", "https://www.svpanthers.org/"),
+    ("Salisbury Township", "https://www.salisburysd.org/"),
+    ("Whitehall-Coplay", "https://www.whitehallcoplay.org/"),
+    ("East Stroudsburg", "https://www.esasd.net/"),
+    ("East Penn", "https://www.eastpennsd.org/"),
+    ("Pocono Mountain", "https://www.pmsd.org/"),
+    ("Parkland", "https://www.parklandsd.org/"),
+    ("Stroudsburg", "https://www.sburg.org/"),
+]
+
 COMMUNITIES = [
     {"slug": "nazareth", "schools": "Nazareth Area School District", "schools_text": "The borough and its surrounding townships, including Upper Nazareth, Lower Nazareth and Bushkill, are served by the Nazareth Area School District.", "map": "Nazareth, PA", "photo": {"url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/be/Gray_Cottage%2C_Nazareth_PA_01.JPG/1280px-Gray_Cottage%2C_Nazareth_PA_01.JPG", "alt": "The 1740 Gray Cottage in Nazareth, PA", "author": "Shuvaev", "license": "CC BY-SA 3.0", "link": "https://commons.wikimedia.org/wiki/File:Gray_Cottage,_Nazareth_PA_01.JPG"}, "name": "Nazareth", "county": "Northampton County",
      "tag": "Home base · Upper Nazareth Township",
@@ -164,7 +192,7 @@ COMMUNITIES = [
         ("Outdoors", "Nearby Jacobsburg Environmental Education Center offers trails, fishing and nature programs, and the surrounding farmland gives the area an open, green feel."),
      ],
      "facts": [("Northampton County", "County"), ("Route 33", "Main corridor"), ("Nazareth Area SD", "School district")]},
-    {"slug": "easton", "schools": "Easton Area School District", "schools_text": "The city of Easton, along with Forks Township, Palmer Township and is served largely by the Easton Area School District. Wilson Area and Phillipsburg (NJ) districts sit next door, so check the district for any specific address.", "map": "Easton, PA", "name": "Easton", "county": "Northampton County",
+    {"slug": "easton", "schools": "Easton Area School District", "schools_text": "The city of Easton, along with Forks Township and Palmer Township, is served largely by the Easton Area School District. Wilson Area and Phillipsburg (NJ) districts sit next door, so check the district for any specific address.", "map": "Easton, PA", "name": "Easton", "county": "Northampton County",
      "tag": "Where the Lehigh meets the Delaware",
      "intro": "Easton sits at the Forks of the Delaware, right across the river from New Jersey, with a walkable downtown and a strong arts and food scene.",
      "sections": [

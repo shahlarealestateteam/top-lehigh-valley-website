@@ -18,7 +18,7 @@ eXp Realty | The Eric T. Neith Team, at **toplehighvalleyhomes.com**.
 - sdavies.realestate@gmail.com
 - 1306 Hamilton St, 2nd Floor, Allentown, PA 18102
 - Brokerage name and office number in the footer; Equal Housing Opportunity logo; REALTOR® mark.
-- Google reviews: https://g.page/r/CYZmOkEJjnH7EBM/review · Google profile: https://share.google/T0n7nGEnEhdpYwefN
+- Google reviews: hidden until the Google Business Profile is verified. Leave `google_review` empty in `_src/data.py` to hide the link. To turn it on, set it to https://g.page/r/CYZmOkEJjnH7EBM/review. Google profile: https://share.google/T0n7nGEnEhdpYwefN
 - eXp agent site: https://shahladavies.exprealty.com/
 
 ## Positioning
@@ -43,7 +43,7 @@ Building lots & land · First-time buyers · Relocation to the Lehigh Valley
 5. Video spotlight: home tours and market updates (placeholders until videos exist)
 6. Credentials and affiliations strip
 7. Shahla's story + "Meet Shahla" button
-8. Client reviews: link to Google reviews (real reviews only, embed widget later)
+8. Client reviews: Zillow reviews on the page (real reviews only). The Google review button stays hidden until `google_review` is set in `_src/data.py`.
 9. Lehigh Valley market snapshot (Greater Lehigh Valley REALTORS® figures)
 10. Communities grid: Nazareth, Easton, Allentown, Bethlehem
 11. FAQ (for SEO, with FAQ schema)

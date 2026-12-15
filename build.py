@@ -19,6 +19,47 @@ VERSION = hashlib.md5((open(os.path.join(ROOT, "assets/css/site.css"), "rb").rea
 def img_exists(rel):
     return os.path.isfile(os.path.join(ROOT, rel.lstrip("/")))
 
+def google_review_link(text, cls=""):
+    """Render the review link only when google_review is set."""
+    url = (A.get("google_review") or "").strip()
+    if not url:
+        return ""
+    class_attr = f' class="{cls}"' if cls else ""
+    return f'<a{class_attr} href="{e(url)}" target="_blank" rel="noopener">{text}</a>'
+
+def link_districts(text):
+    """Link school-district names whose official URL is set. Other text stays plain."""
+    if not text:
+        return ""
+    names = [(name, url.strip()) for name, url in SCHOOL_DISTRICTS if name and (url or "").strip()]
+    names.sort(key=lambda item: len(item[0]), reverse=True)
+    occupied = [False] * len(text)
+    matches = []
+    for name, url in names:
+        start = 0
+        while True:
+            i = text.find(name, start)
+            if i < 0:
+                break
+            end = i + len(name)
+            before = text[i - 1] if i else ""
+            after = text[end] if end < len(text) else ""
+            bounded = (not before or not before.isalnum()) and (not after or not after.isalnum())
+            if bounded and not any(occupied[i:end]):
+                for j in range(i, end):
+                    occupied[j] = True
+                matches.append((i, end, name, url))
+            start = i + 1
+    matches.sort()
+    out = []
+    pos = 0
+    for i, j, name, url in matches:
+        out.append(e(text[pos:i]))
+        out.append(f'<a href="{e(url)}" target="_blank" rel="noopener">{e(name)}</a>')
+        pos = j
+    out.append(e(text[pos:]))
+    return "".join(out)
+
 # ---------------------------------------------------------------- icons
 ICONS = {
  "key": '<path d="M15 7a4 4 0 1 1-3.5 6l-7.5 7.5H2v-2.5L9.5 10.5A4 4 0 0 1 15 7z"/><circle cx="16" cy="8" r="1"/>',
@@ -109,6 +150,8 @@ def header(active, transparent):
 def footer():
     comm = "".join(f'<li><a href="/communities/{c["slug"]}.html">{c["name"]}</a></li>' for c in COMMUNITIES[:5])
     spec = "".join(f'<li><a href="/specialties.html#{s["slug"]}">{s["title"]}</a></li>' for s in SPECIALTIES[:5])
+    review = google_review_link("Leave a Google review")
+    review_li = f"<li>{review}</li>" if review else ""
     return f'''<footer class="site-footer">
   <div class="wrap">
     <div class="foot-grid">
@@ -125,7 +168,7 @@ def footer():
         <li><a href="mailto:{A["email"]}">{A["email"]}</a></li>
         <li>{A["street"]}<br>{A["city"]}, {A["state"]} {A["zip"]}</li>
         <li><a href="{A["zillow"]}" target="_blank" rel="noopener">Reviews on Zillow</a></li>
-        <li><a href="{A["google_review"]}" target="_blank" rel="noopener">Leave a Google review</a></li>
+        {review_li}
       </ul></div>
     </div>
     <div class="legal">
@@ -278,9 +321,10 @@ def reviews_block():
         cards.append(f'''<figure class="review reveal"><div class="stars" aria-label="5 out of 5 stars">★★★★★</div>{quote}
 <figcaption><cite>{e(r["name"])}</cite><span class="src">{(e(r["where"]) + " · ") if r.get("text") else ""}{e(r["date"])}</span>
 <span class="src">Verified review on <a href="{A["zillow"]}" target="_blank" rel="noopener">Zillow</a></span></figcaption></figure>''')
+    google_btn = google_review_link("Leave a Google review", "btn btn-outline")
     cta = f'''<div class="review-cta reveal" style="margin-top:28px"><p class="big"><strong>{RATING["score"]} ★</strong> on Zillow from {RATING["count"]} reviews</p>
 <div class="btns" style="justify-content:center"><a class="btn btn-dark" href="{A["zillow"]}" target="_blank" rel="noopener">Read the full reviews</a>
-<a class="btn btn-outline" href="{A["google_review"]}" target="_blank" rel="noopener">Leave a Google review</a></div></div>'''
+{google_btn}</div></div>'''
     return f'<div class="grid g2">{"".join(cards)}</div>{cta}'
 
 def market_block():
@@ -576,13 +620,17 @@ def guide_link(slug):
     p = next((q for q in load_posts() if q.get("specialty") == slug), None)
     return f'<a class="btn btn-outline" href="/blog/{p["slug"]}.html">Read the guide</a>' if p else ""
 
+DISCLAIMER = ('<div class="prose post-content"><p><em>This page is general information, not legal or financial advice. '
+              'Please talk with an attorney, CPA, or lender as appropriate for your situation.</em></p></div>')
+
 def build_specialties():
     secs = []
     for i, s in enumerate(SPECIALTIES):
         cls = "sec-cream" if i % 2 == 0 else ""
         body = "".join(f"<p>{p}</p>" for p in s["body"])
         pts = "".join(f"<li>{p}</li>" for p in s["points"])
-        secs.append(f'''<section class="{cls}" id="{s["slug"]}"><div class="wrap"><div class="split" style="align-items:start">
+        note = DISCLAIMER if s["slug"] in ("probate-estate", "divorce") else ""
+        secs.append(f'''<section class="{cls}" id="{s["slug"]}"><div class="wrap">{note}<div class="split" style="align-items:start">
 <div class="reveal">{icon(s["icon"], "icon")}<h2>{s["title"]}</h2>{body}</div>
 <div class="reveal"><h4>How I help</h4><ul class="checks">{pts}</ul><div class="btns"><a class="btn btn-dark" href="/contact.html">Talk with Shahla</a>{guide_link(s["slug"])}</div></div>
 </div></div></section>''')
@@ -636,14 +684,16 @@ def build_communities():
     for c in COMMUNITIES:
         bg, _alt = comm_photo(c)
         secs = "".join(f"<h2>{h}</h2><p>{t}</p>" for h, t in c["sections"])
-        facts = "".join(f"<div><strong>{a}</strong><span>{b}</span></div>" for a, b in c["facts"])
+        facts = "".join(
+            f"<div><strong>{link_districts(a) if b == 'School district' else a}</strong><span>{b}</span></div>"
+            for a, b in c["facts"])
         others = "".join(f'<li><a href="/communities/{o["slug"]}.html">{o["name"]}</a></li>' for o in COMMUNITIES if o is not c)
         faq = [(f"Do you help buyers and sellers in {c['name']}?", f"Yes. {c['name']} is one of the core communities I serve, and I can share recent sales and neighborhood insight for any street."),
                (f"How do I find out what my {c['name']} home is worth?", "Request a free home value on this site, or call or text " + A["cell"] + " (cell) or " + A["office"] + " (office).")]
         body = page_hero(f'<a href="/communities.html">Communities</a> / {c["name"]}', f'Living in {c["name"]}{"" if c["slug"]=="poconos" else ", PA"}', c["intro"], bg) + f'''
 <section><div class="wrap"><div class="split wide-left" style="align-items:start">
 <div class="prose reveal"><p class="eyebrow">{c["tag"]}</p><div class="facts">{facts}</div>{secs}
-<h2>Schools</h2><p>{c.get("schools_text","")}</p>
+<h2>Schools</h2><p>{link_districts(c.get("schools_text",""))}</p>
 <h2>Map</h2><div class="map-wrap"><iframe title="Map of {e(c["name"])}" src="https://maps.google.com/maps?q={c.get("map", c["name"] + ", PA").replace(" ","+")}&z=12&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
 <h2>Buying or selling in {c["name"]}?</h2><p>I can send you recent sales, set up a search for new {c["name"]} listings, or prepare a free value for your home.</p>
 <div class="btns"><a class="btn btn-dark" href="/buy.html#search">Search {c["name"]} homes</a><a class="btn btn-outline" href="/sell.html#valuation">What's my home worth?</a></div>

@@ -176,7 +176,7 @@ def footer():
       <div>
         <p><strong>{A["name"]}, {A["title"]}</strong> · {A["team"]} · <strong>{A["brokerage"]}</strong> · Brokerage office {A["office"]}. {A["street"]}, {A["city"]}, {A["state"]} {A["zip"]}.</p>
         <p>Equal Housing Opportunity. REALTOR® is a registered collective membership mark of the National Association of REALTORS®. Information on this website is deemed reliable but not guaranteed and should be independently verified. Listing photos and details shown for marketing of homes Shahla represented; sales data from public records and Zillow.</p>
-        <p>© <span data-year>{date.today().year}</span> {A["name"]} · <a href="/privacy.html">Privacy</a> · <a href="/sitemap.xml">Sitemap</a></p>
+        <p>© <span data-year>{date.today().year}</span> {A["name"]} · <a href="/privacy-policy">Privacy Policy</a> · <a href="/terms">Terms</a> · <a href="/sitemap.xml">Sitemap</a></p>
       </div>
     </div>
   </div>
@@ -198,8 +198,11 @@ def schema_agent():
         "knowsAbout": [s["title"] for s in SPECIALTIES],
     }
 
-def page(path, title, desc, body, active="", transparent=False, schema=None, img="/assets/img/og-shahla-davies.jpg", noindex=False):
-    url = SITE_URL + ("/" if path == "index.html" else "/" + (path[:-10] if path.endswith("/index.html") else path))
+def page(path, title, desc, body, active="", transparent=False, schema=None, img="/assets/img/og-shahla-davies.jpg", noindex=False, canonical=None):
+    if canonical:
+        url = canonical if canonical.startswith("http") else SITE_URL + (canonical if canonical.startswith("/") else "/" + canonical)
+    else:
+        url = SITE_URL + ("/" if path == "index.html" else "/" + (path[:-10] if path.endswith("/index.html") else path))
     depth_css = "/assets/css/site.css"
     ga = ""
     if GA4_ID:
@@ -367,7 +370,7 @@ def contact_form(kind="contact", heading="Send a message", button="Send message"
 <div><label for="f-phone-{kind}">Phone</label><input id="f-phone-{kind}" type="tel" name="phone" autocomplete="tel"></div>
 {extra}{interest}
 <div class="full"><label for="f-msg-{kind}">{'Anything else I should know?' if kind=='valuation' else 'Message'}</label><textarea id="f-msg-{kind}" name="message"></textarea></div>
-<p class="full consent">By sending, you agree that Shahla Davies may contact you by phone, text or email about your request. No spam, ever. See the <a href="/privacy.html">privacy policy</a>.</p>
+<p class="full consent">By sending, you agree that Shahla Davies may contact you by phone, text, or email about your request. Message frequency varies. Message and data rates may apply. Reply STOP to opt out at any time; reply HELP for help. Consent is not a condition of purchase. See the <a href="/privacy-policy">privacy policy</a> and <a href="/terms">terms</a>.</p>
 <div class="full"><button class="btn btn-gold" type="submit">{button}</button></div>
 <p class="form-status" role="status" aria-live="polite"></p>
 </form><script>document.querySelectorAll('input[name="page"]').forEach(function(i){{i.value=location.pathname}})</script>'''
@@ -739,7 +742,7 @@ def build_checklists():
         body = page_hero(f'<a href="/resources.html">Resources</a> / Checklist', c["title"], c["desc"]) + f'''
 <section><div class="wrap narrow prose"><div class="btns no-print" style="margin-bottom:2rem"><button class="btn btn-dark" type="button" onclick="window.print()">Print this checklist</button><a class="btn btn-outline" href="/contact.html">Get help with your move</a></div>
 {groups}
-<p class="print-foot">{A["name"]}, {A["title"]} · {A["brokerage"]} · Cell {A["cell"]} · Office {A["office"]} · {A["email"]} · toplehighvalleyhomes.com</p>
+<p class="print-foot">{A["name"]}, {A["title"]} · {A["brokerage"]} · Cell {A["cell"]} · Office {A["office"]} · <a href="mailto:{A["email"]}">{A["email"]}</a> · toplehighvalleyhomes.com</p>
 <p><em>General information, not legal or financial advice.</em></p></div></section>{cta_band()}'''
         page(f"resources/{c['slug']}.html", f"{c['title']} | Shahla Davies, REALTOR®", c["desc"], body, active="/resources.html")
 
@@ -796,7 +799,7 @@ f.addEventListener('input',run);run();}})();
 <div class="hp" aria-hidden="true"><label for="n-hp">Leave blank</label><input id="n-hp" name="company_website" tabindex="-1" autocomplete="off"></div>
 <div><label for="n-first">First name</label><input id="n-first" name="first_name" required autocomplete="given-name"></div>
 <div><label for="n-email">Email</label><input id="n-email" type="email" name="email" required autocomplete="email"></div>
-<p class="full consent">One email a month about life and real estate in the Lehigh Valley. Unsubscribe anytime. See the <a href="/privacy.html">privacy policy</a>.</p>
+<p class="full consent">One email a month about life and real estate in the Lehigh Valley. Unsubscribe anytime. See the <a href="/privacy-policy">privacy policy</a> and <a href="/terms">terms</a>.</p>
 <div class="full"><button class="btn btn-gold" type="submit">Subscribe</button></div><p class="form-status" role="status" aria-live="polite"></p>
 </form></div>
 <div class="reveal"><p class="eyebrow">Newsletter</p><h2>Monthly musings on life &amp; Lehigh Valley real estate.</h2>
@@ -816,19 +819,129 @@ def build_misc():
 <div class="btns" style="justify-content:center;margin-top:2rem"><a class="btn btn-dark" href="/">Back to home</a><a class="btn btn-outline" href="/communities.html">Explore communities</a></div></div></section>'''
     page("thank-you.html", "Thank You | Shahla Davies, REALTOR®", "Thanks for reaching out to Shahla Davies.", body, noindex=True)
 
-    body = page_hero("Privacy", "Privacy policy", "How information you share on this website is used.") + f'''
-<section><div class="wrap narrow prose">
-<p>When you submit a form on this website, the information you provide (such as your name, email, phone number, property address and message) is sent to {A["name"]} so she can respond to your request. It may be stored in her customer relationship management system to keep track of your conversation.</p>
-<p>Your information is not sold. It may be shared only with service providers who help respond to your request (for example, a lender or title company you ask to be introduced to) or when required by law.</p>
-<p>This website may use Google Analytics to understand how visitors use the site. Analytics collects general usage information, such as pages viewed, and does not identify you personally.</p>
-<p>You can ask to have your information updated or removed at any time by emailing <a href="mailto:{A["email"]}">{A["email"]}</a> or calling {A["office"]}.</p>
-<p>{A["name"]} is a licensed real estate salesperson with {A["brokerage"]}, {A["street"]}, {A["city"]}, {A["state"]} {A["zip"]}, office {A["office"]}.</p>
-<p><em>Last updated {date.today().strftime("%B %Y")}.</em></p></div></section>'''
-    page("privacy.html", "Privacy Policy | Shahla Davies, REALTOR®", "Privacy policy for toplehighvalleyhomes.com.", body)
-
     body = page_hero("Not found", "This page has moved.", "The page you're looking for isn't here, but your next home might be.") + '''
 <section><div class="wrap narrow center"><div class="btns" style="justify-content:center"><a class="btn btn-dark" href="/">Go to home page</a><a class="btn btn-outline" href="/buy.html#search">Search homes</a></div></div></section>'''
     page("404.html", "Page Not Found | Shahla Davies, REALTOR®", "Page not found.", body, noindex=True)
+
+def legal_card():
+    """Name, brokerage, address, and both phone numbers, kept together."""
+    L = LEGAL
+    return f'''<p><strong>{L["entity"]}</strong><br>
+{L["person"]}<br>
+{L["street"]}<br>
+Cell <a href="tel:+1{A["cell"].replace("-","")}">{A["cell"]}</a> · Office <a href="tel:+1{A["office"].replace("-","")}">{A["office"]}</a><br>
+<a href="mailto:{A["email"]}">{A["email"]}</a></p>'''
+
+def build_legal():
+    """Public privacy policy and terms. Text is in the HTML, with no login."""
+    L = LEGAL
+    card = legal_card()
+    phones = f'cell {A["cell"]} and office {A["office"]}'
+    privacy = page_hero("Privacy policy", "Privacy policy",
+        "How MRK 548 LLC d/b/a Shahla Davies, eXp Realty handles information you share.") + f'''
+<section><div class="wrap narrow prose">
+<p><strong>Effective date: {L["effective"]}</strong></p>
+<p>This policy describes how {L["entity"]} handles information collected on toplehighvalleyhomes.com and through texts, email, and phone calls. {L["person"]}. eXp Realty, LLC is the brokerage. This page is public. You do not need an account to read it.</p>
+<p>The description below is general information about this website. It is not legal advice.</p>
+
+<h2>Information we collect</h2>
+<p>We collect information you choose to give us:</p>
+<ul>
+<li>Your name</li>
+<li>Your email address</li>
+<li>Your phone number</li>
+<li>Property information you submit on a form, such as an address, city, ZIP code, bedrooms, bathrooms, timing, and what you are interested in</li>
+<li>Messages you send through a form, by text, by email, or by phone</li>
+<li>The page address of the form you submitted, so we know where you wrote from</li>
+</ul>
+<p>If you submit a form, the server may briefly keep the internet address (IP address) of that submission to slow down repeated spam. That address is not included in the message Shahla receives.</p>
+<p>There is no account to create on this website.</p>
+
+<h2>How we use information</h2>
+<p>We use this information to:</p>
+<ul>
+<li>Respond to you</li>
+<li>Provide real estate services</li>
+<li>Send appointment and transaction updates</li>
+<li>Send reminders about those appointments and transactions</li>
+<li>Keep a record of the conversation so we can follow through</li>
+</ul>
+<p>We do not sell your information.</p>
+
+<h2>Service providers and other sharing</h2>
+<p>Follow Up Boss is the customer relationship system. When that connection is turned on, inquiries from this website are stored there so Shahla can keep track of your conversation. Follow Up Boss is a service provider working for us.</p>
+<p>Twilio is the messaging provider for text messages. Messages in the program {L["sms_program"]} are sent and received with Twilio's help. Twilio is a service provider working for us.</p>
+<p>We may also share information with a lender, title company, or other professional when you ask us to make that introduction, and we may share information when the law requires it.</p>
+<p>{L["sms_no_share"]}</p>
+
+<h2>Cookies and analytics</h2>
+<p>This website does not set its own cookies, does not use advertising cookies, and does not run a web analytics tool. Pages load typefaces from Google Fonts, so your browser contacts Google to display the lettering. We do not use that request to advertise to you. If analytics is added later, this policy will be updated first.</p>
+
+<h2>How long we keep information</h2>
+<p>We keep information for as long as we need it to answer you, provide real estate services, complete a transaction, and keep ordinary business records. When we no longer need it, we delete it or remove details that identify you. You can ask us to delete information we are not required to keep.</p>
+
+<h2>How we protect information</h2>
+<p>Pages and forms on this website use an encrypted connection (HTTPS). Access to email and to Follow Up Boss is limited to Shahla and people who help her serve clients. No way of sending or storing information is perfect.</p>
+
+<h2>Your choices</h2>
+<p>You can ask us to correct or delete your information, or to stop contacting you, by email or by phone at {phones}. For text messages, reply STOP to opt out at any time, and reply HELP for help. To leave the monthly email newsletter, use the unsubscribe link in the email or write to us. You can also choose not to fill out a form.</p>
+<p>Text message terms are on the <a href="/terms#sms">terms page</a>.</p>
+
+<h2>Children</h2>
+<p>This website is for adults who are asking about buying or selling a home. We do not knowingly collect information from children under 13. If you believe a child has sent us information, contact us and we will delete it.</p>
+
+<h2>Changes to this policy</h2>
+<p>We may update this policy from time to time. When we do, the effective date at the top of the page will change.</p>
+
+<h2>Contact us</h2>
+{card}
+<p>Questions about this policy are welcome by email at <a href="mailto:{A["email"]}">{A["email"]}</a>, or by phone at {phones}.</p>
+<p>Please also read the <a href="/terms">terms and conditions</a>.</p>
+</div></section>'''
+    page("privacy-policy.html", "Privacy Policy | Shahla Davies, eXp Realty",
+         "Privacy policy for toplehighvalleyhomes.com. How MRK 548 LLC d/b/a Shahla Davies, eXp Realty uses information from forms, texts, email, and calls.",
+         privacy, canonical="/privacy-policy")
+
+    terms = page_hero("Terms", "Terms and conditions",
+        "Website terms and text message terms for Shahla Davies, eXp Realty.") + f'''
+<section><div class="wrap narrow prose">
+<p><strong>Effective date: {L["effective"]}</strong></p>
+<p>These terms cover your use of toplehighvalleyhomes.com and text messages from {L["entity"]}. {L["person"]}. eXp Realty, LLC is the brokerage, and its name appears throughout this website. This page is public. You do not need an account to read it.</p>
+
+<h2>Using this website</h2>
+<p>You are welcome to use this website to learn about homes and neighborhoods and to contact Shahla about real estate. Please use it in good faith. Do not try to disrupt the site, break into it, or use it to send spam or anything unlawful.</p>
+<p>Pages may be added, updated, or removed, and the site may sometimes be unavailable.</p>
+
+<h2>Listing information</h2>
+<p>Prices, photos, home details, sold prices, and market figures on this website are general information. They can contain errors, they can change, and they can be out of date. A home shown here may already be sold, under contract, or no longer available. Please verify anything that matters before you rely on it. Photos and notes about past sales are for marketing homes Shahla represented.</p>
+<p>There is no warranty on listing information on this website.</p>
+
+<h2>Not legal, tax, or financial advice</h2>
+<p>Nothing on this website is legal advice, tax advice, or financial advice. Articles, checklists, the mortgage calculator, and market notes are general information. They are not a substitute for your own attorney, tax professional, lender, or financial advisor. A real estate decision depends on your own situation.</p>
+
+<h2 id="sms">SMS / Text Messaging Terms</h2>
+<p><strong>Program name:</strong> {L["sms_program"]}</p>
+<p><strong>Description:</strong> The program sends real estate updates, appointment and transaction reminders, and alerts.</p>
+<p><strong>How you opt in:</strong> You opt in by giving your mobile number to Shahla Davies and agreeing to receive text messages. On this website, that is what happens when you submit a contact form, a home value form, or another form that says she may contact you by phone, text, or email, and you include your phone number. You can also opt in by texting her and asking for messages, or by telling her on a call or by email that you want text updates. Please read these terms and the <a href="/privacy-policy">privacy policy</a> before you opt in.</p>
+<p>Message frequency varies.</p>
+<p>Message and data rates may apply.</p>
+<p>Reply STOP to opt out at any time; reply HELP for help.</p>
+<p>After you reply STOP, no further text messages will be sent unless you opt in again. If you need help, reply HELP or contact us at {phones}, or email <a href="mailto:{A["email"]}">{A["email"]}</a>.</p>
+<p>Carriers are not liable for delayed or undelivered messages.</p>
+<p>Consent is not a condition of purchase. You can buy or sell a home with Shahla whether or not you agree to receive text messages.</p>
+<p>{L["sms_no_share"]}</p>
+
+<h2>Changes to these terms</h2>
+<p>We may update these terms from time to time. When we do, the effective date at the top of the page will change.</p>
+
+<h2>Contact</h2>
+{card}
+<p>Questions about these terms or about text messages: email <a href="mailto:{A["email"]}">{A["email"]}</a>, or call {phones}.</p>
+<p>The <a href="/privacy-policy">privacy policy</a> explains how information is handled.</p>
+</div></section>'''
+    page("terms.html", "Terms and Conditions | Shahla Davies, eXp Realty",
+         "Terms for toplehighvalleyhomes.com and the Shahla Davies, eXp Realty Text Alerts program, including SMS terms.",
+         terms, canonical="/terms")
 
 def build_llms():
     lines = [
@@ -849,6 +962,8 @@ def build_llms():
         f"- [Properties]({SITE_URL}/properties.html): recently sold homes and sales history",
         f"- [Blog]({SITE_URL}/blog/): guides on inherited homes, downsizing, divorce and VA loans",
         f"- [Contact]({SITE_URL}/contact.html): phone, email and message form",
+        f"- [Privacy policy]({SITE_URL}/privacy-policy): how information from forms, texts, email, and calls is used",
+        f"- [Terms and conditions]({SITE_URL}/terms): website terms and SMS / text messaging terms",
         "",
         "## Communities",
     ] + [f"- [{c['name']}, PA]({SITE_URL}/communities/{c['slug']}.html): {c['intro']}" for c in COMMUNITIES] + [
@@ -953,5 +1068,5 @@ def build_seo():
 
 if __name__ == "__main__":
     build_home(); build_about(); build_buy(); build_sell(); build_specialties(); build_properties()
-    build_communities(); build_blog(); build_resources(); build_contact(); build_misc(); build_seo()
+    build_communities(); build_blog(); build_resources(); build_contact(); build_misc(); build_legal(); build_seo()
     print(f"Built {len(PAGES)} indexable pages.")

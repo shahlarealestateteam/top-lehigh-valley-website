@@ -15,7 +15,7 @@ eXp Realty | The Eric T. Neith Team, at **toplehighvalleyhomes.com**.
 ## Contact & compliance (must appear site-wide)
 - Shahla Davies, MBA, REALTOR® — eXp Realty, LLC | The Eric T. Neith Team
 - Cell 484-547-8259 **and** Office 888-397-7352. Whenever the cell number appears, the office number appears too.
-- sdavies.realestate@gmail.com
+- shahla@toplehighvalleyhomes.com
 - 1306 Hamilton St, 2nd Floor, Allentown, PA 18102
 - Brokerage name and office number in the footer; Equal Housing Opportunity logo; REALTOR® mark.
 - Google reviews: hidden until the Google Business Profile is verified. Leave `google_review` empty in `_src/data.py` to hide the link. To turn it on, set it to https://g.page/r/CYZmOkEJjnH7EBM/review. Google profile: https://share.google/T0n7nGEnEhdpYwefN
@@ -58,7 +58,7 @@ Building lots & land · First-time buyers · Relocation to the Lehigh Valley
 - Communities (each with schools + map): Nazareth, Easton, Allentown, Bethlehem, Upper Nazareth Twp, Lower Nazareth Twp, Bath, Palmer Twp, Forks Twp, Bethlehem Twp, the Poconos
 - Blog (/blog/): posts are Markdown files in `_src/posts/` (front matter: title, description, date, category, specialty, image). Starter posts: inherited homes, downsizing/55+, divorce, VA loans
 - Resource library: articles, printable checklists (executor home sale, downsizing planner), mortgage calculator, market update, YouTube, newsletter sign-up
-- Contact, Thank-you, Privacy, 404
+- Contact, Thank-you, Privacy Policy (`/privacy-policy` and `/privacy-policy.html`), Terms (`/terms` and `/terms.html`, including SMS terms), 404
 
 ## Brand (luxury refresh, Dec 2026)
 - Palette from Shahla's color board: Rich Navy #001F3F (dark surfaces, with navy-to-blue gradients), Bright Blue #0074D9 (buttons, accents on light),
@@ -71,7 +71,7 @@ Building lots & land · First-time buyers · Relocation to the Lehigh Valley
 
 ## Functionality
 - Lead forms (contact, home valuation) post to `forms/submit.php`, which emails
-  sdavies.realestate@gmail.com and, once an API key is added, creates the lead in Follow Up Boss.
+  shahla@toplehighvalleyhomes.com and, once an API key is added, creates the lead in Follow Up Boss.
   The API key lives in `fub-config.php` *above* `public_html`, never in the repo.
 - Search Homes page and listing blocks built with placeholders so an IDX feed
   (Greater Lehigh Valley REALTORS® MLS via eXp/BoldTrail or another IDX vendor) can be dropped in without a redesign.

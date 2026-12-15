@@ -10,7 +10,7 @@ AGENT = {
     "team": "The Eric T. Neith Team",
     "cell": "484-547-8259",
     "office": "888-397-7352",
-    "email": "sdavies.realestate@gmail.com",
+    "email": "shahla@toplehighvalleyhomes.com",
     "street": "1306 Hamilton St, 2nd Floor",
     "city": "Allentown",
     "state": "PA",
@@ -22,6 +22,20 @@ AGENT = {
     # "https://g.page/r/CYZmOkEJjnH7EBM/review"
     "google_review": "",
     "zillow": "https://www.zillow.com/profile/ShahlaDavies",
+}
+
+# Public legal pages (privacy policy and terms). The SMS sentence is the wording
+# Twilio checks for. Keep it whole.
+LEGAL = {
+    "entity": "MRK 548 LLC d/b/a Shahla Davies, eXp Realty",
+    "person": "Shahla Davies, MBA, REALTOR®, eXp Realty, LLC, The Eric T. Neith Team",
+    "street": "1306 Hamilton Street, 2nd Floor, Allentown, PA 18102",
+    "effective": "December 15, 2026",
+    "sms_program": "Shahla Davies, eXp Realty Text Alerts",
+    "sms_no_share": (
+        "No mobile information will be shared with third parties or affiliates for marketing or promotional purposes. "
+        "All the above categories exclude text messaging originator opt-in data and consent; this information will not be shared with any third parties."
+    ),
 }
 
 SOCIAL = [

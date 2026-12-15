@@ -9,7 +9,7 @@ Hosted on Hostinger, auto-deployed from this repo's `main` branch into `public_h
 3. Commit and push to `main`. Hostinger pulls the update automatically.
 
 ## Lead forms
-`forms/submit.php` emails leads to sdavies.realestate@gmail.com. To also send leads to Follow Up Boss,
+`forms/submit.php` emails leads to shahla@toplehighvalleyhomes.com. To also send leads to Follow Up Boss,
 create `fub-config.php` on the server **one folder above `public_html`** (never commit it):
 
 ```php

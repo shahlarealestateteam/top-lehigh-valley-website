@@ -535,7 +535,7 @@ def build_about():
 <div class="reveal prose"><p class="eyebrow">My story</p><h2 style="margin-top:0">Business experience. Hometown heart.</h2>
 <p>I was born and raised in the Lehigh Valley. After graduating from the University of Pittsburgh and earning my MBA at William &amp; Mary's business school, I spent 22 years in financial services and technology, including time in Silicon Valley.</p>
 <p>That career taught me to analyze data, manage complex projects and communicate clearly under pressure. Real estate let me use those skills for something more personal: helping people through some of the biggest decisions of their lives, in the place I call home.</p>
-<p>Today I live in Upper Nazareth Township and serve buyers and sellers throughout the Lehigh Valley, plus the Poconos and Berks and Bucks counties. I'm proud to be part of The Eric T. Neith Team at eXp Realty.</p>
+<p>Today I live in Catasauqua and serve buyers and sellers throughout the Lehigh Valley, plus the Poconos and Berks and Bucks counties. I'm proud to be part of The Eric T. Neith Team at eXp Realty.</p>
 <h3>What working with me looks like</h3>
 <ul class="checks"><li>A written plan for your sale or purchase, with timelines and costs up front</li>
 <li>Pricing and offers backed by real market data</li><li>Fast, honest communication by phone, text or email</li>
@@ -554,7 +554,7 @@ def build_about():
 
 <section class="sec-cream"><div class="wrap"><div class="split">
 <div class="reveal"><img src="/assets/img/shahla-davies-with-huskies.webp" alt="Illustration of Shahla Davies at her desk with her two huskies" loading="lazy" width="1400" height="933"></div>
-<div class="reveal"><p class="eyebrow">Beyond real estate</p><h2>Life at home in Nazareth.</h2>
+<div class="reveal"><p class="eyebrow">Beyond real estate</p><h2>Life at home in Catasauqua.</h2>
 <p>When I'm not with clients, you'll usually find me out with my two huskies, exploring the trails and small towns that make the Lehigh Valley such a great place to live. I love sharing local favorites with clients who are new to the area.</p></div>
 </div></div></section>
 

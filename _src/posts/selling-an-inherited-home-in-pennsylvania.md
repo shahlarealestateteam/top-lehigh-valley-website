@@ -1,66 +1,73 @@
 ---
-title: Selling an Inherited Home in Pennsylvania: A Step-by-Step Guide for Executors
-description: How executors sell an inherited house in Pennsylvania, from Letters Testamentary to closing, with tips for Lehigh Valley estates.
-date: 2026-12-10
+title: Selling an Inherited Home in Pennsylvania: Probate Basics
+description: Inherited a home in PA? Learn the probate basics for Lehigh Valley heirs: who can sell, letters testamentary, inheritance tax, and selling as-is or prepped.
+date: 2026-12-22
 category: Probate & Estates
 specialty: probate-estate
-image: /assets/img/shahla-davies-stone-farmhouse-steps.webp
+image: /assets/img/shahla-davies-red-barn.webp
 ---
 
-If you've been named executor of a loved one's estate, the house is often the biggest and most emotional piece of the job. The good news is that selling an inherited home in Pennsylvania follows a clear order of steps. Here is how it usually works, in plain English.
+A plain-language guide for heirs and executors who need to understand the process before the house goes on the market.
 
-## 1. Get the legal authority to sell
+Losing someone is hard enough without a pile of paperwork on top of it. If you have inherited a home in Pennsylvania, or you are the one named to handle the estate, you may be wondering who is allowed to sell it, when you can start, and what has to happen first. Here are the probate basics in plain words.
 
-Before anyone can list or sign for the house, the estate needs a personal representative with legal authority. In Pennsylvania, that comes from the **Register of Wills** in the county where your loved one lived, such as Northampton or Lehigh County.
+## 7 things to know before you sell
 
-- If there is a will, the named executor receives **Letters Testamentary**.
-- If there is no will, the court appoints an administrator, who receives **Letters of Administration**.
+### 1. What probate actually is
 
-Until you have those letters, you can prepare the house, but you can't sign a sales agreement on the estate's behalf.
+Probate is the legal process of settling a person's estate after they die. It covers proving the will (if there is one), naming the person in charge, paying debts and taxes, and passing what is left to the heirs. If the person left a will, that person in charge is usually called the **executor**. If there is no will, an **administrator** is appointed. Both are often called the **personal representative**.
 
-## 2. Secure and protect the property
+### 2. Where to start: the Register of Wills
 
-An empty house needs attention right away.
+In Pennsylvania, an estate is usually opened with the **Register of Wills** in the county where the person lived. The Register reviews the paperwork and, if everything is in order, issues documents that show who has authority to act for the estate. For an executor, these are called **letters testamentary**. For an administrator, they are called **letters of administration**. Think of them as the official proof that you are the person in charge.
 
-- **Call the homeowner's insurance company.** Many policies change once a home is vacant, so ask what coverage the estate needs.
-- **Keep the utilities on** so the heat, water and electricity protect the home and allow showings and inspections.
-- **Change the locks** if you aren't sure who has keys, and keep a record of who goes in and out.
-- **Gather paperwork**, including the deed, mortgage statements, tax bills and any recent repair receipts.
+### 3. Who can sign the listing and sale agreements
 
-## 3. Understand Pennsylvania inheritance tax
+In general, the personal representative is the one with authority to sign a listing agreement and an agreement of sale for an estate home. If there are several heirs, they do not all automatically have the power to sign. Depending on the will, how the title was held, and whether the house was left to a specific person, others may need to agree or sign as well. Ask the estate attorney to confirm who must sign before anything is put in writing.
 
-Pennsylvania charges an inheritance tax on what heirs receive, and the rate depends on the relationship:
+### 4. Can you list before the letters are granted?
 
-- **0%** for a surviving spouse
-- **4.5%** for children, grandchildren and other direct descendants
-- **12%** for siblings
-- **15%** for most other heirs
+Often, some early work can begin while the estate is being opened, such as touring the home, talking about price, and planning cleanout and repairs. Signing a listing agreement and putting the home on the market is different, and it generally depends on the personal representative having legal authority. Rules and title company requirements can vary, so check with the estate attorney before you sign or list.
 
-The return is generally due within nine months of the date of death, and there is a 5% discount on tax paid within three months. Your estate attorney or accountant will handle the details, but it helps to know this when planning the timing of a sale.
+### 5. Pennsylvania inheritance tax is part of the picture
 
-## 4. Decide: sell as-is or prepare the home?
+Pennsylvania has an **inheritance tax**, a state tax on what is passed to heirs. The rate depends on how the heir was related to the person who died. There is also a filing deadline, and paying early may earn a discount. The tax can affect how the sale closes, so bring it up early with the estate attorney and a CPA.
 
-Many estate homes haven't been updated in years. You have two broad choices:
+### 6. Secure the house and check the insurance
 
-- **Sell as-is.** Less work and faster, which helps when heirs live far away. The price reflects the condition.
-- **Clean out and make light updates.** A clean-out, fresh paint and a few repairs can bring a noticeably higher price.
+An empty house needs attention. Change or collect the keys, keep the utilities on so pipes do not freeze in winter, forward the mail, and check on the property regularly. Call the insurance company soon, because many homeowners policies limit or change coverage once a home has been vacant for a certain time. Ask about a vacant home policy if needed.
 
-I'll walk the house with you and show what recent sales nearby suggest for each path, so the family can decide with real numbers.
+### 7. Get the heirs on the same page, then decide: as-is or prep
 
-## 5. Clean out the house
+When siblings or other co-heirs share an interest, disagreements about price, timing, or belongings can slow everything down. An early family conversation, and sometimes a written agreement through the attorney, helps. Then decide whether to sell **as-is** (little or no work before listing) or to **prep** the home with cleaning, repairs, or updates. As-is can be faster and simpler. Prepping may bring a higher price, but it costs time and money. A pricing comparison based on the home's condition can help you choose.
 
-Sorting a lifetime of belongings is often the hardest part. Families usually set aside keepsakes first, then use an estate sale company, donation pickups and a clean-out crew for the rest. I can connect you with trusted local help.
+## Good to know: step-up in basis
 
-## 6. Price, list and sell
+When someone inherits a home, its tax value for capital gains purposes may be adjusted to its value on the date of death. This is often called a **step-up in basis**. It can matter a lot when the home is sold. How it applies to your situation is a question for your CPA.
 
-From here, the sale works much like any other, with a few estate-specific points:
+> You do not have to figure out probate alone. Get the right people in place early, keep the heirs talking, and take it one step at a time.
 
-- **Disclosures.** Pennsylvania's seller disclosure rules include an exemption for some sales by fiduciaries settling an estate. An executor who never lived in the home still needs to share known problems, so ask your attorney what applies.
-- **Communication.** I keep every heir and the attorney updated so decisions don't stall.
-- **Closing.** Sale proceeds go to the estate, not directly to individual heirs, and are distributed as part of settling the estate.
+## Not sure where to start?
 
-## You don't have to do this alone
+I help heirs and executors across the Lehigh Valley understand the steps of selling an inherited home, from the first walkthrough to closing. I also work with estate planning attorneys who can guide the legal side.
 
-Settling an estate is a lot to carry while you're grieving. I work alongside executors, families and estate attorneys across the Lehigh Valley to keep the process organized, respectful and on schedule.
+<p class="btns"><a class="btn btn-gold" href="tel:+14845478259">Call or text 484-547-8259</a><a class="btn btn-outline" href="tel:+18883977352">Office 888-397-7352</a></p>
 
-*This article is general information, not legal or tax advice. Please consult a Pennsylvania estate attorney or tax professional about your situation.*
+## Clearing out a lifetime of belongings
+
+Sorting a loved one's home is often the most emotional part. A simple approach helps:
+
+- **Start with paperwork.** Look for the will, deeds, insurance policies, and financial records first, and keep them safe.
+- **Give heirs time to choose keepsakes.** Agree on a fair way to divide personal items before donating or selling anything.
+- **Plan the rest in batches.** Set aside items to keep, donate, sell, or haul away. Estate sale companies and donation pickups can take some of the load off.
+- **Keep records.** Save receipts for cleanout, repairs, and upkeep. The estate attorney or CPA may need them.
+
+## Thinking about selling an inherited home?
+
+Call or text me for a no-pressure conversation about your options, your timeline, and what the home might sell for as-is or prepped.
+
+<p class="btns"><a class="btn btn-gold" href="tel:+14845478259">Call or text 484-547-8259</a><a class="btn btn-outline" href="tel:+18883977352">Office 888-397-7352</a></p>
+
+**Shahla Davies, REALTOR®, eXp Realty | The Eric T. Neith Team**
+
+*This is general information, not legal or financial advice. Every estate is different. Please talk with an estate attorney, a CPA, and your insurance agent about your situation.*

@@ -24,7 +24,7 @@ eXp Realty | The Eric T. Neith Team, at **toplehighvalleyhomes.com**.
 ## Positioning
 A Lehigh Valley native with an MBA (William & Mary) and 22 years in financial services and tech,
 including Silicon Valley, who brings business-level strategy, data and calm guidance to life's big moves.
-Home base: Nazareth / Upper Nazareth Township.
+Home: Catasauqua, PA. Market area: the Lehigh Valley.
 
 ## Service area
 Primary: Nazareth, Easton, Allentown, Bethlehem, the wider Lehigh Valley, PA.

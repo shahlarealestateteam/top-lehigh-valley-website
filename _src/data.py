@@ -197,8 +197,8 @@ SCHOOL_DISTRICTS = [
 
 COMMUNITIES = [
     {"slug": "nazareth", "schools": "Nazareth Area School District", "schools_text": "The borough and its surrounding townships, including Upper Nazareth, Lower Nazareth and Bushkill, are served by the Nazareth Area School District.", "map": "Nazareth, PA", "photo": {"url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/be/Gray_Cottage%2C_Nazareth_PA_01.JPG/1280px-Gray_Cottage%2C_Nazareth_PA_01.JPG", "alt": "The 1740 Gray Cottage in Nazareth, PA", "author": "Shuvaev", "license": "CC BY-SA 3.0", "link": "https://commons.wikimedia.org/wiki/File:Gray_Cottage,_Nazareth_PA_01.JPG"}, "name": "Nazareth", "county": "Northampton County",
-     "tag": "Home base · Upper Nazareth Township",
-     "intro": "Nazareth is where I live and work. It pairs a classic small-town center with easy access to Route 33 and the rest of the Lehigh Valley.",
+     "tag": "Small-town charm with Route 33 access",
+     "intro": "Nazareth pairs a classic small-town center with easy access to Route 33 and the rest of the Lehigh Valley.",
      "sections": [
         ("Small-town character", "Founded by Moravian settlers in the 1740s, the Borough of Nazareth still centers on its traditional town square, local shops and community events. It's also the long-time home of C.F. Martin & Co., the guitar maker whose factory and museum draw visitors from around the world."),
         ("Neighborhoods and homes", "Buyers here find everything from historic borough homes to newer single-family neighborhoods and townhomes in Upper Nazareth, Lower Nazareth and Bushkill townships. Many homes offer more yard and space than you'll find closer to the cities."),
@@ -241,13 +241,13 @@ COMMUNITIES = [
 # More communities (no hero photo yet; the card shows the town initial)
 COMMUNITIES += [
     {"slug": "upper-nazareth-township", "name": "Upper Nazareth Township", "county": "Northampton County",
-     "tag": "Shahla's home township", "schools": "Nazareth Area School District", "map": "Upper Nazareth Township, PA",
+     "tag": "Room to spread out north of Nazareth", "schools": "Nazareth Area School District", "map": "Upper Nazareth Township, PA",
      "schools_text": "Upper Nazareth Township is served by the Nazareth Area School District.",
      "intro": "Upper Nazareth Township sits just north of the Borough of Nazareth, pairing newer neighborhoods and open farmland with a quick drive to town.",
      "sections": [
         ("Homes and neighborhoods", "Much of the township's housing is single-family homes on generous lots, along with newer subdivisions and some townhome communities. Buyers often choose it for more space and a quieter setting close to Nazareth's town center."),
         ("Getting around", "Route 191 and Route 248 run nearby, and Route 33 connects the area south to Route 22 and I-78 and north toward the Poconos."),
-        ("Why people move here", "It offers a rural-suburban feel, room to spread out and the community of the Nazareth area. It's also where I live, so I know these streets well."),
+        ("Why people move here", "It offers a rural-suburban feel, room to spread out and the community of the Nazareth area."),
      ],
      "facts": [("Northampton County", "County"), ("Nazareth Area SD", "School district"), ("Route 33 nearby", "Main corridor")]},
     {"slug": "lower-nazareth-township", "name": "Lower Nazareth Township", "county": "Northampton County",
@@ -317,7 +317,7 @@ ALSO_SERVE = "Berks County and Bucks County"
 
 FAQ = [
     ("Which areas do you serve?",
-     "I'm based in Nazareth (Upper Nazareth Township) and serve the whole Lehigh Valley, including Easton, Allentown and Bethlehem. I also help buyers and sellers in the Poconos, Berks County and Bucks County."),
+     "I live in Catasauqua and serve the whole Lehigh Valley, including Easton, Allentown and Bethlehem. I also help buyers and sellers in the Poconos, Berks County and Bucks County."),
     ("How is the Lehigh Valley real estate market right now?",
      "According to Greater Lehigh Valley REALTORS®, the median sale price in July 2026 was $389,500, up 3.9% from a year earlier. Homes sold in a median of 17 days at about 101% of list price. Every neighborhood is different, so I'm happy to pull numbers for your street."),
     ("How do you decide what my home is worth?",

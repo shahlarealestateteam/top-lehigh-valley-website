@@ -663,3 +663,12 @@ h3,h4{font-family:var(--sans);font-weight:700;letter-spacing:0}
 .form label.check,.sec-navy .form label.check,.contact-box .form label.check{display:flex;gap:.7rem;align-items:flex-start;font-size:.82rem;font-weight:500;letter-spacing:0;text-transform:none;color:var(--muted);line-height:1.45;margin:0;cursor:pointer}
 .form label.check a{color:var(--gold-dk);letter-spacing:0;text-transform:none;font-weight:700}
 .form .check input{width:1.15rem;height:1.15rem;margin-top:.15rem;padding:0;flex:none;accent-color:var(--gold-dk)}
+
+/* Pull quotes and phone buttons inside articles. Article links are blue, so buttons need their own text color. */
+.post-content blockquote{margin:1.8rem 0;padding:.15rem 0 .15rem 1.15rem;border-left:3px solid var(--orange);font-family:var(--display);font-weight:500;font-style:italic;font-size:1.55rem;line-height:1.35;color:var(--navy)}
+.post-content blockquote p{color:var(--navy);font-size:inherit;margin:0}
+.post-content .btns{margin:0 0 1.4rem}
+.post-content a.btn-gold{color:#fff}
+.post-content a.btn-gold:hover{color:var(--navy)}
+.post-content a.btn-outline{color:var(--navy)}
+.post-content a.btn-outline:hover{color:#fff}

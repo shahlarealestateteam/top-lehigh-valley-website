@@ -1074,7 +1074,7 @@ def build_blog():
             "buying-a-home-with-a-va-loan-lehigh-valley": "VA Home Loans in the Lehigh Valley | Shahla Davies",
             "divorce-and-the-family-home-in-pennsylvania": "Divorce and the Family Home in PA | Shahla Davies",
             "downsizing-55-plus-communities-lehigh-valley": "Downsizing in the Lehigh Valley | Shahla Davies",
-            "selling-an-inherited-home-in-pennsylvania": "Selling an Inherited Home in PA | Shahla Davies",
+            "selling-an-inherited-home-in-pennsylvania": "Inherited Home in PA: Probate Basics | Shahla Davies",
         }
         page(f"blog/{p['slug']}.html", blog_titles.get(p["slug"], f"{p['title']} | Shahla Davies"), p["description"], body,
              active="/blog/", schema=[art], img=p["image"] if p["image"].endswith(".jpg") else "/assets/img/og-shahla-davies.jpg")

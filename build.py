@@ -1020,7 +1020,7 @@ def load_posts():
             k, v = line.split(":", 1)
             meta[k.strip()] = v.strip()
         meta["slug"] = os.path.splitext(os.path.basename(path))[0]
-        meta["html"] = markdown.markdown(body.strip(), extensions=["sane_lists"])
+        meta["html"] = markdown.markdown(body.strip(), extensions=["sane_lists", "tables"])
         meta["words"] = len(body.split())
         posts.append(meta)
     posts.sort(key=lambda m: (m["date"], m["title"]), reverse=True)
@@ -1075,6 +1075,7 @@ def build_blog():
             "divorce-and-the-family-home-in-pennsylvania": "Divorce and the Family Home in PA | Shahla Davies",
             "downsizing-55-plus-communities-lehigh-valley": "Downsizing in the Lehigh Valley | Shahla Davies",
             "selling-an-inherited-home-in-pennsylvania": "Selling an Inherited Home in PA | Shahla Davies",
+            "lehigh-valley-housing-market-heading-into-2027": "Lehigh Valley Market Heading into 2027 | Shahla Davies",
         }
         page(f"blog/{p['slug']}.html", blog_titles.get(p["slug"], f"{p['title']} | Shahla Davies"), p["description"], body,
              active="/blog/", schema=[art], img=p["image"] if p["image"].endswith(".jpg") else "/assets/img/og-shahla-davies.jpg")

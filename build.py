@@ -1032,8 +1032,9 @@ def nice_date(d):
     return _d(y, m, dd).strftime("%B %-d, %Y")
 
 def post_card(p):
+    alt = e(p.get("image_alt", ""))
     return f'''<a class="post-card reveal" href="/blog/{p["slug"]}.html">
-<div class="post-img"><img src="{p["image"]}" alt="" loading="lazy"></div>
+<div class="post-img"><img src="{p["image"]}" alt="{alt}" loading="lazy"></div>
 <div class="post-body"><span class="post-cat">{e(p["category"])}</span><h3>{e(p["title"])}</h3><p>{e(p["description"])}</p>
 <span class="textlink">Read the article</span></div></a>'''
 
@@ -1062,7 +1063,7 @@ def build_blog():
 <h1>{e(p["title"])}</h1>
 <p class="post-meta">By {A["name"]}, {A["title"]} · {nice_date(p["date"])} · {max(1, round(p["words"]/220))} min read</p></div></section>
 <section><div class="wrap"><div class="post-layout">
-<article class="prose post-content reveal"><img class="post-hero-img" src="{p["image"]}" alt="">{p["html"]}
+<article class="prose post-content reveal"><img class="post-hero-img" src="{p["image"]}" alt="{e(p.get("image_alt", ""))}">{p["html"]}
 <div class="author-box"><img src="/assets/img/shahla-davies-realtor-portrait.webp" alt="Shahla Davies" loading="lazy">
 <div><strong>{A["name"]}, {A["title"]}</strong><p>Lehigh Valley native, William &amp; Mary MBA and REALTOR® with {A["brokerage"]} and {A["team"]}. Call or text {phones_inline()}.</p>{social_links("social social-light")}</div></div>
 </article>
@@ -1072,6 +1073,7 @@ def build_blog():
 <div class="grid g2 posts">{"".join(post_card(q) for q in related)}</div></div></section>'''
         blog_titles = {
             "buying-a-home-with-a-va-loan-lehigh-valley": "VA Home Loans in the Lehigh Valley | Shahla Davies",
+            "buying-building-lot-land-lehigh-valley-poconos": "Buying Land or a Building Lot in the Lehigh Valley",
             "divorce-and-the-family-home-in-pennsylvania": "Divorce and the Family Home in PA | Shahla Davies",
             "downsizing-55-plus-communities-lehigh-valley": "Downsizing in the Lehigh Valley | Shahla Davies",
             "selling-an-inherited-home-in-pennsylvania": "Selling an Inherited Home in PA | Shahla Davies",

@@ -31,9 +31,9 @@ Event dates and times can change, and winter weather can affect outdoor plans. P
 
 ### Easton
 
-- **Easton Farmers' Market Winter Market.** Saturdays, 10:00 am to 12:00 pm, on the 300 block of Northampton Street, outside the Easton Public Market, 325 Northampton St., Easton, PA 18042. **Please check the opening Saturday before you go.** The market's own pages do not agree: its homepage lists January 2 to April 24, 2027, while its Winter Market 2027 page lists January 9 to April 24. Discover Lehigh Valley and Easton Public Market both point to January 9, and Easton Public Market describes January 2 as a mini pop-up farmers' market. Check [eastonfarmersmarket.com](https://eastonfarmersmarket.com/) to confirm.
+- **Easton Farmers' Market Winter Market.** Saturdays, January 9 to April 24, 2027, 10:00 am to 12:00 pm, on the 300 block of Northampton Street, outside the Easton Public Market, 325 Northampton St., Easton, PA 18042. There is a smaller pop-up on January 2. Check [eastonfarmersmarket.com](https://eastonfarmersmarket.com/) for updates.
 - **Swan Lake.** Saturday, January 16, 2027, at 7:00 pm at the State Theatre Center for the Arts, 453 Northampton St., Easton, PA 18042, performed by the United European Ballet.
-- **Acoustic Kitchen.** Friday nights, 6:00 pm to 8:00 pm, at Easton Public Market, 325 Northampton St., Easton, PA 18042, with live music and food from the market's vendors.
+- **Acoustic Kitchen.** Friday nights from 6:00 pm to 8:00 pm, with January 8 the first January date listed, at Easton Public Market, 325 Northampton St., Easton, PA 18042, with live music and food from the market's vendors.
 
 ## A winter homebuying guide for the Lehigh Valley
 

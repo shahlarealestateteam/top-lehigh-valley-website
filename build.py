@@ -1081,6 +1081,7 @@ def build_blog():
 <div class="grid g2 posts">{"".join(post_card(q) for q in related)}</div></div></section>'''
         blog_titles = {
             "buying-a-home-with-a-va-loan-lehigh-valley": "VA Home Loans in the Lehigh Valley | Shahla Davies",
+            "buying-building-lot-land-lehigh-valley-poconos": "Buying Land or a Building Lot in the Lehigh Valley",
             "divorce-and-the-family-home-in-pennsylvania": "Divorce and the Family Home in PA | Shahla Davies",
             "downsizing-55-plus-communities-lehigh-valley": "Downsizing in the Lehigh Valley | Shahla Davies",
             "selling-an-inherited-home-in-pennsylvania": "Selling an Inherited Home in PA | Shahla Davies",

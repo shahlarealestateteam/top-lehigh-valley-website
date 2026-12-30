@@ -22,6 +22,8 @@ Every township and borough has its own zoning ordinance and zoning map. Zoning d
 
 If public sewer is not available, the home will need an on-lot septic system. In Pennsylvania, on-lot systems fall under the Pennsylvania Sewage Facilities Act (often called **Act 537**), and each municipality works with a **Sewage Enforcement Officer (SEO)**. The SEO oversees the site testing and issues the permit you need before a septic system can be installed.
 
+Under [25 Pa. Code 72.32](https://www.pacodeandbulletin.gov/secure/pacode/data/025/chapter72/s72.32.html), when a lot is not served by a community sewage system, the sales contract must say so and tell the buyer a permit for an individual (septic) system is needed.
+
 Two terms you will hear:
 
 - **Soil probe:** a deep hole dug with a backhoe so the soil layers can be examined.
@@ -57,7 +59,7 @@ Fences and tree lines do not always match the real property lines. A current **b
 
 Ask whether electric, gas, cable, and internet lines run along the road, and what it would cost to bring them to your building site. Steep slopes, wetlands, streams, and flood zones can limit where you can build or add costs. Your local planning or zoning office can tell you which maps and reviews apply.
 
-Before anyone digs, even for a test hole, Pennsylvania law requires a call to **PA 811** (Pennsylvania One Call). Their site says notice must be given at least three business days before excavation starts. You can learn more at [pa1call.org](https://www.pa1call.org/).
+Before anyone digs, even for a test hole, Pennsylvania law requires a call to **PA 811** (Pennsylvania One Call). Notice must be given at least three business days before excavation starts. Learn more on the [Pennsylvania PUC page about PA One Call / PA 811](https://www.puc.pa.gov/pipeline-safety/damage-prevention-enforcement/pa-one-call-811/). Submit a request at [pa1call.org](https://www.pa1call.org/).
 
 ## Thinking about selling land?
 

@@ -1017,8 +1017,15 @@ def load_posts():
         _, fm, body = raw.split("---", 2)
         meta = {}
         for line in fm.strip().splitlines():
-            k, v = line.split(":", 1)
-            meta[k.strip()] = v.strip()
+            stripped = line.strip()
+            # Skip blanks, comments, and YAML list items so extra draft keys cannot crash the build.
+            if not stripped or stripped.startswith("#") or stripped.startswith("-") or ":" not in stripped:
+                continue
+            k, v = stripped.split(":", 1)
+            v = v.strip()
+            if len(v) >= 2 and v[0] == v[-1] and v[0] in "\"'":
+                v = v[1:-1]
+            meta[k.strip()] = v
         meta["slug"] = os.path.splitext(os.path.basename(path))[0]
         meta["html"] = markdown.markdown(body.strip(), extensions=["sane_lists"])
         meta["words"] = len(body.split())
@@ -1032,8 +1039,9 @@ def nice_date(d):
     return _d(y, m, dd).strftime("%B %-d, %Y")
 
 def post_card(p):
+    alt = e(p.get("image_alt") or "")
     return f'''<a class="post-card reveal" href="/blog/{p["slug"]}.html">
-<div class="post-img"><img src="{p["image"]}" alt="" loading="lazy"></div>
+<div class="post-img"><img src="{p["image"]}" alt="{alt}" loading="lazy"></div>
 <div class="post-body"><span class="post-cat">{e(p["category"])}</span><h3>{e(p["title"])}</h3><p>{e(p["description"])}</p>
 <span class="textlink">Read the article</span></div></a>'''
 
@@ -1057,12 +1065,13 @@ def build_blog():
                "author": {"@type": "Person", "name": A["name"], "url": SITE_URL + "/about.html"},
                "publisher": {"@type": "Organization", "name": SITE_NAME},
                "mainEntityOfPage": f"{SITE_URL}/blog/{p['slug']}.html"}
+        img_alt = e(p.get("image_alt") or "")
         body = f'''<section class="page-hero post-hero"><div class="wrap">
 <div class="crumbs"><a href="/">Home</a> / <a href="/blog/">Blog</a> / {e(p["category"])}</div>
 <h1>{e(p["title"])}</h1>
 <p class="post-meta">By {A["name"]}, {A["title"]} · {nice_date(p["date"])} · {max(1, round(p["words"]/220))} min read</p></div></section>
 <section><div class="wrap"><div class="post-layout">
-<article class="prose post-content reveal"><img class="post-hero-img" src="{p["image"]}" alt="">{p["html"]}
+<article class="prose post-content reveal"><img class="post-hero-img" src="{p["image"]}" alt="{img_alt}">{p["html"]}
 <div class="author-box"><img src="/assets/img/shahla-davies-realtor-portrait.webp" alt="Shahla Davies" loading="lazy">
 <div><strong>{A["name"]}, {A["title"]}</strong><p>Lehigh Valley native, William &amp; Mary MBA and REALTOR® with {A["brokerage"]} and {A["team"]}. Call or text {phones_inline()}.</p>{social_links("social social-light")}</div></div>
 </article>
@@ -1075,6 +1084,7 @@ def build_blog():
             "divorce-and-the-family-home-in-pennsylvania": "Divorce and the Family Home in PA | Shahla Davies",
             "downsizing-55-plus-communities-lehigh-valley": "Downsizing in the Lehigh Valley | Shahla Davies",
             "selling-an-inherited-home-in-pennsylvania": "Selling an Inherited Home in PA | Shahla Davies",
+            "january-2027-lehigh-valley-events-winter-homebuying": "January 2027 Events and Winter Buying | Shahla Davies",
         }
         page(f"blog/{p['slug']}.html", blog_titles.get(p["slug"], f"{p['title']} | Shahla Davies"), p["description"], body,
              active="/blog/", schema=[art], img=p["image"] if p["image"].endswith(".jpg") else "/assets/img/og-shahla-davies.jpg")

@@ -336,6 +336,26 @@ ROCKIN_RESCUES = {
         "url": "https://unsplash.com/photos/white-and-gray-kitten-lying-on-gray-textile-UONij8U_oVc",
         "license": "Unsplash License",
     },
+    # Shahla's own dogs. Not adoptable pets, and not stock photos, so no credits.
+    "ruby": {
+        "hero": {
+            "file": "ruby-hero.webp",
+            "alt": "Ruby, Shahla Davies's Siberian husky, looking up in front of a white building. Ruby is Shahla's own dog, not a pet looking for a home.",
+            "caption": "Ruby, my Siberian husky and Rockin Rescues mascot.",
+        },
+        "gallery": [
+            {
+                "file": "ruby-mason-daybed.webp",
+                "alt": "Shahla Davies's husky resting on a daybed with holiday pillows and a red blanket. This is Shahla's own dog, not a pet looking for a home.",
+                "caption": "A cozy day at home. My own husky, not looking for a home.",
+            },
+            {
+                "file": "ruby-mason-outdoors.webp",
+                "alt": "Ruby and Mason, Shahla Davies's Siberian huskies, standing outdoors near holiday light decorations. They are Shahla's own dogs, not pets looking for homes.",
+                "caption": "Ruby and Mason. My own dogs, not looking for homes.",
+            },
+        ],
+    },
     "examples": [
         {
             "file": "example-golden-puppy.webp",

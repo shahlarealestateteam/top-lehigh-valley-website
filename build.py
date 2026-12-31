@@ -869,6 +869,7 @@ def build_rockin_rescues():
     body = f'''<!-- Rockin Rescues edit notes:
   Tagline: change ROCKIN_RESCUES["tagline"] in _src/data.py, then run python3 build.py.
   Stock photos: replace files in assets/img/rockin-rescues/ (keep the same filenames) or update the file names in ROCKIN_RESCUES, then rebuild.
+  Shahla's own dog photos are in ROCKIN_RESCUES["ruby"]. They are not adoptable pets and do not need photo credits.
   Example cards are placeholders. Do not present a stock animal as a real adoptable pet.
 -->
 <section class="page-hero has-img rr-hero">
@@ -897,7 +898,27 @@ def build_rockin_rescues():
   </div>
 </div></div></section>
 
-<section class="sec-cream rr-animals" id="animals"><div class="wrap">
+<section class="sec-cream rr-ruby" id="meet-ruby"><div class="wrap">
+  <div class="sec-head reveal">
+    <p class="eyebrow">{paw_mark()} Meet Ruby</p>
+    <h2>Meet Ruby</h2>
+    <p class="lead">Ruby and Mason are my own Siberian huskies. They are family, and they are not looking for homes.</p>
+  </div>
+  <div class="rr-ruby-layout">
+    <figure class="rr-ruby-feature reveal">
+      <img src="{rr_photo(R["ruby"]["hero"])}" alt="{e(R["ruby"]["hero"]["alt"])}" width="1000" height="667" loading="lazy">
+      <figcaption>{e(R["ruby"]["hero"]["caption"])}</figcaption>
+    </figure>
+    <div class="rr-ruby-gallery">
+      {"".join(f'''<figure class="rr-ruby-card reveal">
+        <img src="{rr_photo(item)}" alt="{e(item["alt"])}" loading="lazy">
+        <figcaption>{e(item["caption"])}</figcaption>
+      </figure>''' for item in R["ruby"]["gallery"])}
+    </div>
+  </div>
+</div></section>
+
+<section class="rr-animals" id="animals"><div class="wrap">
   <div class="sec-head reveal">
     <p class="eyebrow">{paw_mark()} Coming soon</p>
     <h2>Meet the animals looking for homes</h2>

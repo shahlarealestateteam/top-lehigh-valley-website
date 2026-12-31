@@ -859,7 +859,7 @@ def rr_credits():
     for p in items:
         bits.append(f'<a href="{e(p["url"])}" target="_blank" rel="noopener">{e(p["credit"])} via {e(p["source"])}</a> ({e(p["license"])})')
     return ('<p class="photo-credit rr-credits">Stock photo credits: ' + " · ".join(bits) +
-            ". These photos are free for commercial use and are placeholders until real photos are ready.</p>")
+            ". These example photos will be replaced when featured pets are ready.</p>")
 
 def rr_signup_button(cls="btn btn-gold"):
     return f'<button class="{cls}" type="button" data-rr-open>Get Rockin Rescues updates</button>'
@@ -907,6 +907,8 @@ def build_rockin_rescues():
     hero = R["hero_photo"]
     cards = []
     for item in R["examples"]:
+        age = (item.get("placeholder_age") or "").strip()
+        age_html = f'<p class="rr-age">{e(age)}</p>' if age else ""
         cards.append(f'''<article class="rr-card reveal">
   <div class="rr-card-photo">
     <img src="{rr_photo(item)}" alt="{e(item["alt"])}" width="900" height="1350" loading="lazy">
@@ -915,7 +917,7 @@ def build_rockin_rescues():
   <div class="rr-card-body">
     <p class="rr-kicker">Example photo, not an adoptable pet</p>
     <h3>{e(item["placeholder_name"])}</h3>
-    <p class="rr-age">{e(item["placeholder_age"])}</p>
+    {age_html}
     <p>{e(item["placeholder_bio"])}</p>
   </div>
 </article>''')
@@ -934,9 +936,11 @@ def build_rockin_rescues():
   Tagline: change ROCKIN_RESCUES["tagline"] in _src/data.py, then run python3 build.py.
   Stock photos: replace files in assets/img/rockin-rescues/ (keep the same filenames) or update the file names in ROCKIN_RESCUES, then rebuild.
   Shahla's own dog photos are in ROCKIN_RESCUES["ruby"]. They are not adoptable pets and do not need photo credits.
-  Example cards are placeholders. Do not present a stock animal as a real adoptable pet.
+  Example cards use stock photos. Do not present a stock animal as a real adoptable pet.
   Replace placeholder_name, placeholder_age, and placeholder_bio in ROCKIN_RESCUES["examples"] when real pets are ready.
+  Leave placeholder_age empty until a real age is ready. The age line stays hidden while it is empty.
   Replace ROCKIN_RESCUES["schedule_placeholder"] when the WZZO segment schedule is ready.
+  Replace ROCKIN_RESCUES["photo_placeholder_note"] when real pet photos are ready.
 -->
 <section class="page-hero has-img rr-hero">
   <img class="bg kb" src="{rr_photo(hero)}" alt="{e(hero["alt"])}" width="1400" height="1088">
@@ -959,7 +963,7 @@ def build_rockin_rescues():
     <div class="rr-fact reveal"><span>Starts</span><strong>Early January 2027</strong></div>
     <div class="rr-fact reveal"><span>Adoptions</span><strong>Handled by the rescue</strong></div>
   </div>
-  <p class="rr-placeholder reveal" id="schedule"><strong>Placeholder:</strong> {e(R["schedule_placeholder"].replace("Placeholder: ", ""))}</p>
+  <p class="rr-schedule reveal" id="schedule">{e(R["schedule_placeholder"])}</p>
 </div></section>
 
 <section class="rr-welcome"><div class="wrap"><div class="split">

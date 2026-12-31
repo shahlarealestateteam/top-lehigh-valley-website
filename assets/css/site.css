@@ -701,8 +701,7 @@ h3,h4{font-family:var(--sans);font-weight:700;letter-spacing:0}
 .rr-fact{background:#fff;border:1px solid var(--line);border-radius:20px;padding:22px 20px;box-shadow:0 16px 36px rgba(0,31,63,.08)}
 .rr-fact span{display:block;font-size:.68rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--gold-dk);margin-bottom:.4rem}
 .rr-fact strong{display:block;font-family:var(--display);font-size:1.45rem;font-weight:500;color:var(--navy);line-height:1.2}
-.rr-placeholder{margin:22px 0 0;padding:16px 18px;border:1px dashed var(--orange);border-radius:16px;background:#fff8f1;color:var(--navy);font-size:.95rem}
-.rr-placeholder strong{color:var(--orange-dk)}
+.rr-schedule{margin:22px 0 0;padding:16px 18px;border:1px solid var(--line);border-radius:16px;background:#fff;color:var(--navy);font-size:.95rem;box-shadow:0 10px 28px rgba(0,31,63,.06)}
 .rr-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:28px}
 .rr-card{background:#fff;border:1px solid var(--line);border-radius:26px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 14px 34px rgba(0,31,63,.08);transition:transform .3s,box-shadow .3s}
 .rr-card:hover{transform:translateY(-4px);box-shadow:0 22px 44px rgba(0,31,63,.12)}

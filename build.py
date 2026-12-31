@@ -1137,10 +1137,7 @@ def build_legal():
 <section><div class="wrap narrow prose">
 <p><strong>Effective date: {L["effective"]}</strong></p>
 <p>This policy describes how {L["entity"]} handles information collected on toplehighvalleyhomes.com and through texts, email, and phone calls. {L["person"]}. eXp Realty, LLC is the brokerage. This page is public. You do not need an account to read it.</p>
-<p>The description below is general information about this website. It is not legal advice. Please also read the <a href="/terms">terms and conditions</a>.</p>
-
-<h2>Who this policy covers</h2>
-<p>This policy covers the real estate website for Shahla Davies, including home search information, community pages, the blog, the resource library, contact and home-value forms, the monthly newsletter, and Rockin Rescues updates. It does not cover websites run by other companies, even if this site links to them.</p>
+<p>The description below is general information about this website. It is not legal advice.</p>
 
 <h2>Information we collect</h2>
 <p>We collect information you choose to give us:</p>
@@ -1152,39 +1149,36 @@ def build_legal():
 <li>Messages you send through a form, by text, by email, or by phone</li>
 <li>The page address of the form you submitted, so we know where you wrote from</li>
 <li>Whether you checked the optional email box or the optional text-message box</li>
-<li>If you sign up for the monthly newsletter: your first name and email address</li>
 <li>If you sign up for Rockin Rescues updates: your first name, last name, email address, optional phone number, and whether you checked that you are interested in adopting</li>
 </ul>
 <p>If you submit a form, the server may briefly keep the internet address (IP address) of that submission to slow down repeated spam. That address is not included in the message Shahla receives.</p>
-<p>There is no account to create on this website. The mortgage calculator runs in your browser. The numbers you type there are not sent to us unless you also fill out a form.</p>
+<p>There is no account to create on this website.</p>
 
 <h2>How we use information</h2>
 <p>We use this information to:</p>
 <ul>
 <li>Respond to you</li>
-<li>Provide real estate services, including help buying or selling a home</li>
+<li>Provide real estate services</li>
 <li>Send appointment and transaction updates</li>
 <li>Send reminders about those appointments and transactions</li>
 <li>Keep a record of the conversation so we can follow through</li>
-<li>Send the monthly newsletter if you sign up for it</li>
 <li>Send Rockin Rescues updates and featured pet news if you sign up for them</li>
 </ul>
-<p>We do not sell your information. We do not use form details to build advertising profiles.</p>
+<p>We do not sell your information.</p>
 
 <h2>Service providers and other sharing</h2>
-<p>Hostinger hosts this website and handles the email that forms send to Shahla. Hostinger is a service provider working for us.</p>
-<p>Follow Up Boss is the customer relationship system. When that connection is turned on, real estate inquiries from this website are stored there so Shahla can keep track of your conversation. Follow Up Boss is a service provider working for us. Rockin Rescues signups are emailed to Shahla only. They are not sent to Follow Up Boss.</p>
+<p>Follow Up Boss is the customer relationship system. When that connection is turned on, inquiries from this website are stored there so Shahla can keep track of your conversation. Follow Up Boss is a service provider working for us.</p>
 <p>Twilio is the messaging provider for text messages. Messages in the program {L["sms_program"]} are sent and received with Twilio's help. Twilio is a service provider working for us.</p>
-<p>We may also share information with a lender, title company, inspector, or other professional when you ask us to make that introduction, and we may share information when the law requires it. If a real estate transaction moves forward, information needed for that transaction may also be shared with eXp Realty, LLC as the brokerage.</p>
+<p>We may also share information with a lender, title company, or other professional when you ask us to make that introduction, and we may share information when the law requires it.</p>
 <p>{L["sms_no_share"]}</p>
 
-<h2>Cookies, analytics, and other services on the pages</h2>
+<h2>Cookies and analytics</h2>
 <p>This website uses Google Analytics to see which pages people visit and how the site is used. Google Analytics uses cookies and collects aggregated usage data, such as pages viewed, roughly where a visit comes from, and the type of device and browser. We use that information to see what is helpful and to improve the site. Analytics events from this site do not include your name, email address, or phone number.</p>
 <p>You can block or delete cookies in your browser settings. You can also opt out of Google Analytics with Google's opt-out browser add-on: <a href="https://tools.google.com/dlpage/gaoptout" target="_blank" rel="noopener">tools.google.com/dlpage/gaoptout</a>.</p>
-<p>Pages also load typefaces from Google Fonts, so your browser contacts Google to display the lettering. Community pages embed a Google Map, so your browser contacts Google to show that map. When a video is published on this site, it may load from YouTube's privacy-enhanced player.</p>
+<p>Pages also load typefaces from Google Fonts, so your browser contacts Google to display the lettering.</p>
 
 <h2>How long we keep information</h2>
-<p>We keep information for as long as we need it to answer you, provide real estate services, complete a transaction, send updates you asked for, and keep ordinary business records. Real estate files may be kept longer when brokerage rules or the law require it. When we no longer need it, we delete it or remove details that identify you. You can ask us to delete information we are not required to keep.</p>
+<p>We keep information for as long as we need it to answer you, provide real estate services, complete a transaction, and keep ordinary business records. When we no longer need it, we delete it or remove details that identify you. You can ask us to delete information we are not required to keep.</p>
 
 <h2>How we protect information</h2>
 <p>Pages and forms on this website use an encrypted connection (HTTPS). Access to email and to Follow Up Boss is limited to Shahla and people who help her serve clients. No way of sending or storing information is perfect.</p>
@@ -1196,9 +1190,6 @@ def build_legal():
 <h2>Children</h2>
 <p>This website is for adults who are asking about buying or selling a home, or who want Rockin Rescues updates. We do not knowingly collect information from children under 13. If you believe a child has sent us information, contact us and we will delete it.</p>
 
-<h2>Where this website is operated</h2>
-<p>This website is operated from Pennsylvania, in the United States. If you contact us from another place, your information will be handled in the United States.</p>
-
 <h2>Changes to this policy</h2>
 <p>We may update this policy from time to time. When we do, the effective date at the top of the page will change.</p>
 
@@ -1208,7 +1199,7 @@ def build_legal():
 <p>Please also read the <a href="/terms">terms and conditions</a>.</p>
 </div></section>'''
     page("privacy-policy.html", "Privacy Policy | Shahla Davies, eXp Realty",
-         "Privacy policy for toplehighvalleyhomes.com. How MRK 548 LLC d/b/a Shahla Davies, eXp Realty uses information from forms, texts, email, calls, the newsletter, and Rockin Rescues signups.",
+         "Privacy policy for toplehighvalleyhomes.com. How MRK 548 LLC d/b/a Shahla Davies, eXp Realty uses information from forms, texts, email, and calls.",
          privacy, canonical="/privacy-policy")
 
     terms = page_hero("Terms", "Terms and conditions",
@@ -1216,36 +1207,17 @@ def build_legal():
 <section><div class="wrap narrow prose">
 <p><strong>Effective date: {L["effective"]}</strong></p>
 <p>These terms cover your use of toplehighvalleyhomes.com and text messages from {L["entity"]}. {L["person"]}. eXp Realty, LLC is the brokerage, and its name appears throughout this website. This page is public. You do not need an account to read it.</p>
-<p>These terms are general information about this website. They are not a listing agreement, a buyer agency agreement, or legal advice.</p>
 
 <h2>Using this website</h2>
-<p>You are welcome to use this website to learn about homes and neighborhoods and to contact Shahla about real estate. Please use it in good faith. Do not try to disrupt the site, break into it, copy it for a competing listing service, or use it to send spam or anything unlawful.</p>
+<p>You are welcome to use this website to learn about homes and neighborhoods and to contact Shahla about real estate. Please use it in good faith. Do not try to disrupt the site, break into it, or use it to send spam or anything unlawful.</p>
 <p>Pages may be added, updated, or removed, and the site may sometimes be unavailable.</p>
-<p>Using this website, sending a form, or reading an article does not by itself create an agency relationship. A brokerage relationship starts only when you and the brokerage agree to it in writing, as Pennsylvania law requires.</p>
-
-<h2>Fair housing</h2>
-<p>Shahla Davies and eXp Realty, LLC support Equal Housing Opportunity. We do not discriminate in housing on the basis of race, color, religion, sex, disability, familial status, national origin, or any other characteristic protected by federal, Pennsylvania, or local law.</p>
 
 <h2>Listing information</h2>
-<p>Prices, photos, home details, sold prices, school notes, community notes, and market figures on this website are general information. They can contain errors, they can change, and they can be out of date. A home shown here may already be sold, under contract, or no longer available. Please verify anything that matters before you rely on it. Photos and notes about past sales are for marketing homes Shahla represented. Sales data comes from public records and Zillow.</p>
-<p>If a live listing search is added later, those listings will come from a third-party feed and may be subject to that feed's rules. Until then, search buttons on this site are a starting point for a conversation with Shahla.</p>
+<p>Prices, photos, home details, sold prices, and market figures on this website are general information. They can contain errors, they can change, and they can be out of date. A home shown here may already be sold, under contract, or no longer available. Please verify anything that matters before you rely on it. Photos and notes about past sales are for marketing homes Shahla represented.</p>
 <p>There is no warranty on listing information on this website.</p>
 
 <h2>Not legal, tax, or financial advice</h2>
 <p>Nothing on this website is legal advice, tax advice, or financial advice. Articles, checklists, the mortgage calculator, and market notes are general information. They are not a substitute for your own attorney, tax professional, lender, or financial advisor. A real estate decision depends on your own situation.</p>
-<p>The mortgage calculator is an estimate only. It uses the numbers you type. It does not include every cost of buying or owning a home, and it is not a loan offer or a preapproval.</p>
-
-<h2>Rockin Rescues</h2>
-<p>Rockin Rescues is a community feature Shahla sponsors with Craig Stevens on WZZO. This website shares stories about animals looking for homes. Adoptions are handled by the rescue, not by this website. Signing up for Rockin Rescues updates is separate from hiring Shahla for real estate.</p>
-
-<h2>Email updates</h2>
-<p>If you ask Shahla to email you about a request, or if you subscribe to the monthly newsletter, she may send those emails. You can ask to stop at any time. Newsletter emails include a way to unsubscribe.</p>
-
-<h2>Content on this website</h2>
-<p>The text, photos, logos, and design on this website belong to Shahla Davies, eXp Realty, LLC, or the people who licensed them. You may view and share pages for personal, noncommercial use. Please do not copy the site, or large parts of it, for another business without permission.</p>
-
-<h2>Other websites and maps</h2>
-<p>This website links to other sites, including Zillow, social media, and Google Maps. Those companies have their own terms and privacy policies. We do not control their sites.</p>
 
 <h2 id="sms">SMS / Text Messaging Terms</h2>
 <p><strong>Program name:</strong> {L["sms_program"]}</p>
@@ -1259,12 +1231,6 @@ def build_legal():
 <p>Consent is not a condition of purchase. You can buy or sell a home with Shahla whether or not you agree to receive text messages.</p>
 <p>{L["sms_no_share"]}</p>
 
-<h2>Limitation of liability</h2>
-<p>This website is provided as a convenience. To the extent the law allows, Shahla Davies, MRK 548 LLC, and eXp Realty, LLC are not liable for losses that come from using the site, relying on general information on the site, or being unable to use the site. This does not limit liability that the law does not allow to be limited.</p>
-
-<h2>Pennsylvania law</h2>
-<p>These terms are governed by the laws of the Commonwealth of Pennsylvania, without regard to conflict-of-law rules. If a court finds one part of these terms unenforceable, the rest still applies.</p>
-
 <h2>Changes to these terms</h2>
 <p>We may update these terms from time to time. When we do, the effective date at the top of the page will change.</p>
 
@@ -1274,7 +1240,7 @@ def build_legal():
 <p>The <a href="/privacy-policy">privacy policy</a> explains how information is handled.</p>
 </div></section>'''
     page("terms.html", "Terms and Conditions | Shahla Davies, eXp Realty",
-         "Terms for toplehighvalleyhomes.com, including website use, real estate information, Rockin Rescues, and the Shahla Davies, eXp Realty Text Alerts program.",
+         "Terms for toplehighvalleyhomes.com and the Shahla Davies, eXp Realty Text Alerts program, including SMS terms.",
          terms, canonical="/terms")
 
 def build_llms():
@@ -1297,8 +1263,8 @@ def build_llms():
         f"- [Blog]({SITE_URL}/blog/): guides on inherited homes, downsizing, divorce and VA loans",
         f"- [Rockin Rescues]({SITE_URL}/rockin-rescues.html): {ROCKIN_RESCUES['tagline']}",
         f"- [Contact]({SITE_URL}/contact.html): phone, email and message form",
-        f"- [Privacy policy]({SITE_URL}/privacy-policy): how information from forms, texts, email, calls, the newsletter, and Rockin Rescues signups is used",
-        f"- [Terms and conditions]({SITE_URL}/terms): website terms for the real estate site, Rockin Rescues, and SMS / text messaging terms",
+        f"- [Privacy policy]({SITE_URL}/privacy-policy): how information from forms, texts, email, and calls is used",
+        f"- [Terms and conditions]({SITE_URL}/terms): website terms and SMS / text messaging terms",
         "",
         "## Communities",
     ] + [f"- [{c['name']}, PA]({SITE_URL}/communities/{c['slug']}.html): {c['intro']}" for c in COMMUNITIES] + [

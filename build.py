@@ -121,12 +121,12 @@ def lockup():
             '<span class="sep" aria-hidden="true"></span>'
             '<img class="exp" src="/assets/img/logos/exp-eric-t-neith-team.png" alt="eXp Realty and The Eric T. Neith Team" width="415" height="112"></a>')
 
-PRIMARY_NAV = [("Buy", "/buy.html"), ("Sell", "/sell.html"), ("Communities", "/communities.html"), ("Blog", "/blog/")]
+PRIMARY_NAV = [("Buy", "/buy.html"), ("Sell", "/sell.html"), ("Communities", "/communities.html"), ("Blog", "/blog/"), ("Rockin Rescues", "/rockin-rescues.html")]
 
 def drawer():
     def col(title, items):
         return f'<div class="dr-col"><h4>{title}</h4><ul>' + "".join(f'<li><a href="{u}">{t}</a></li>' for t, u in items) + '</ul></div>'
-    explore = [("Home", "/"), ("About Shahla", "/about.html"), ("Properties", "/properties.html"), ("Blog", "/blog/"), ("Resource library", "/resources.html"), ("Contact", "/contact.html")]
+    explore = [("Home", "/"), ("About Shahla", "/about.html"), ("Properties", "/properties.html"), ("Blog", "/blog/"), ("Rockin Rescues", "/rockin-rescues.html"), ("Resource library", "/resources.html"), ("Contact", "/contact.html")]
     buysell = [("Buy a home", "/buy.html"), ("Search homes", "/buy.html#search"), ("Sell your home", "/sell.html"), ("What's my home worth?", "/sell.html#valuation"), ("Mortgage calculator", "/resources.html#calculator")]
     specs = [(x["title"], f'/specialties.html#{x["slug"]}') for x in SPECIALTIES]
     comms = [(c["name"], f'/communities/{c["slug"]}.html') for c in COMMUNITIES[:6]] + [("All communities", "/communities.html")]
@@ -436,6 +436,7 @@ def build_home():
     sold = "".join(listing_card(l) for l in LISTINGS[:3])
     body = f'''
 <section class="hero">
+  <img class="home-logo" src="/assets/img/logos/shahla-davies-logo.webp" alt="Shahla Davies logo, with a signature script, a roofline, and a paw print" width="800" height="800">
   <div class="hero-grid">
     <div class="hero-copy">
       <p class="eyebrow">Nazareth · Easton · Allentown · Bethlehem</p>
@@ -828,6 +829,157 @@ f.addEventListener('input',run);run();}})();
     page("resources.html", "Lehigh Valley Real Estate Resources | Shahla Davies",
          "Free resources for Lehigh Valley buyers and sellers: articles, printable checklists for executors and downsizing, a mortgage calculator, market updates and video.", body, active="/resources.html")
 
+def paw_mark(cls="paw"):
+    return (f'<svg class="{cls}" viewBox="0 0 64 64" aria-hidden="true" focusable="false">'
+            '<ellipse cx="18" cy="18" rx="7" ry="9"/>'
+            '<ellipse cx="46" cy="18" rx="7" ry="9"/>'
+            '<ellipse cx="10" cy="34" rx="6.2" ry="8"/>'
+            '<ellipse cx="54" cy="34" rx="6.2" ry="8"/>'
+            '<ellipse cx="32" cy="44" rx="14" ry="12"/></svg>')
+
+def rr_photo(item):
+    return f'/assets/img/rockin-rescues/{item["file"]}'
+
+def rr_credits():
+    items = [ROCKIN_RESCUES["hero_photo"], ROCKIN_RESCUES["irina_photo"]] + ROCKIN_RESCUES["examples"]
+    bits = []
+    for p in items:
+        bits.append(f'<a href="{e(p["url"])}" target="_blank" rel="noopener">{e(p["credit"])} via {e(p["source"])}</a> ({e(p["license"])})')
+    return ('<p class="photo-credit rr-credits">Stock photo credits: ' + " · ".join(bits) +
+            ". These photos are free for commercial use and are placeholders until real photos are ready.</p>")
+
+def build_rockin_rescues():
+    R = ROCKIN_RESCUES
+    tagline = R["tagline"]
+    hero = R["hero_photo"]
+    cards = []
+    for item in R["examples"]:
+        cards.append(f'''<article class="rr-card reveal">
+  <div class="rr-card-photo">
+    <img src="{rr_photo(item)}" alt="{e(item["alt"])}" width="900" height="1350" loading="lazy">
+    <span class="rr-badge">Coming soon</span>
+  </div>
+  <div class="rr-card-body">
+    <p class="rr-kicker">Example photo</p>
+    <h3>Coming soon</h3>
+    <p>Meet our January pups and cats. This stock photo is a placeholder, not a pet looking for a home.</p>
+  </div>
+</article>''')
+    irina = R["irina_photo"]
+    body = f'''<!-- Rockin Rescues edit notes:
+  Tagline: change ROCKIN_RESCUES["tagline"] in _src/data.py, then run python3 build.py.
+  Stock photos: replace files in assets/img/rockin-rescues/ (keep the same filenames) or update the file names in ROCKIN_RESCUES, then rebuild.
+  Shahla's own dog photos are in ROCKIN_RESCUES["ruby"]. They are not adoptable pets and do not need photo credits.
+  Example cards are placeholders. Do not present a stock animal as a real adoptable pet.
+-->
+<section class="page-hero has-img rr-hero">
+  <img class="bg kb" src="{rr_photo(hero)}" alt="{e(hero["alt"])}" width="1400" height="1088">
+  <div class="wrap rr-hero-wrap">
+    <div class="crumbs"><a href="/">Home</a> / Rockin Rescues</div>
+    <p class="eyebrow">{paw_mark("paw paw-hero")} Rockin Rescues</p>
+    <h1>Rockin Rescues</h1>
+    <p class="rr-tagline">{e(tagline)}</p>
+    <div class="btns">
+      <a class="btn btn-gold" href="#animals">Meet the animals</a>
+      <a class="btn btn-line" href="mailto:{A["email"]}">Email Shahla</a>
+    </div>
+  </div>
+</section>
+
+<section class="rr-welcome"><div class="wrap"><div class="split">
+  <div class="reveal">
+    <img class="rr-logo" src="/assets/img/logos/shahla-davies-logo.webp" alt="Shahla Davies logo" width="800" height="800">
+  </div>
+  <div class="reveal prose">
+    <p class="eyebrow">{paw_mark()} Welcome</p>
+    <h2>Welcome to Rockin Rescues</h2>
+    <p>Hi, I'm Shahla Davies, and I'm proud to sponsor Rockin Rescues with Craig Stevens on WZZO. Animals have always been a big part of my life. I live with two Siberian huskies and a cat who is pretty sure he's a husky too, and I've volunteered with several rescues over the years.</p>
+    <p>For Rockin Rescues, I spend time getting to know dogs and cats who are looking for homes. I share their stories and personalities through photos and short videos to help them find their furever homes.</p>
+  </div>
+</div></div></section>
+
+<section class="sec-cream rr-ruby" id="meet-ruby"><div class="wrap">
+  <div class="sec-head reveal">
+    <p class="eyebrow">{paw_mark()} Meet Ruby</p>
+    <h2>Meet Ruby</h2>
+    <p class="lead">Ruby and Mason are my own Siberian huskies. They are family, and they are not looking for homes.</p>
+  </div>
+  <div class="rr-ruby-layout">
+    <figure class="rr-ruby-feature reveal">
+      <img src="{rr_photo(R["ruby"]["hero"])}" alt="{e(R["ruby"]["hero"]["alt"])}" width="1000" height="667" loading="lazy">
+      <figcaption>{e(R["ruby"]["hero"]["caption"])}</figcaption>
+    </figure>
+    <div class="rr-ruby-gallery">
+      {"".join(f'''<figure class="rr-ruby-card reveal">
+        <img src="{rr_photo(item)}" alt="{e(item["alt"])}" loading="lazy">
+        <figcaption>{e(item["caption"])}</figcaption>
+      </figure>''' for item in R["ruby"]["gallery"])}
+    </div>
+  </div>
+</div></section>
+
+<section class="rr-animals" id="animals"><div class="wrap">
+  <div class="sec-head reveal">
+    <p class="eyebrow">{paw_mark()} Coming soon</p>
+    <h2>Meet the animals looking for homes</h2>
+    <p class="lead">Coming soon: meet our January pups and cats.</p>
+  </div>
+  <div class="prose reveal rr-copy">
+    <p>I'll be featuring two to four animals a month. Each one has a story and a personality all their own, including the little habits that make them special.</p>
+    <p>If you heard about an animal on WZZO and would like to learn more, email me at <a href="mailto:{A["email"]}">{A["email"]}</a> and I'll point you to the rescue. The rescue handles all adoptions.</p>
+  </div>
+  <div class="rr-grid">{"".join(cards)}</div>
+  <p class="rr-note reveal">The photos above are free stock images used as examples. They are not photos of animals currently looking for homes.</p>
+</div></section>
+
+<section class="rr-irina" id="irina"><div class="wrap"><div class="split">
+  <div class="reveal rr-irina-photo">
+    <img src="{rr_photo(irina)}" alt="{e(irina["alt"])}" width="1000" height="1500" loading="lazy">
+    <p class="photo-credit">Stock photo for illustration. Not a photo of Irina or the animals in her care.</p>
+  </div>
+  <div class="reveal prose">
+    <p class="eyebrow">{paw_mark()} A wider circle of care</p>
+    <h2>Supporting Irina Androvnova and the animals in Kherson, Ukraine</h2>
+    <p>During the war, I've been helping support Irina Androvnova in Kherson, Ukraine. Irina feeds, spays, neuters, and vaccinates animals who were left behind because of the war. As of December 2026, she was caring for around 30 cats and dogs every day.</p>
+  </div>
+</div></div></section>
+
+<section class="sec-cream rr-donate" id="donate"><div class="wrap narrow">
+  <div class="reveal prose">
+    <p class="eyebrow">{paw_mark()} Donations</p>
+    <h2>If you'd like to donate to support Irina's work</h2>
+    <p>Please contact me before sending any money. I speak with everyone who wants to donate first. If I can help, I'll introduce you to Irina personally. Before you donate, I'll ask you to confirm that you understand who you are giving to and what your donation supports.</p>
+    <p>To reach me, email <a href="mailto:{A["email"]}">{A["email"]}</a>.</p>
+  </div>
+</div></section>
+
+<section class="rr-contact" id="contact"><div class="wrap">
+  <div class="rr-contact-card reveal">
+    <p class="eyebrow">{paw_mark()} Contact</p>
+    <h2>Shahla Davies, MBA, REALTOR®</h2>
+    <p class="rr-broker"><strong>eXp Realty</strong> | The Eric T. Neith Team</p>
+    <p>eXp Realty, LLC is the brokerage.</p>
+    <ul class="contact-list">
+      <li><span>Cell</span><a href="{tel_href(A["cell"])}">{A["cell"]}</a></li>
+      <li><span>Office</span><a href="{tel_href(A["office"])}">{A["office"]}</a></li>
+      <li><span>Email</span><a href="mailto:{A["email"]}">{A["email"]}</a></li>
+    </ul>
+    <p class="rr-phones"><span>Cell {A["cell"]}</span> | <span>Office {A["office"]}</span></p>
+    <div class="rr-eho">{EHO}<span>Equal Housing Opportunity</span></div>
+    <p class="rr-sponsor">Shahla Davies sponsors Rockin Rescues with Craig Stevens on WZZO. Adoptions are handled by the rescue.</p>
+  </div>
+  {rr_credits()}
+</div></section>
+'''
+    schema = {"@context": "https://schema.org", "@type": "WebPage",
+              "name": "Rockin Rescues", "description": tagline,
+              "url": SITE_URL + "/rockin-rescues.html",
+              "isPartOf": {"@type": "WebSite", "name": SITE_NAME, "url": SITE_URL + "/"}}
+    page("rockin-rescues.html", "Rockin Rescues | Shahla Davies, eXp Realty",
+         "Rockin Rescues with Shahla Davies, eXp Realty, and Craig Stevens on WZZO. Finding furever homes for Lehigh Valley families and local shelter pets.",
+         body, active="/rockin-rescues.html", schema=[schema],
+         img="/assets/img/rockin-rescues/hero-husky-puppies.webp")
+
 def build_contact():
     body = page_hero("Contact", "Let's talk about your move", "Call, text, email or send a message. I'll get back to you quickly.", "/assets/img/shahla-davies-red-barn.webp") + contact_section(dark=False)
     page("contact.html", "Contact Shahla Davies, REALTOR® | eXp Realty",
@@ -984,6 +1136,7 @@ def build_llms():
         f"- [Specialties]({SITE_URL}/specialties.html): " + ", ".join(sp["title"] for sp in SPECIALTIES),
         f"- [Properties]({SITE_URL}/properties.html): recently sold homes and sales history",
         f"- [Blog]({SITE_URL}/blog/): guides on inherited homes, downsizing, divorce and VA loans",
+        f"- [Rockin Rescues]({SITE_URL}/rockin-rescues.html): {ROCKIN_RESCUES['tagline']}",
         f"- [Contact]({SITE_URL}/contact.html): phone, email and message form",
         f"- [Privacy policy]({SITE_URL}/privacy-policy): how information from forms, texts, email, and calls is used",
         f"- [Terms and conditions]({SITE_URL}/terms): website terms and SMS / text messaging terms",
@@ -1108,5 +1261,5 @@ def build_seo():
 
 if __name__ == "__main__":
     build_home(); build_about(); build_buy(); build_sell(); build_specialties(); build_properties()
-    build_communities(); build_blog(); build_resources(); build_contact(); build_misc(); build_legal(); build_seo()
+    build_communities(); build_blog(); build_resources(); build_rockin_rescues(); build_contact(); build_misc(); build_legal(); build_seo()
     print(f"Built {len(PAGES)} indexable pages.")

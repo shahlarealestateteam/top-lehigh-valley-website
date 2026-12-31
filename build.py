@@ -848,6 +848,46 @@ def rr_credits():
     return ('<p class="photo-credit rr-credits">Stock photo credits: ' + " · ".join(bits) +
             ". These photos are free for commercial use and are placeholders until real photos are ready.</p>")
 
+def rr_signup_button(cls="btn btn-gold"):
+    return f'<button class="{cls}" type="button" data-rr-open>Get Rockin Rescues updates</button>'
+
+def rr_signup_modal():
+    hero = ROCKIN_RESCUES["hero_photo"]
+    return f'''<div class="rr-modal" id="rr-signup" hidden>
+  <div class="rr-modal-backdrop" data-rr-close tabindex="-1"></div>
+  <div class="rr-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="rr-signup-title" aria-describedby="rr-signup-desc">
+    <button class="rr-modal-close" type="button" aria-label="Close signup" data-rr-close><span></span><span></span></button>
+    <div class="rr-modal-form-wrap">
+      <div class="rr-modal-photo">
+        <img src="{rr_photo(hero)}" alt="" width="280" height="220">
+        <span class="rr-modal-paw" aria-hidden="true">{paw_mark("paw")}</span>
+      </div>
+      <p class="eyebrow">{paw_mark()} Rockin Rescues</p>
+      <h2 id="rr-signup-title">Want puppy and kitty updates?</h2>
+      <p id="rr-signup-desc">Sign up for Rockin Rescues news and featured pets. Shahla will email you when new animals are featured.</p>
+      <form class="form rr-signup-form" action="/forms/submit.php" method="post" id="rr-signup-form">
+        <input type="hidden" name="form_type" value="rockin">
+        <input type="hidden" name="page" value="/rockin-rescues.html">
+        <div class="hp" aria-hidden="true"><label for="rr-hp">Leave blank</label><input id="rr-hp" name="company_website" tabindex="-1" autocomplete="off"></div>
+        <div><label for="rr-first">First name</label><input id="rr-first" name="first_name" required autocomplete="given-name"></div>
+        <div><label for="rr-last">Last name</label><input id="rr-last" name="last_name" required autocomplete="family-name"></div>
+        <div class="full"><label for="rr-email">Email</label><input id="rr-email" type="email" name="email" required autocomplete="email"></div>
+        <div class="full"><label for="rr-phone">Phone <span class="rr-optional">(optional)</span></label><input id="rr-phone" type="tel" name="phone" autocomplete="tel"></div>
+        <div class="full"><label class="check" for="rr-adopt"><input id="rr-adopt" type="checkbox" name="interested_adopt" value="yes"> <span>I'm interested in adopting</span></label></div>
+        <p class="full consent">Shahla Davies may email you Rockin Rescues updates and featured pets. You can ask to stop at any time. See the <a href="/privacy-policy">Privacy Policy</a>.</p>
+        <div class="full"><button class="btn btn-gold" type="submit">Send me updates</button></div>
+        <p class="form-status" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+    <div class="rr-modal-thanks" hidden>
+      <span class="rr-modal-paw rr-modal-paw-thanks" aria-hidden="true">{paw_mark("paw")}</span>
+      <h2 id="rr-thanks-title">Thank you!</h2>
+      <p>You're on the Rockin Rescues list. Shahla will send updates and featured pets to the email you shared.</p>
+      <button class="btn btn-dark" type="button" data-rr-close>Close</button>
+    </div>
+  </div>
+</div>'''
+
 def build_rockin_rescues():
     R = ROCKIN_RESCUES
     tagline = R["tagline"]
@@ -860,17 +900,30 @@ def build_rockin_rescues():
     <span class="rr-badge">Coming soon</span>
   </div>
   <div class="rr-card-body">
-    <p class="rr-kicker">Example photo</p>
-    <h3>Coming soon</h3>
-    <p>Meet our January pups and cats. This stock photo is a placeholder, not a pet looking for a home.</p>
+    <p class="rr-kicker">Example photo, not an adoptable pet</p>
+    <h3>{e(item["placeholder_name"])}</h3>
+    <p class="rr-age">{e(item["placeholder_age"])}</p>
+    <p>{e(item["placeholder_bio"])}</p>
   </div>
 </article>''')
     irina = R["irina_photo"]
+    steps = [
+        ("Meet the featured pets", "Starting early January 2027, Rockin Rescues will feature two to four animals a month. Each one has a story and a personality of their own."),
+        ("Watch on WZZO", "Shahla sponsors Rockin Rescues with Craig Stevens on WZZO. The segment schedule will be posted here when it is ready."),
+        ("Contact Shahla", "If you heard about an animal and would like to learn more, email Shahla. She will point you to the rescue."),
+        ("The rescue handles adoption", "Adoptions are handled by the rescue. This page shares the animals' stories and helps families find the right next step."),
+    ]
+    step_html = "".join(
+        f'<div class="rr-step reveal"><span class="rr-step-num">{i:02d}</span><h3>{t}</h3><p>{d}</p></div>'
+        for i, (t, d) in enumerate(steps, 1)
+    )
     body = f'''<!-- Rockin Rescues edit notes:
   Tagline: change ROCKIN_RESCUES["tagline"] in _src/data.py, then run python3 build.py.
   Stock photos: replace files in assets/img/rockin-rescues/ (keep the same filenames) or update the file names in ROCKIN_RESCUES, then rebuild.
   Shahla's own dog photos are in ROCKIN_RESCUES["ruby"]. They are not adoptable pets and do not need photo credits.
   Example cards are placeholders. Do not present a stock animal as a real adoptable pet.
+  Replace placeholder_name, placeholder_age, and placeholder_bio in ROCKIN_RESCUES["examples"] when real pets are ready.
+  Replace ROCKIN_RESCUES["schedule_placeholder"] when the WZZO segment schedule is ready.
 -->
 <section class="page-hero has-img rr-hero">
   <img class="bg kb" src="{rr_photo(hero)}" alt="{e(hero["alt"])}" width="1400" height="1088">
@@ -881,10 +934,20 @@ def build_rockin_rescues():
     <p class="rr-tagline">{e(tagline)}</p>
     <div class="btns">
       <a class="btn btn-gold" href="#animals">Meet the animals</a>
-      <a class="btn btn-line" href="mailto:{A["email"]}">Email Shahla</a>
+      {rr_signup_button("btn btn-line")}
     </div>
   </div>
 </section>
+
+<section class="rr-facts" aria-label="Rockin Rescues at a glance"><div class="wrap">
+  <div class="rr-facts-grid">
+    <div class="rr-fact reveal"><span>On air</span><strong>WZZO with Craig Stevens</strong></div>
+    <div class="rr-fact reveal"><span>Featured pets</span><strong>Two to four animals a month</strong></div>
+    <div class="rr-fact reveal"><span>Starts</span><strong>Early January 2027</strong></div>
+    <div class="rr-fact reveal"><span>Adoptions</span><strong>Handled by the rescue</strong></div>
+  </div>
+  <p class="rr-placeholder reveal" id="schedule"><strong>Placeholder:</strong> {e(R["schedule_placeholder"].replace("Placeholder: ", ""))}</p>
+</div></section>
 
 <section class="rr-welcome"><div class="wrap"><div class="split">
   <div class="reveal">
@@ -929,7 +992,44 @@ def build_rockin_rescues():
     <p>If you heard about an animal on WZZO and would like to learn more, email me at <a href="mailto:{A["email"]}">{A["email"]}</a> and I'll point you to the rescue. The rescue handles all adoptions.</p>
   </div>
   <div class="rr-grid">{"".join(cards)}</div>
-  <p class="rr-note reveal">The photos above are free stock images used as examples. They are not photos of animals currently looking for homes.</p>
+  <p class="rr-note reveal">The photos above are free stock images used as examples. They are not photos of animals currently looking for homes. {e(R["photo_placeholder_note"])}</p>
+  <div class="rr-inline-cta reveal">{rr_signup_button()}</div>
+</div></section>
+
+<section class="sec-cream rr-how" id="how-it-works"><div class="wrap">
+  <div class="sec-head reveal">
+    <p class="eyebrow">{paw_mark()} How it works</p>
+    <h2>From a first hello to a furever home.</h2>
+    <p class="lead">A simple path for anyone who hears about a featured pet and wants to learn more.</p>
+  </div>
+  <div class="rr-steps">{step_html}</div>
+</div></section>
+
+<section class="rr-help" id="ways-to-help"><div class="wrap">
+  <div class="sec-head reveal">
+    <p class="eyebrow">{paw_mark()} Ways to help</p>
+    <h2>Small steps that help a pet find home.</h2>
+  </div>
+  <div class="rr-help-grid">
+    <article class="rr-help-card reveal">
+      {paw_mark("paw rr-help-paw")}
+      <h3>Get updates</h3>
+      <p>Sign up for Rockin Rescues news and featured pets, so you hear when new animals are ready to meet.</p>
+      {rr_signup_button("btn btn-outline")}
+    </article>
+    <article class="rr-help-card reveal">
+      {paw_mark("paw rr-help-paw")}
+      <h3>Ask about a pet</h3>
+      <p>Heard about an animal on WZZO? Email Shahla and she will point you to the rescue. The rescue handles all adoptions.</p>
+      <a class="btn btn-outline" href="mailto:{A["email"]}">Email Shahla</a>
+    </article>
+    <article class="rr-help-card reveal">
+      {paw_mark("paw rr-help-paw")}
+      <h3>Support Irina's work</h3>
+      <p>If you would like to donate to support Irina Androvnova in Kherson, Ukraine, contact Shahla first. She speaks with every donor before any introduction.</p>
+      <a class="btn btn-outline" href="#donate">Read before you donate</a>
+    </article>
+  </div>
 </div></section>
 
 <section class="rr-irina" id="irina"><div class="wrap"><div class="split">
@@ -953,6 +1053,15 @@ def build_rockin_rescues():
   </div>
 </div></section>
 
+<section class="rr-signup-band" id="updates"><div class="wrap">
+  <div class="rr-signup-band-inner reveal">
+    <p class="eyebrow">{paw_mark()} Stay close</p>
+    <h2>Get Rockin Rescues updates</h2>
+    <p>Be first to hear about featured pets and Rockin Rescues news from Shahla.</p>
+    {rr_signup_button()}
+  </div>
+</div></section>
+
 <section class="rr-contact" id="contact"><div class="wrap">
   <div class="rr-contact-card reveal">
     <p class="eyebrow">{paw_mark()} Contact</p>
@@ -970,6 +1079,7 @@ def build_rockin_rescues():
   </div>
   {rr_credits()}
 </div></section>
+{rr_signup_modal()}
 '''
     schema = {"@context": "https://schema.org", "@type": "WebPage",
               "name": "Rockin Rescues", "description": tagline,
@@ -1026,6 +1136,7 @@ def build_legal():
 <li>Messages you send through a form, by text, by email, or by phone</li>
 <li>The page address of the form you submitted, so we know where you wrote from</li>
 <li>Whether you checked the optional email box or the optional text-message box</li>
+<li>If you sign up for Rockin Rescues updates: your first name, last name, email address, optional phone number, and whether you checked that you are interested in adopting</li>
 </ul>
 <p>If you submit a form, the server may briefly keep the internet address (IP address) of that submission to slow down repeated spam. That address is not included in the message Shahla receives.</p>
 <p>There is no account to create on this website.</p>
@@ -1038,6 +1149,7 @@ def build_legal():
 <li>Send appointment and transaction updates</li>
 <li>Send reminders about those appointments and transactions</li>
 <li>Keep a record of the conversation so we can follow through</li>
+<li>Send Rockin Rescues updates and featured pet news if you sign up for them</li>
 </ul>
 <p>We do not sell your information.</p>
 
@@ -1059,11 +1171,11 @@ def build_legal():
 <p>Pages and forms on this website use an encrypted connection (HTTPS). Access to email and to Follow Up Boss is limited to Shahla and people who help her serve clients. No way of sending or storing information is perfect.</p>
 
 <h2>Your choices</h2>
-<p>You can ask us to correct or delete your information, or to stop contacting you, by email or by phone at {phones}. For text messages, reply STOP to opt out at any time, and reply HELP for help. To leave the monthly email newsletter, use the unsubscribe link in the email or write to us. You can also choose not to fill out a form.</p>
+<p>You can ask us to correct or delete your information, or to stop contacting you, by email or by phone at {phones}. For text messages, reply STOP to opt out at any time, and reply HELP for help. To leave the monthly email newsletter, use the unsubscribe link in the email or write to us. To stop Rockin Rescues update emails, write to us or call. You can also choose not to fill out a form.</p>
 <p>Text message terms are on the <a href="/terms#sms">terms page</a>.</p>
 
 <h2>Children</h2>
-<p>This website is for adults who are asking about buying or selling a home. We do not knowingly collect information from children under 13. If you believe a child has sent us information, contact us and we will delete it.</p>
+<p>This website is for adults who are asking about buying or selling a home, or who want Rockin Rescues updates. We do not knowingly collect information from children under 13. If you believe a child has sent us information, contact us and we will delete it.</p>
 
 <h2>Changes to this policy</h2>
 <p>We may update this policy from time to time. When we do, the effective date at the top of the page will change.</p>

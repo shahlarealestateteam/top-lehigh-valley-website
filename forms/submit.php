@@ -41,7 +41,7 @@ if (!empty($_POST['company_website'])) {
 }
 
 function field($name, $max = 500) {
-    $v = trim((string)($_POST[$name] ?? ''));
+    $v = trim(strip_tags((string)($_POST[$name] ?? '')));
     $v = str_replace(["\r", "\0"], '', $v);
     return mb_substr($v, 0, $max);
 }
@@ -62,14 +62,24 @@ $timeline  = field('timeline', 60);
 $page      = field('page', 200);
 $emailConsent = field('consent_email', 10) === 'yes' ? 'Yes' : 'No';
 $smsConsent   = field('consent_sms', 10) === 'yes' ? 'Yes' : 'No';
+$adoptInterest = field('interested_adopt', 10) === 'yes' ? 'Yes' : 'No';
 // The newsletter form is the email opt-in. It has no text-message box.
 if ($type === 'newsletter') $emailConsent = 'Yes';
+// Rockin Rescues signup is an email-updates opt-in. Phone is optional. No SMS box.
+if ($type === 'rockin') $emailConsent = 'Yes';
 
-if ($firstName === '' || ($email === '' && $phone === '')) {
+if ($type === 'rockin') {
+    if ($firstName === '' || $lastName === '' || $email === '') {
+        respond(false, 'Please add your first name, last name, and email.');
+    }
+} elseif ($firstName === '' || ($email === '' && $phone === '')) {
     respond(false, 'Please add your name and an email or phone number.');
 }
 if ($email !== '' && !filter_var($email, FILTER_VALIDATE_EMAIL)) {
     respond(false, 'That email address does not look right. Please check it.');
+}
+if ($type === 'rockin' && $email === '') {
+    respond(false, 'Please add your email.');
 }
 if ($type === 'valuation' && $street === '') {
     respond(false, 'Please add the property address.');
@@ -94,6 +104,7 @@ $labels = [
     'buyer'     => 'Buyer inquiry',
     'showing'   => 'Showing request',
     'newsletter'=> 'Newsletter sign-up',
+    'rockin'    => 'Rockin Rescues sign-up',
 ];
 $label = $labels[$type] ?? 'Website inquiry';
 
@@ -108,6 +119,7 @@ $lines = [
     "SMS consent: $smsConsent",
 ];
 if ($interest !== '') $lines[] = "Interested in: $interest";
+if ($type === 'rockin') $lines[] = "Interested in adopting: $adoptInterest";
 if ($street !== '')   $lines[] = "Property: $street, $city PA $zip";
 if ($beds !== '' || $baths !== '') $lines[] = "Beds/Baths: $beds / $baths";
 if ($timeline !== '') $lines[] = "Timeline: $timeline";
@@ -130,7 +142,8 @@ $configPath = dirname(__DIR__, 2) . '/fub-config.php';
 if (is_file($configPath)) {
     require_once $configPath;
 }
-if (defined('FUB_API_KEY') && FUB_API_KEY !== '' && function_exists('curl_init')) {
+// Rockin Rescues signups are emailed only. They are not real estate leads.
+if ($type !== 'rockin' && defined('FUB_API_KEY') && FUB_API_KEY !== '' && function_exists('curl_init')) {
     $person = ['firstName' => $firstName, 'lastName' => $lastName, 'tags' => ['Website', $label]];
     if ($email !== '') $person['emails'] = [['value' => $email]];
     if ($phone !== '') $person['phones'] = [['value' => $phone]];
@@ -168,7 +181,7 @@ if (defined('FUB_API_KEY') && FUB_API_KEY !== '' && function_exists('curl_init')
 if (!$mailed && !$fubSent) {
     respond(false, 'Sorry, that did not go through. Please call 484-547-8259 (cell) or 888-397-7352 (office).');
 }
-$allowedForms = ['contact', 'valuation', 'buyer', 'showing', 'newsletter'];
+$allowedForms = ['contact', 'valuation', 'buyer', 'showing', 'newsletter', 'rockin'];
 $safeForm = in_array($type, $allowedForms, true) ? $type : 'contact';
 $safePage = (preg_match('#^/[A-Za-z0-9._/-]*$#', $page) && strpos($page, '..') === false) ? $page : '';
 $next = '/thank-you.html?form=' . rawurlencode($safeForm);

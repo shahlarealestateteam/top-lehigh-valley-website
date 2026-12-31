@@ -30,7 +30,7 @@ LEGAL = {
     "entity": "MRK 548 LLC d/b/a Shahla Davies, eXp Realty",
     "person": "Shahla Davies, MBA, REALTOR®, eXp Realty, LLC, The Eric T. Neith Team",
     "street": "1306 Hamilton Street, 2nd Floor, Allentown, PA 18102",
-    "effective": "December 15, 2026",
+    "effective": "December 31, 2026",
     "sms_program": "Shahla Davies, eXp Realty Text Alerts",
     "sms_no_share": (
         "No mobile information will be shared with third parties or affiliates for marketing or promotional purposes. "
@@ -356,6 +356,8 @@ ROCKIN_RESCUES = {
             },
         ],
     },
+    # Clearly marked placeholders. Replace name, age, bio, and photo when real pets are ready.
+    # Do not invent pet names, ages, or bios.
     "examples": [
         {
             "file": "example-golden-puppy.webp",
@@ -364,6 +366,9 @@ ROCKIN_RESCUES = {
             "source": "Pexels",
             "url": "https://www.pexels.com/photo/portrait-of-golden-retriever-puppy-5112626/",
             "license": "Pexels License",
+            "placeholder_name": "Placeholder: pet name",
+            "placeholder_age": "Placeholder: age",
+            "placeholder_bio": "Placeholder: short bio. Shahla will add this pet's story here.",
         },
         {
             "file": "example-spotted-puppy.webp",
@@ -372,6 +377,9 @@ ROCKIN_RESCUES = {
             "source": "Pexels",
             "url": "https://www.pexels.com/photo/portrait-of-cute-puppy-outdoors-11299463/",
             "license": "Pexels License",
+            "placeholder_name": "Placeholder: pet name",
+            "placeholder_age": "Placeholder: age",
+            "placeholder_bio": "Placeholder: short bio. Shahla will add this pet's story here.",
         },
         {
             "file": "example-ginger-kitten.webp",
@@ -380,6 +388,9 @@ ROCKIN_RESCUES = {
             "source": "Pexels",
             "url": "https://www.pexels.com/photo/adorable-ginger-kitten-staring-curiously-36671897/",
             "license": "Pexels License",
+            "placeholder_name": "Placeholder: pet name",
+            "placeholder_age": "Placeholder: age",
+            "placeholder_bio": "Placeholder: short bio. Shahla will add this pet's story here.",
         },
         {
             "file": "example-white-kitten.webp",
@@ -388,8 +399,13 @@ ROCKIN_RESCUES = {
             "source": "Pexels",
             "url": "https://www.pexels.com/photo/portrait-of-a-cute-white-kitten-looking-up-19661458/",
             "license": "Pexels License",
+            "placeholder_name": "Placeholder: pet name",
+            "placeholder_age": "Placeholder: age",
+            "placeholder_bio": "Placeholder: short bio. Shahla will add this pet's story here.",
         },
     ],
+    "schedule_placeholder": "Placeholder: WZZO segment schedule. Shahla will add the day and time here.",
+    "photo_placeholder_note": "Placeholder: real photos of featured pets will replace these stock images.",
 }
 
 FAQ = [

@@ -14,7 +14,7 @@
 <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@300;400;500;600;700;800&display=swap">
-<link rel="stylesheet" href="/assets/css/site.css?v=1ed936b7">
+<link rel="stylesheet" href="/assets/css/site.css?v=9ec913eb">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-CT10YL84TE"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-CT10YL84TE");</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "RealEstateAgent", "name": "Shahla Davies, MBA, REALTOR® - eXp Realty, LLC", "alternateName": "Top Lehigh Valley Homes", "url": "https://toplehighvalleyhomes.com/", "image": "https://toplehighvalleyhomes.com/assets/img/shahla-davies-realtor-portrait.webp", "telephone": ["+1-484-547-8259", "+1-888-397-7352"], "email": "shahla@toplehighvalleyhomes.com", "address": {"@type": "PostalAddress", "streetAddress": "1306 Hamilton St, 2nd Floor", "addressLocality": "Allentown", "addressRegion": "PA", "postalCode": "18102", "addressCountry": "US"}, "areaServed": [{"@type": "City", "name": "Nazareth, PA"}, {"@type": "City", "name": "Easton, PA"}, {"@type": "City", "name": "Allentown, PA"}, {"@type": "City", "name": "Bethlehem, PA"}, {"@type": "City", "name": "Upper Nazareth Township, PA"}, {"@type": "City", "name": "Lower Nazareth Township, PA"}, {"@type": "City", "name": "Bath, PA"}, {"@type": "City", "name": "Palmer Township, PA"}, {"@type": "City", "name": "Forks Township, PA"}, {"@type": "City", "name": "Bethlehem Township, PA"}, {"@type": "City", "name": "The Poconos, PA"}, {"@type": "Place", "name": "Lehigh Valley, PA"}], "parentOrganization": {"@type": "RealEstateAgent", "name": "eXp Realty, LLC", "telephone": "+1-888-397-7352"}, "sameAs": ["https://shahladavies.exprealty.com/", "https://share.google/T0n7nGEnEhdpYwefN", "https://www.zillow.com/profile/ShahlaDavies", "https://www.facebook.com/ShahlaDaviesRealtor", "https://www.instagram.com/saeber112312/", "https://www.linkedin.com/in/shahla-davies", "https://www.youtube.com/channel/UCHm4-syXFeJXH2vw5xFlhwA"], "knowsAbout": ["Probate & Estate Sales", "Downsizing & 55+ Moves", "Divorce Real Estate", "VA & Military Buyers", "Building Lots & Land", "Luxury Homes", "First-Time Buyers", "Relocation to the Lehigh Valley"]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Rockin Rescues", "description": "Finding “furever” homes for Lehigh Valley families and our local shelter pets", "url": "https://toplehighvalleyhomes.com/rockin-rescues.html", "isPartOf": {"@type": "WebSite", "name": "Top Lehigh Valley Homes", "url": "https://toplehighvalleyhomes.com/"}}</script>
 </head>
 <body>
@@ -52,6 +52,8 @@
   Stock photos: replace files in assets/img/rockin-rescues/ (keep the same filenames) or update the file names in ROCKIN_RESCUES, then rebuild.
   Shahla's own dog photos are in ROCKIN_RESCUES["ruby"]. They are not adoptable pets and do not need photo credits.
   Example cards are placeholders. Do not present a stock animal as a real adoptable pet.
+  Replace placeholder_name, placeholder_age, and placeholder_bio in ROCKIN_RESCUES["examples"] when real pets are ready.
+  Replace ROCKIN_RESCUES["schedule_placeholder"] when the WZZO segment schedule is ready.
 -->
 <section class="page-hero has-img rr-hero">
   <img class="bg kb" src="/assets/img/rockin-rescues/hero-husky-puppies.webp" alt="Stock photo of two Siberian husky puppies playfighting beside a brick wall. Example image, not an adoptable pet." width="1400" height="1088">
@@ -62,10 +64,20 @@
     <p class="rr-tagline">Finding “furever” homes for Lehigh Valley families and our local shelter pets</p>
     <div class="btns">
       <a class="btn btn-gold" href="#animals">Meet the animals</a>
-      <a class="btn btn-line" href="mailto:shahla@toplehighvalleyhomes.com">Email Shahla</a>
+      <button class="btn btn-line" type="button" data-rr-open>Get Rockin Rescues updates</button>
     </div>
   </div>
 </section>
+
+<section class="rr-facts" aria-label="Rockin Rescues at a glance"><div class="wrap">
+  <div class="rr-facts-grid">
+    <div class="rr-fact reveal"><span>On air</span><strong>WZZO with Craig Stevens</strong></div>
+    <div class="rr-fact reveal"><span>Featured pets</span><strong>Two to four animals a month</strong></div>
+    <div class="rr-fact reveal"><span>Starts</span><strong>Early January 2027</strong></div>
+    <div class="rr-fact reveal"><span>Adoptions</span><strong>Handled by the rescue</strong></div>
+  </div>
+  <p class="rr-placeholder reveal" id="schedule"><strong>Placeholder:</strong> WZZO segment schedule. Shahla will add the day and time here.</p>
+</div></section>
 
 <section class="rr-welcome"><div class="wrap"><div class="split">
   <div class="reveal">
@@ -118,9 +130,10 @@
     <span class="rr-badge">Coming soon</span>
   </div>
   <div class="rr-card-body">
-    <p class="rr-kicker">Example photo</p>
-    <h3>Coming soon</h3>
-    <p>Meet our January pups and cats. This stock photo is a placeholder, not a pet looking for a home.</p>
+    <p class="rr-kicker">Example photo, not an adoptable pet</p>
+    <h3>Placeholder: pet name</h3>
+    <p class="rr-age">Placeholder: age</p>
+    <p>Placeholder: short bio. Shahla will add this pet&#x27;s story here.</p>
   </div>
 </article><article class="rr-card reveal">
   <div class="rr-card-photo">
@@ -128,9 +141,10 @@
     <span class="rr-badge">Coming soon</span>
   </div>
   <div class="rr-card-body">
-    <p class="rr-kicker">Example photo</p>
-    <h3>Coming soon</h3>
-    <p>Meet our January pups and cats. This stock photo is a placeholder, not a pet looking for a home.</p>
+    <p class="rr-kicker">Example photo, not an adoptable pet</p>
+    <h3>Placeholder: pet name</h3>
+    <p class="rr-age">Placeholder: age</p>
+    <p>Placeholder: short bio. Shahla will add this pet&#x27;s story here.</p>
   </div>
 </article><article class="rr-card reveal">
   <div class="rr-card-photo">
@@ -138,9 +152,10 @@
     <span class="rr-badge">Coming soon</span>
   </div>
   <div class="rr-card-body">
-    <p class="rr-kicker">Example photo</p>
-    <h3>Coming soon</h3>
-    <p>Meet our January pups and cats. This stock photo is a placeholder, not a pet looking for a home.</p>
+    <p class="rr-kicker">Example photo, not an adoptable pet</p>
+    <h3>Placeholder: pet name</h3>
+    <p class="rr-age">Placeholder: age</p>
+    <p>Placeholder: short bio. Shahla will add this pet&#x27;s story here.</p>
   </div>
 </article><article class="rr-card reveal">
   <div class="rr-card-photo">
@@ -148,12 +163,50 @@
     <span class="rr-badge">Coming soon</span>
   </div>
   <div class="rr-card-body">
-    <p class="rr-kicker">Example photo</p>
-    <h3>Coming soon</h3>
-    <p>Meet our January pups and cats. This stock photo is a placeholder, not a pet looking for a home.</p>
+    <p class="rr-kicker">Example photo, not an adoptable pet</p>
+    <h3>Placeholder: pet name</h3>
+    <p class="rr-age">Placeholder: age</p>
+    <p>Placeholder: short bio. Shahla will add this pet&#x27;s story here.</p>
   </div>
 </article></div>
-  <p class="rr-note reveal">The photos above are free stock images used as examples. They are not photos of animals currently looking for homes.</p>
+  <p class="rr-note reveal">The photos above are free stock images used as examples. They are not photos of animals currently looking for homes. Placeholder: real photos of featured pets will replace these stock images.</p>
+  <div class="rr-inline-cta reveal"><button class="btn btn-gold" type="button" data-rr-open>Get Rockin Rescues updates</button></div>
+</div></section>
+
+<section class="sec-cream rr-how" id="how-it-works"><div class="wrap">
+  <div class="sec-head reveal">
+    <p class="eyebrow"><svg class="paw" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><ellipse cx="18" cy="18" rx="7" ry="9"/><ellipse cx="46" cy="18" rx="7" ry="9"/><ellipse cx="10" cy="34" rx="6.2" ry="8"/><ellipse cx="54" cy="34" rx="6.2" ry="8"/><ellipse cx="32" cy="44" rx="14" ry="12"/></svg> How it works</p>
+    <h2>From a first hello to a furever home.</h2>
+    <p class="lead">A simple path for anyone who hears about a featured pet and wants to learn more.</p>
+  </div>
+  <div class="rr-steps"><div class="rr-step reveal"><span class="rr-step-num">01</span><h3>Meet the featured pets</h3><p>Starting early January 2027, Rockin Rescues will feature two to four animals a month. Each one has a story and a personality of their own.</p></div><div class="rr-step reveal"><span class="rr-step-num">02</span><h3>Watch on WZZO</h3><p>Shahla sponsors Rockin Rescues with Craig Stevens on WZZO. The segment schedule will be posted here when it is ready.</p></div><div class="rr-step reveal"><span class="rr-step-num">03</span><h3>Contact Shahla</h3><p>If you heard about an animal and would like to learn more, email Shahla. She will point you to the rescue.</p></div><div class="rr-step reveal"><span class="rr-step-num">04</span><h3>The rescue handles adoption</h3><p>Adoptions are handled by the rescue. This page shares the animals' stories and helps families find the right next step.</p></div></div>
+</div></section>
+
+<section class="rr-help" id="ways-to-help"><div class="wrap">
+  <div class="sec-head reveal">
+    <p class="eyebrow"><svg class="paw" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><ellipse cx="18" cy="18" rx="7" ry="9"/><ellipse cx="46" cy="18" rx="7" ry="9"/><ellipse cx="10" cy="34" rx="6.2" ry="8"/><ellipse cx="54" cy="34" rx="6.2" ry="8"/><ellipse cx="32" cy="44" rx="14" ry="12"/></svg> Ways to help</p>
+    <h2>Small steps that help a pet find home.</h2>
+  </div>
+  <div class="rr-help-grid">
+    <article class="rr-help-card reveal">
+      <svg class="paw rr-help-paw" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><ellipse cx="18" cy="18" rx="7" ry="9"/><ellipse cx="46" cy="18" rx="7" ry="9"/><ellipse cx="10" cy="34" rx="6.2" ry="8"/><ellipse cx="54" cy="34" rx="6.2" ry="8"/><ellipse cx="32" cy="44" rx="14" ry="12"/></svg>
+      <h3>Get updates</h3>
+      <p>Sign up for Rockin Rescues news and featured pets, so you hear when new animals are ready to meet.</p>
+      <button class="btn btn-outline" type="button" data-rr-open>Get Rockin Rescues updates</button>
+    </article>
+    <article class="rr-help-card reveal">
+      <svg class="paw rr-help-paw" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><ellipse cx="18" cy="18" rx="7" ry="9"/><ellipse cx="46" cy="18" rx="7" ry="9"/><ellipse cx="10" cy="34" rx="6.2" ry="8"/><ellipse cx="54" cy="34" rx="6.2" ry="8"/><ellipse cx="32" cy="44" rx="14" ry="12"/></svg>
+      <h3>Ask about a pet</h3>
+      <p>Heard about an animal on WZZO? Email Shahla and she will point you to the rescue. The rescue handles all adoptions.</p>
+      <a class="btn btn-outline" href="mailto:shahla@toplehighvalleyhomes.com">Email Shahla</a>
+    </article>
+    <article class="rr-help-card reveal">
+      <svg class="paw rr-help-paw" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><ellipse cx="18" cy="18" rx="7" ry="9"/><ellipse cx="46" cy="18" rx="7" ry="9"/><ellipse cx="10" cy="34" rx="6.2" ry="8"/><ellipse cx="54" cy="34" rx="6.2" ry="8"/><ellipse cx="32" cy="44" rx="14" ry="12"/></svg>
+      <h3>Support Irina's work</h3>
+      <p>If you would like to donate to support Irina Androvnova in Kherson, Ukraine, contact Shahla first. She speaks with every donor before any introduction.</p>
+      <a class="btn btn-outline" href="#donate">Read before you donate</a>
+    </article>
+  </div>
 </div></section>
 
 <section class="rr-irina" id="irina"><div class="wrap"><div class="split">
@@ -177,6 +230,15 @@
   </div>
 </div></section>
 
+<section class="rr-signup-band" id="updates"><div class="wrap">
+  <div class="rr-signup-band-inner reveal">
+    <p class="eyebrow"><svg class="paw" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><ellipse cx="18" cy="18" rx="7" ry="9"/><ellipse cx="46" cy="18" rx="7" ry="9"/><ellipse cx="10" cy="34" rx="6.2" ry="8"/><ellipse cx="54" cy="34" rx="6.2" ry="8"/><ellipse cx="32" cy="44" rx="14" ry="12"/></svg> Stay close</p>
+    <h2>Get Rockin Rescues updates</h2>
+    <p>Be first to hear about featured pets and Rockin Rescues news from Shahla.</p>
+    <button class="btn btn-gold" type="button" data-rr-open>Get Rockin Rescues updates</button>
+  </div>
+</div></section>
+
 <section class="rr-contact" id="contact"><div class="wrap">
   <div class="rr-contact-card reveal">
     <p class="eyebrow"><svg class="paw" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><ellipse cx="18" cy="18" rx="7" ry="9"/><ellipse cx="46" cy="18" rx="7" ry="9"/><ellipse cx="10" cy="34" rx="6.2" ry="8"/><ellipse cx="54" cy="34" rx="6.2" ry="8"/><ellipse cx="32" cy="44" rx="14" ry="12"/></svg> Contact</p>
@@ -194,6 +256,40 @@
   </div>
   <p class="photo-credit rr-credits">Stock photo credits: <a href="https://www.pexels.com/photo/two-husky-puppies-playfighting-9809436/" target="_blank" rel="noopener">Mihaela Pastiu via Pexels</a> (Pexels License) · <a href="https://unsplash.com/photos/white-and-gray-kitten-lying-on-gray-textile-UONij8U_oVc" target="_blank" rel="noopener">Nadezhda Nikolaenko via Unsplash</a> (Unsplash License) · <a href="https://www.pexels.com/photo/portrait-of-golden-retriever-puppy-5112626/" target="_blank" rel="noopener">Lesław Dzik via Pexels</a> (Pexels License) · <a href="https://www.pexels.com/photo/portrait-of-cute-puppy-outdoors-11299463/" target="_blank" rel="noopener">Luis Quintero via Pexels</a> (Pexels License) · <a href="https://www.pexels.com/photo/adorable-ginger-kitten-staring-curiously-36671897/" target="_blank" rel="noopener">KyoRa Kee via Pexels</a> (Pexels License) · <a href="https://www.pexels.com/photo/portrait-of-a-cute-white-kitten-looking-up-19661458/" target="_blank" rel="noopener">Botond Dobozi via Pexels</a> (Pexels License). These photos are free for commercial use and are placeholders until real photos are ready.</p>
 </div></section>
+<div class="rr-modal" id="rr-signup" hidden>
+  <div class="rr-modal-backdrop" data-rr-close tabindex="-1"></div>
+  <div class="rr-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="rr-signup-title" aria-describedby="rr-signup-desc">
+    <button class="rr-modal-close" type="button" aria-label="Close signup" data-rr-close><span></span><span></span></button>
+    <div class="rr-modal-form-wrap">
+      <div class="rr-modal-photo">
+        <img src="/assets/img/rockin-rescues/hero-husky-puppies.webp" alt="" width="280" height="220">
+        <span class="rr-modal-paw" aria-hidden="true"><svg class="paw" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><ellipse cx="18" cy="18" rx="7" ry="9"/><ellipse cx="46" cy="18" rx="7" ry="9"/><ellipse cx="10" cy="34" rx="6.2" ry="8"/><ellipse cx="54" cy="34" rx="6.2" ry="8"/><ellipse cx="32" cy="44" rx="14" ry="12"/></svg></span>
+      </div>
+      <p class="eyebrow"><svg class="paw" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><ellipse cx="18" cy="18" rx="7" ry="9"/><ellipse cx="46" cy="18" rx="7" ry="9"/><ellipse cx="10" cy="34" rx="6.2" ry="8"/><ellipse cx="54" cy="34" rx="6.2" ry="8"/><ellipse cx="32" cy="44" rx="14" ry="12"/></svg> Rockin Rescues</p>
+      <h2 id="rr-signup-title">Want puppy and kitty updates?</h2>
+      <p id="rr-signup-desc">Sign up for Rockin Rescues news and featured pets. Shahla will email you when new animals are featured.</p>
+      <form class="form rr-signup-form" action="/forms/submit.php" method="post" id="rr-signup-form">
+        <input type="hidden" name="form_type" value="rockin">
+        <input type="hidden" name="page" value="/rockin-rescues.html">
+        <div class="hp" aria-hidden="true"><label for="rr-hp">Leave blank</label><input id="rr-hp" name="company_website" tabindex="-1" autocomplete="off"></div>
+        <div><label for="rr-first">First name</label><input id="rr-first" name="first_name" required autocomplete="given-name"></div>
+        <div><label for="rr-last">Last name</label><input id="rr-last" name="last_name" required autocomplete="family-name"></div>
+        <div class="full"><label for="rr-email">Email</label><input id="rr-email" type="email" name="email" required autocomplete="email"></div>
+        <div class="full"><label for="rr-phone">Phone <span class="rr-optional">(optional)</span></label><input id="rr-phone" type="tel" name="phone" autocomplete="tel"></div>
+        <div class="full"><label class="check" for="rr-adopt"><input id="rr-adopt" type="checkbox" name="interested_adopt" value="yes"> <span>I'm interested in adopting</span></label></div>
+        <p class="full consent">Shahla Davies may email you Rockin Rescues updates and featured pets. You can ask to stop at any time. See the <a href="/privacy-policy">Privacy Policy</a>.</p>
+        <div class="full"><button class="btn btn-gold" type="submit">Send me updates</button></div>
+        <p class="form-status" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+    <div class="rr-modal-thanks" hidden>
+      <span class="rr-modal-paw rr-modal-paw-thanks" aria-hidden="true"><svg class="paw" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><ellipse cx="18" cy="18" rx="7" ry="9"/><ellipse cx="46" cy="18" rx="7" ry="9"/><ellipse cx="10" cy="34" rx="6.2" ry="8"/><ellipse cx="54" cy="34" rx="6.2" ry="8"/><ellipse cx="32" cy="44" rx="14" ry="12"/></svg></span>
+      <h2 id="rr-thanks-title">Thank you!</h2>
+      <p>You're on the Rockin Rescues list. Shahla will send updates and featured pets to the email you shared.</p>
+      <button class="btn btn-dark" type="button" data-rr-close>Close</button>
+    </div>
+  </div>
+</div>
 
 </main>
 <footer class="site-footer">
@@ -225,6 +321,6 @@
     </div>
   </div>
 </footer>
-<script src="/assets/js/site.js?v=1ed936b7" defer></script>
+<script src="/assets/js/site.js?v=9ec913eb" defer></script>
 </body>
 </html>

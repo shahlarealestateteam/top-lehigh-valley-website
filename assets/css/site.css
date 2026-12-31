@@ -673,6 +673,14 @@ h3,h4{font-family:var(--sans);font-weight:700;letter-spacing:0}
 /* Rockin Rescues */
 .paw{width:18px;height:18px;fill:currentColor;flex:none}
 .paw-hero{width:16px;height:16px}
+.dr-col a.nav-rr{display:inline-flex;align-items:center;gap:.38em}
+.paw-nav{display:inline-block;width:13px;height:13px;margin-right:.38em;fill:currentColor;flex:none;vertical-align:-2px;transform-origin:50% 60%}
+.dr-col a.nav-rr .paw-nav{margin-right:0;vertical-align:0}
+.nav a.nav-rr:hover .paw-nav,.nav a.nav-rr:focus-visible .paw-nav,.dr-col a.nav-rr:hover .paw-nav,.dr-col a.nav-rr:focus-visible .paw-nav{animation:paw-wiggle .45s ease-in-out}
+@keyframes paw-wiggle{0%,100%{transform:rotate(0)}30%{transform:rotate(-14deg)}60%{transform:rotate(10deg)}}
+@media (prefers-reduced-motion:reduce){
+  .nav a.nav-rr:hover .paw-nav,.nav a.nav-rr:focus-visible .paw-nav,.dr-col a.nav-rr:hover .paw-nav,.dr-col a.nav-rr:focus-visible .paw-nav{animation:none}
+}
 .rr-hero .bg{opacity:.58;filter:none;object-position:60% 40%}
 .rr-hero .eyebrow{color:var(--gold)}
 .rr-tagline{max-width:640px;font-size:1.2rem}

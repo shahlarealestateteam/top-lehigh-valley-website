@@ -183,3 +183,126 @@
     }
   }
 })();
+
+/* Rockin Rescues signup popup. Markup exists only on that page. */
+(function () {
+  var modal = document.getElementById('rr-signup');
+  if (!modal) return;
+  var KEY = 'tlvh-rr-signup';
+  var dialog = modal.querySelector('.rr-modal-dialog');
+  var form = document.getElementById('rr-signup-form');
+  var formWrap = modal.querySelector('.rr-modal-form-wrap');
+  var thanks = modal.querySelector('.rr-modal-thanks');
+  var lastFocus = null;
+  var opened = false;
+  var autoDone = false;
+
+  function seen() {
+    try { return localStorage.getItem(KEY) === '1'; } catch (err) { return false; }
+  }
+  function markSeen() {
+    try { localStorage.setItem(KEY, '1'); } catch (err) {}
+  }
+  function visible(el) {
+    return el && !el.disabled && !el.closest('[hidden]') && el.offsetParent !== null;
+  }
+  function focusables() {
+    return Array.prototype.slice.call(dialog.querySelectorAll('a[href], button, input, select, textarea')).filter(visible);
+  }
+  function showForm() {
+    if (formWrap) formWrap.hidden = false;
+    if (thanks) thanks.hidden = true;
+    dialog.setAttribute('aria-labelledby', 'rr-signup-title');
+    dialog.setAttribute('aria-describedby', 'rr-signup-desc');
+  }
+  function showThanks() {
+    if (formWrap) formWrap.hidden = true;
+    if (thanks) thanks.hidden = false;
+    dialog.setAttribute('aria-labelledby', 'rr-thanks-title');
+    dialog.removeAttribute('aria-describedby');
+    var closeBtn = thanks.querySelector('[data-rr-close]');
+    if (closeBtn) closeBtn.focus();
+  }
+  function openModal(fromAuto) {
+    if (opened) return;
+    opened = true;
+    lastFocus = document.activeElement;
+    showForm();
+    modal.hidden = false;
+    modal.classList.add('is-open');
+    document.body.classList.add('no-scroll');
+    markSeen();
+    var first = form && form.querySelector('#rr-first');
+    if (first) first.focus();
+    if (fromAuto) autoDone = true;
+  }
+  function closeModal() {
+    if (!opened) return;
+    opened = false;
+    modal.classList.remove('is-open');
+    modal.hidden = true;
+    document.body.classList.remove('no-scroll');
+    markSeen();
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+  function maybeAuto() {
+    if (autoDone || opened || seen()) return;
+    if (document.getElementById('site-drawer') && document.getElementById('site-drawer').classList.contains('open')) return;
+    autoDone = true;
+    openModal(true);
+  }
+
+  document.querySelectorAll('[data-rr-open]').forEach(function (btn) {
+    btn.addEventListener('click', function () { openModal(false); });
+  });
+  modal.querySelectorAll('[data-rr-close]').forEach(function (el) {
+    el.addEventListener('click', closeModal);
+  });
+  document.addEventListener('keydown', function (ev) {
+    if (!opened) return;
+    if (ev.key === 'Escape') { ev.preventDefault(); closeModal(); }
+    if (ev.key === 'Tab') {
+      var items = focusables();
+      if (!items.length) return;
+      var first = items[0], last = items[items.length - 1];
+      if (ev.shiftKey && document.activeElement === first) { ev.preventDefault(); last.focus(); }
+      else if (!ev.shiftKey && document.activeElement === last) { ev.preventDefault(); first.focus(); }
+    }
+  });
+
+  if (form) {
+    form.addEventListener('submit', function (ev) {
+      if (!window.fetch || !window.FormData) return;
+      ev.preventDefault();
+      var status = form.querySelector('.form-status');
+      var btn = form.querySelector('button[type="submit"]');
+      if (status) status.textContent = '';
+      if (btn) { btn.disabled = true; btn.dataset.label = btn.textContent; btn.textContent = 'Sending...'; }
+      fetch(form.action, { method: 'POST', body: new FormData(form), headers: { 'Accept': 'application/json' } })
+        .then(function (r) { return r.json().catch(function () { return { ok: r.ok }; }); })
+        .then(function (data) {
+          if (data && data.ok) {
+            markSeen();
+            showThanks();
+            if (typeof gtag === 'function') gtag('event', 'generate_lead', { form_name: 'rockin', page: location.pathname });
+          } else {
+            throw new Error((data && data.error) || 'error');
+          }
+        })
+        .catch(function (err) {
+          if (status) status.textContent = (err && err.message && err.message !== 'error')
+            ? err.message
+            : 'Sorry, that did not go through. Please call 484-547-8259 (cell) or 888-397-7352 (office).';
+        })
+        .then(function () {
+          if (btn) { btn.disabled = false; btn.textContent = btn.dataset.label || 'Send me updates'; }
+        });
+    });
+  }
+
+  setTimeout(maybeAuto, 8000);
+  window.addEventListener('scroll', function () {
+    var h = document.documentElement.scrollHeight - window.innerHeight;
+    if (h > 0 && (window.scrollY / h) >= 0.5) maybeAuto();
+  }, { passive: true });
+})();

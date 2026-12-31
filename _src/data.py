@@ -315,6 +315,63 @@ COMMUNITIES += [
 
 ALSO_SERVE = "Berks County and Bucks County"
 
+# Rockin Rescues landing page. Edit the tagline here, then run: python3 build.py
+# Stock photos live in assets/img/rockin-rescues/. To swap in real photos later,
+# replace those files (keep the same filenames) or update the "file" values below.
+ROCKIN_RESCUES = {
+    "tagline": "Finding “furever” homes for Lehigh Valley families and our local shelter pets",
+    "hero_photo": {
+        "file": "hero-husky-puppies.webp",
+        "alt": "Stock photo of two Siberian husky puppies playfighting beside a brick wall. Example image, not an adoptable pet.",
+        "credit": "Mihaela Pastiu",
+        "source": "Pexels",
+        "url": "https://www.pexels.com/photo/two-husky-puppies-playfighting-9809436/",
+        "license": "Pexels License",
+    },
+    "irina_photo": {
+        "file": "stock-sleeping-kitten.webp",
+        "alt": "Stock photo of a gray and white kitten sleeping on a blanket. Illustrative image, not a photo of Irina or the animals in her care.",
+        "credit": "Nadezhda Nikolaenko",
+        "source": "Unsplash",
+        "url": "https://unsplash.com/photos/white-and-gray-kitten-lying-on-gray-textile-UONij8U_oVc",
+        "license": "Unsplash License",
+    },
+    "examples": [
+        {
+            "file": "example-golden-puppy.webp",
+            "alt": "Stock photo of a golden puppy outdoors. Example image, not an adoptable pet.",
+            "credit": "Lesław Dzik",
+            "source": "Pexels",
+            "url": "https://www.pexels.com/photo/portrait-of-golden-retriever-puppy-5112626/",
+            "license": "Pexels License",
+        },
+        {
+            "file": "example-spotted-puppy.webp",
+            "alt": "Stock photo of a black and white spotted puppy looking at the camera. Example image, not an adoptable pet.",
+            "credit": "Luis Quintero",
+            "source": "Pexels",
+            "url": "https://www.pexels.com/photo/portrait-of-cute-puppy-outdoors-11299463/",
+            "license": "Pexels License",
+        },
+        {
+            "file": "example-ginger-kitten.webp",
+            "alt": "Stock photo of a ginger and white kitten. Example image, not an adoptable pet.",
+            "credit": "KyoRa Kee",
+            "source": "Pexels",
+            "url": "https://www.pexels.com/photo/adorable-ginger-kitten-staring-curiously-36671897/",
+            "license": "Pexels License",
+        },
+        {
+            "file": "example-white-kitten.webp",
+            "alt": "Stock photo of a white kitten with blue eyes looking up. Example image, not an adoptable pet.",
+            "credit": "Botond Dobozi",
+            "source": "Pexels",
+            "url": "https://www.pexels.com/photo/portrait-of-a-cute-white-kitten-looking-up-19661458/",
+            "license": "Pexels License",
+        },
+    ],
+}
+
 FAQ = [
     ("Which areas do you serve?",
      "I live in Catasauqua and serve the whole Lehigh Valley, including Easton, Allentown and Bethlehem. I also help buyers and sellers in the Poconos, Berks County and Bucks County."),

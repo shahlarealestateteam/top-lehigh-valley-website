@@ -1362,6 +1362,7 @@ def build_blog():
 <section class="sec-cream"><div class="wrap"><div class="sec-head reveal"><p class="eyebrow">Keep reading</p><h2>More from the blog.</h2></div>
 <div class="grid g2 posts">{"".join(post_card(q) for q in related)}</div></div></section>'''
         blog_titles = {
+            "berks-bucks-county-home-buying-selling-guide-2027": "Buying or Selling in Berks and Bucks Counties",
             "buying-a-home-with-a-va-loan-lehigh-valley": "VA Home Loans in the Lehigh Valley | Shahla Davies",
             "buying-building-lot-land-lehigh-valley-poconos": "Buying Land or a Building Lot in the Lehigh Valley",
             "divorce-and-the-family-home-in-pennsylvania": "Divorce and the Family Home in PA | Shahla Davies",

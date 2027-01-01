@@ -4,7 +4,7 @@ description: Buying or selling in Berks or Bucks County, PA? Learn how transfer 
 date: 2027-01-01
 category: Area Guides
 image: /assets/img/berks-bucks-county-guide-2027.webp
-image_alt: The white Moods Covered Bridge in Bucks County, Pennsylvania, on a sunny summer day
+image_alt: Moods Covered Bridge in Bucks County, Pennsylvania, on a sunny summer day
 ---
 
 *What changes when you cross a county line, explained in plain words.*
@@ -19,7 +19,7 @@ When a home changes hands in Pennsylvania, a **realty transfer tax** is due at c
 - **The local part varies.** Local governments can add their own transfer tax on top of the state's, and they can share it between the municipality (the township or borough) and the school district. That means two homes a few miles apart, in the same county, can have different total transfer tax rates.
 - **Who pays is part of the deal.** Under state rules, the buyer and the seller are both legally responsible for the tax. In practice, how it is split is spelled out in the agreement of sale.
 
-**What to do:** Before you write an offer or set a list price, look up the total transfer tax rate for that specific address. Your agent, title company, or the county Recorder of Deeds can help you confirm it. Some transfers, such as certain transfers between family members, can be exempt, so ask a real estate attorney if that might apply to you. You can read the state's overview on the [Pennsylvania Department of Revenue realty transfer tax page](https://www.revenue.pa.gov/TaxTypes/RTT/Pages/default.aspx).
+**What to do:** Before you write an offer or set a list price, look up the total transfer tax rate for that specific address. Your agent, title company, or the county Recorder of Deeds can help you confirm it. Some transfers, such as certain transfers between family members, can be exempt, so ask a real estate attorney if that might apply to you. You can read the state's overview on the [Pennsylvania Department of Revenue realty transfer tax page](https://www.pa.gov/agencies/revenue/resources/tax-types-and-information/realty-transfer-tax).
 
 ## 2. Deeds are recorded in each county
 
